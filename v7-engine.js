@@ -21,7 +21,10 @@
       slot: r[6],
     }));
 
-    const byLayer = { G: [], T: [], X: [] };
+    const v8 = Boolean(data.zSemantics);
+    const hasYwv = Boolean(data.ywvSemantics);
+    const byLayer = { G: [], T: [], X: [], ...(v8 ? { Z: [] } : {}), ...(hasYwv ? { Y: [], W: [], V: [] } : {}) };
+    const d3Prefixes = Object.fromEntries(Object.keys(byLayer).map((layer) => [layer, new Map()]));
     const byBcda = Object.create(null);
     const byAbcd = Object.create(null);
     const byChar = Object.create(null);
@@ -33,6 +36,16 @@
       (byAbcd[r.abcd] ||= []).push(r);
       (byChar[r.ch] ||= []).push(r);
       byCp[r.cp.toUpperCase()] = r;
+      if (v8) {
+        const prefixes = d3Prefixes[r.layer];
+        for (const path of r.d3) {
+          for (let length = 1; length <= 3; length++) {
+            const prefix = path.slice(0, length);
+            if (!prefixes.has(prefix)) prefixes.set(prefix, new Set());
+            prefixes.get(prefix).add(r);
+          }
+        }
+      }
     }
 
     function codeFor(row, order) {
@@ -68,7 +81,33 @@
     }
 
     function describeStage(layer, order, stepIdx) {
-      if (layer === 'Z') return 'Z 层 · 远期汉字与谚文保留位';
+      if (layer === 'Z') {
+        if (!v8) return 'Z 层 · 远期汉字与谚文保留位';
+        const slot = order[stepIdx];
+        return 'Z 汉字 · ' + (slot === 'A' ? 'A 固定 Z' : slot + ' 字根');
+      }
+      if (layer === 'Y') {
+        const names = order === 'ABCD'
+          ? ['第 1 位 A · 固定谚文层 Y', '第 2 位 B · 初声或独立字母类', '第 3 位 C · 中声或形态', '第 4 位 D · 终声或形态']
+          : ['第 1 位 B · 初声或独立字母类', '第 2 位 C · 中声或形态', '第 3 位 D · 终声或形态', '第 4 位 A · 固定谚文层 Y'];
+        return names[stepIdx] || names[3];
+      }
+      if (layer === 'W') {
+        const names = order === 'ABCD'
+          ? ['第 1 位 A · 固定西夏层 W', '第 2 位 B · 西夏主部首锚点', '第 3 位 C · 次构件与结构', '第 4 位 D · 余笔与末区']
+          : ['第 1 位 B · 西夏主部首锚点', '第 2 位 C · 次构件与结构', '第 3 位 D · 余笔与末区', '第 4 位 A · 固定西夏层 W'];
+        return names[stepIdx] || names[3];
+      }
+      if (layer === 'V') {
+        const names = order === 'ABCD'
+          ? ['第 1 位 A · 固定契余层 V', '第 2 位 B · 契丹簇或余项大类', '第 3 位 C · 形态分位', '第 4 位 D · 末区形态分位']
+          : ['第 1 位 B · 契丹簇或余项大类', '第 2 位 C · 形态分位', '第 3 位 D · 末区形态分位', '第 4 位 A · 固定契余层 V'];
+        return names[stepIdx] || names[3];
+      }
+      if (v8 && order === 'ABCD' && (layer === 'T' || layer === 'X')) {
+        const names = ['A 固定层键', 'B 类别', 'C 视觉粗簇', 'D 视觉细桶'];
+        return layer + ' · ' + names[stepIdx];
+      }
       if (layer === 'T') {
         const names = ['第 1 位 B · 拟像大类（24 行）', '第 2 位 C · 视觉粗簇', '第 3 位 D · 视觉细桶', '第 4 位 A · 固定拟像桶 T'];
         return names[stepIdx] || names[3];
@@ -88,7 +127,50 @@
     function getStepMeta(layer, order, seqArr, key) {
       const idx = seqArr.length;
       if (layer === 'Z') {
-        return { sym: '汉', short: '远期汉字', full: 'Z 层远期汉字/谚文保留位', sprite: null };
+        if (!v8) return { sym: '汉', short: '远期汉字', full: 'Z 层远期汉字/谚文保留位', sprite: null };
+        const slot = order[idx];
+        const meta = data.zSemantics[slot]?.[key];
+        const full = meta ? slot + ' · ' + meta.meaning : 'A 固定 Z（汉字）';
+        return { sym: meta?.representative ?? (key === 'Z' ? '汉' : key),
+          short: meta?.meaning ?? '汉字层', full, sprite: null };
+      }
+
+      if (v8 && order === 'ABCD' && (layer === 'T' || layer === 'X' || layer === 'Y' || layer === 'W' || layer === 'V')) {
+        if (idx === 0) return getStepMeta(layer, 'BCDA', [null, null, null], key);
+        return getStepMeta(layer, 'BCDA', seqArr.slice(1), key);
+      }
+
+      if (layer === 'Y') {
+        if (idx === 3) return { sym: '한', short: 'Y 谚文', full: '第 4 位固定 Y（谚文与古字母）', sprite: null };
+        const ySem = data.ywvSemantics?.Y;
+        if (idx === 0) {
+          const m = ySem?.B?.[key];
+          return m ? { sym: m[0], short: m[1], full: m[2], sprite: null } : { sym: key, short: key, full: key, sprite: null };
+        }
+        const bKey = seqArr[0];
+        if (!bKey || bKey <= 'S') {
+          const m = idx === 1 ? ySem?.C?.[key] : ySem?.D?.[key];
+          return m ? { sym: m[0], short: m[1], full: m[2], sprite: null } : { sym: key, short: key, full: key, sprite: null };
+        }
+        return { sym: key, short: idx === 1 ? 'C 形态' : 'D 形态', full: idx === 1 ? '古字母形态 C 格' : '古字母形态 D 格', sprite: null };
+      }
+
+      if (layer === 'W') {
+        if (idx === 3) return { sym: '𘠀', short: 'W 西夏', full: '第 4 位固定 W（西夏文与构件）', sprite: null };
+        if (idx === 0) {
+          const m = data.ywvSemantics?.W?.B?.[key];
+          return m ? { sym: m[0], short: m[1], full: m[2], sprite: null } : { sym: key, short: key, full: key, sprite: null };
+        }
+        return { sym: key, short: idx === 1 ? 'C 构件' : 'D 末区', full: idx === 1 ? '次构件与结构簇' : '余笔与末区形态', sprite: null };
+      }
+
+      if (layer === 'V') {
+        if (idx === 3) return { sym: '契', short: 'V 契余', full: '第 4 位固定 V（契丹小字与余项）', sprite: null };
+        if (idx === 0) {
+          const m = data.ywvSemantics?.V?.B?.[key];
+          return m ? { sym: m[0], short: m[1], full: m[2], sprite: null } : { sym: key, short: key, full: key, sprite: null };
+        }
+        return { sym: key, short: idx === 1 ? 'C 形态' : 'D 形态', full: idx === 1 ? '局部形态分位 C' : '末区形态分位 D', sprite: null };
       }
 
       if (layer === 'T') {
@@ -155,7 +237,7 @@
       const stepIdx = Math.min(seq.length, 3);
       const stageTitle = describeStage(layer, order, stepIdx);
 
-      if (layer === 'Z') {
+      if (layer === 'Z' && !v8) {
         return {
           stageIndex: 0,
           stageTitle,
@@ -213,7 +295,15 @@
         }
 
         const list = groups[k] || [];
-        const count = list.length;
+        const prefix = seqStr + k;
+        const secondary = d3Prefixes[layer]?.get(prefix);
+        let secondaryCount = 0;
+        if (secondary) {
+          for (const row of secondary) {
+            if (!codeFor(row, order).startsWith(prefix)) secondaryCount++;
+          }
+        }
+        const count = list.length + secondaryCount;
         const meta = getStepMeta(layer, order, seq, k);
         let sym = meta.sym;
         let short = meta.short;
@@ -221,8 +311,13 @@
         let sprite = null;
         let repChar = null;
 
-        if (count > 0) {
-          const nextSeqStr = seqStr + k;
+        if (!list.length && secondaryCount) {
+          sym = secondary.values().next().value.ch;
+          short = 'D3 次路径';
+          full = prefix + ' · D3 次路径';
+        }
+        if (list.length > 0) {
+          const nextSeqStr = prefix;
           if (seq.length === 3) {
             // 第 4 位直达具体四码桶：优先使用桶中心代表字形与雪碧图
             const bcda = order === 'ABCD' ? (nextSeqStr.slice(1) + nextSeqStr[0]) : nextSeqStr;
@@ -239,8 +334,8 @@
                 full = `${meta.full} → ${nextSeqStr}（代表「${bi.repChar}」，${bi.count} 字）`;
               }
             }
-          } else if ((layer === 'T' || layer === 'X') && (seq.length === 1 || seq.length === 2)) {
-            // T/X 层第 2/3 位为视觉聚类子簇，展示该簇代表字形
+          } else if ((layer === 'T' || layer === 'X' || layer === 'W' || layer === 'V' || (layer === 'Y' && seq[order === 'ABCD' ? 1 : 0] > 'S')) && (order === 'BCDA' ? (seq.length === 1 || seq.length === 2) : seq.length === 2)) {
+            // T/X/W/V 层或古谚文第 2/3 位为视觉聚类子簇，展示该簇代表字形
             const firstBcda = list[0].bcda;
             const bi = getBucketInfo(firstBcda);
             const sp = pickBestSpriteForGroup(list);
@@ -249,7 +344,7 @@
             sym = rep;
             if (sp[0] >= 0) sprite = sp;
             short = rep === ' ' ? '无图' : `簇「${rep}」`;
-            full = `${layer} 层视觉聚类（代表「${rep}」，含 ${count} 字）`;
+            full = `${layer} 层子簇（代表「${rep}」，含 ${count} 字）`;
           }
         }
 
@@ -270,19 +365,23 @@
       return {
         stageIndex: stepIdx,
         stageTitle,
-        totalMatches: currentPool.length,
+        totalMatches: currentPool.length + (seqStr ? [...(d3Prefixes[layer]?.get(seqStr) || [])]
+          .filter((row) => !codeFor(row, order).startsWith(seqStr)).length : 0),
         keys: resultKeys,
       };
     }
 
     function getCandidates(state) {
       const { order, layer, seq, groupMode } = state;
-      if (layer === 'Z' || seq.length === 0) {
+      if ((layer === 'Z' && !v8) || seq.length === 0) {
         return { total: 0, mode: 'empty', items: [], exactBucket: null };
       }
       const seqStr = seq.join('');
-      const matched = filterByPrefix(layer, order, seqStr);
-      if (!matched.length) {
+      let matched = filterByPrefix(layer, order, seqStr);
+      const secondaryRows = seq.length === 3 ? d3Prefixes[layer]?.get(seqStr) : null;
+      const secondary = Array.from(secondaryRows || [], (row) => ({ type: 'char', row, displayCode: seqStr }));
+      secondary.sort((a, b) => a.row.cpInt - b.row.cpInt);
+      if (!matched.length && !secondary.length) {
         return { total: 0, mode: 'empty', items: [], exactBucket: null };
       }
 
@@ -308,7 +407,7 @@
       }
 
       // 半码 1..3 位：支持 G8 按四码桶聚合代表字 或 平铺全部
-      if (groupMode === 'grouped') {
+      if (groupMode === 'grouped' && matched.length) {
         const bucketMap = Object.create(null);
         for (let i = 0; i < matched.length; i++) {
           const r = matched[i];
@@ -335,23 +434,24 @@
         });
         groups.sort((a, b) => b.count - a.count || a.displayCode.localeCompare(b.displayCode));
         return {
-          total: matched.length,
+          total: matched.length + secondary.filter(({ row }) => !codeFor(row, order).startsWith(seqStr)).length,
           bucketCount: groups.length,
           mode: 'grouped',
           exactBucket: null,
-          items: groups,
+          items: [...secondary, ...groups],
         };
       }
 
+      if (secondaryRows) matched = matched.filter((row) => !secondaryRows.has(row));
       return {
-        total: matched.length,
+        total: matched.length + secondary.length,
         mode: 'flat',
         exactBucket: null,
-        items: matched.map((r) => ({
+        items: [...secondary, ...matched.map((r) => ({
           type: 'char',
           row: r,
           displayCode: codeFor(r, order),
-        })),
+        }))],
       };
     }
 
@@ -367,6 +467,38 @@
         parts.push({ key: d, sym: dMeta?.sym || d, label: 'D 属性', desc: dMeta?.full || d });
         const bi = getBucketInfo(row.bcda);
         parts.push({ key: a, sym: bi?.repChar || a, label: 'A1 视觉桶', desc: `纯视觉聚簇（代表「${bi?.repChar || ''}」，${bi?.count || 0} 字）` });
+      } else if (row.layer === 'Z') {
+        for (const [index, key] of [...row.bcda].entries()) {
+          const slot = 'BCDA'[index];
+          const meta = data.zSemantics?.[slot]?.[key];
+          parts.push({ key, sym: meta?.representative ?? '汉',
+            label: slot + (meta ? ' 字根' : ' 汉字层'), desc: meta?.meaning ?? '固定 Z' });
+        }
+      } else if (row.layer === 'Y') {
+        const ySem = data.ywvSemantics?.Y;
+        const bMeta = ySem?.B?.[b];
+        parts.push({ key: b, sym: bMeta?.[0] || b, label: 'Y1 初声/类', desc: bMeta?.[2] || b });
+        if (b <= 'S') {
+          const cMeta = ySem?.C?.[c], dMeta = ySem?.D?.[d];
+          parts.push({ key: c, sym: cMeta?.[0] || c, label: 'C 中声', desc: cMeta?.[2] || c });
+          parts.push({ key: d, sym: dMeta?.[0] || d, label: 'D 终声', desc: dMeta?.[2] || d });
+        } else {
+          parts.push({ key: c, sym: c, label: 'C 形态', desc: '古字母形态特征 C' });
+          parts.push({ key: d, sym: d, label: 'D 形态', desc: '古字母形态特征 D' });
+        }
+        parts.push({ key: 'Y', sym: '한', label: 'A 谚文层', desc: '固定 Y（谚文与古字母）' });
+      } else if (row.layer === 'W') {
+        const wMeta = data.ywvSemantics?.W?.B?.[b];
+        parts.push({ key: b, sym: wMeta?.[0] || b, label: 'W1 部首', desc: wMeta?.[2] || b });
+        parts.push({ key: c, sym: c, label: 'C 构件', desc: '西夏次构件与结构簇' });
+        parts.push({ key: d, sym: d, label: 'D 末区', desc: '官方余笔与末区形态' });
+        parts.push({ key: 'W', sym: '𘠀', label: 'A 西夏层', desc: '固定 W（西夏文与构件）' });
+      } else if (row.layer === 'V') {
+        const vMeta = data.ywvSemantics?.V?.B?.[b];
+        parts.push({ key: b, sym: vMeta?.[0] || b, label: 'V1 簇/类', desc: vMeta?.[2] || b });
+        parts.push({ key: c, sym: c, label: 'C 形态', desc: '局部形态分位 C' });
+        parts.push({ key: d, sym: d, label: 'D 形态', desc: '末区形态分位 D' });
+        parts.push({ key: 'V', sym: '契', label: 'A 契余层', desc: '固定 V（契丹小字与余项）' });
       } else if (row.layer === 'T') {
         const tMeta = symbolMap.T[b];
         parts.push({ key: b, sym: tMeta?.sym || b, label: 'T1 大类', desc: tMeta?.full || b });
@@ -415,7 +547,7 @@
         if (
           r.cp.toUpperCase() === uq ||
           cpHex === hexNoPrefix ||
-          (/^[A-Z]{1,4}$/.test(uq) && (r.bcda.startsWith(uq) || r.abcd.startsWith(uq)))
+          (/^[A-Z]{1,4}$/.test(uq) && (r.bcda.startsWith(uq) || r.abcd.startsWith(uq) || (v8 && r.d3.includes(uq))))
         ) {
           addHit(r);
           if (hits.length >= 60) return hits;
@@ -458,6 +590,8 @@
         G: byLayer.G.length,
         T: byLayer.T.length,
         X: byLayer.X.length,
+        ...(v8 ? { Z: byLayer.Z.length } : {}),
+        ...(hasYwv ? { Y: byLayer.Y.length, W: byLayer.W.length, V: byLayer.V.length } : {}),
       },
       getStageKeys,
       getCandidates,

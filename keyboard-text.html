@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>v7-A1 文字说明动态键盘 · 个人 Unicode 输入法原型</title>
+  <title>v8 · 84,403 文字说明动态键盘 · 个人 Unicode 输入法原型</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="app.css">
 </head>
 <body data-keyboard-mode="text">
   <header class="topbar">
     <div class="brand">
       <span class="brand-badge">版本 1 · 文字说明版</span>
-      <h1>v7-A1 动态规则键盘（手机 QWERTY 调试台）</h1>
+      <h1>v8 · 84,403 动态规则键盘（手机 QWERTY 调试台）</h1>
     </div>
     <nav class="nav-links">
       <a class="nav-pill" href="index.html">总览与设计</a>
@@ -74,10 +75,13 @@
       <div class="mode-menu" id="modeMenu" hidden>
         <h4><span>模式菜单（Ctrl + `）</span><button type="button" id="closeMenuBtn" style="padding:2px 7px;font-size:11px">Esc 关闭</button></h4>
         <div class="menu-grid">
-          <button type="button" data-layer="G"><strong>1 · 几何层 G</strong><br><span class="muted">29,092 字形规则</span></button>
-          <button type="button" data-layer="T"><strong>2 · 拟像层 T</strong><br><span class="muted">4,366 图标与象形</span></button>
-          <button type="button" data-layer="X"><strong>3 · 附标层 X</strong><br><span class="muted">2,269 组合记号</span></button>
-          <button type="button" data-layer="Z"><strong>4 · Z 保留位</strong><br><span class="muted">远期汉字与谚文</span></button>
+          <button type="button" data-layer="G"><strong>1 · G 几何</strong><br><span class="muted">29,372 字</span></button>
+          <button type="button" data-layer="T"><strong>2 · T 拟像</strong><br><span class="muted">4,975 字</span></button>
+          <button type="button" data-layer="X"><strong>3 · X 附标</strong><br><span class="muted">2,269 字</span></button>
+          <button type="button" data-layer="Z"><strong>4 · Z 汉字</strong><br><span class="muted">28,056 字</span></button>
+          <button type="button" data-layer="Y"><strong>5 · Y 谚文</strong><br><span class="muted">11,620 字</span></button>
+          <button type="button" data-layer="W"><strong>6 · W 西夏</strong><br><span class="muted">6,959 字</span></button>
+          <button type="button" data-layer="V"><strong>7 · V 契丹与余项</strong><br><span class="muted">1,152 字</span></button>
           <button type="button" data-order="BCDA"><strong>BCDA 顺序</strong><br><span class="muted">先规则后视觉</span></button>
           <button type="button" data-order="ABCD"><strong>ABCD 顺序</strong><br><span class="muted">先视觉/大类后规则</span></button>
           <button type="button" data-group="grouped"><strong>G8 聚合代表字</strong><br><span class="muted">半码每桶一代表</span></button>
@@ -88,7 +92,7 @@
 
     <aside class="side-stack">
       <section class="panel">
-        <h2><span>一键体验引导（亮灯带打 B → C → D → A）</span></h2>
+        <h2><span>一键体验引导（亮灯带打 BCDA / ABCD）</span></h2>
         <p class="muted" style="margin:0 0 8px;font-size:12px">点击任意目标字符，虚拟键盘会一步步高亮对应键位，直观体会四级跳转与同桶聚簇。</p>
         <div class="guide-list" id="guideList"></div>
       </section>
@@ -101,14 +105,14 @@
       <section class="panel">
         <h2><span>反查（字符 / 码点 / 四码 / 中文关键词）</span></h2>
         <div class="search-row">
-          <input type="search" id="searchInput" placeholder="例如：○、U+2197、PBK、箭头、双孔、🐱">
+          <input type="search" id="searchInput" placeholder="例如：○、U+2197、PBKA、箭头、双孔、明">
         </div>
         <div class="search-results" id="searchOut"></div>
       </section>
     </aside>
   </main>
 
-  <script src="data/v7-a1/keymap-data.js"></script>
+  <script src="data/v8-batch3.js"></script>
   <script src="v7-symbol-map.js"></script>
   <script src="v7-engine.js"></script>
   <script src="app.js"></script>

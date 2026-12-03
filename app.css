@@ -1,3 +1,21 @@
+@font-face {
+  font-family: "Noto Serif Tangut";
+  src: url("fonts/NotoSerifTangut-Regular.ttf") format("truetype");
+  font-display: swap;
+  unicode-range: U+17000-18AFF, U+18D00-18D8F;
+}
+
+@font-face {
+  font-family: "Noto Serif Khitan Small Script";
+  src: url("fonts/NotoSerifKhitanSmallScript-Regular.ttf") format("truetype");
+  font-display: swap;
+  unicode-range: U+16FE4, U+18B00-18CFF;
+}
+
+.dot-y { background: #9677d0; }
+.dot-w { background: #b27949; }
+.dot-v { background: #c7659a; }
+
 :root {
   --bg: #0e1612;
   --bg-elev: #15211b;
@@ -616,4 +634,9 @@ kbd {
 @media (max-width: 980px) {
   .studio { grid-template-columns: 1fr; padding: 12px 10px 36px; }
   .phone-shell { max-width: 520px; width: 100%; margin: 0 auto; }
+}
+
+/* The script fonts only participate for glyphs inside their Unicode ranges. */
+body:is([data-active-layer="W"], [data-active-layer="V"]) :is(.vk-sym, .cand-char, .inspect-char, .guide-ch, .slot-sym, .sr-card), #editorArea {
+  font-family: "Noto Serif Tangut", "Noto Serif Khitan Small Script", var(--font-ui, system-ui), sans-serif;
 }

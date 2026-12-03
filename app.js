@@ -2,8 +2,20 @@
   'use strict';
 
   const MODE = document.body.dataset.keyboardMode || 'text'; // 'text' | 'symbol'
-  const engine = window.V7Engine.createEngine(window.V7_DATA, window.V7_SYMBOL_MAP);
-  const symbolMap = window.V7_SYMBOL_MAP;
+  const data = window.V8_SHAPE_DATA;
+  const symbolMap = { ...window.V7_SYMBOL_MAP };
+  for (const [name, meanings] of Object.entries({ B: data.bNames, C: data.cells, D: data.dKeys })) {
+    symbolMap[name] = Object.fromEntries(Object.entries(meanings).map(([key, full]) => {
+      const existing = symbolMap[name][key];
+      return [key, existing?.full === full ? existing : { sym: existing?.sym ?? key, short: full.slice(0, 6), full }];
+    }));
+  }
+  const engine = window.V7Engine.createEngine(data, symbolMap);
+  const layerNames = { G: '形', T: '拟', X: '附', Z: '汉', Y: '谚', W: '夏', V: '契' };
+  const layers = Object.keys(layerNames);
+  const layerLabels = Object.fromEntries(Array.from(document.querySelectorAll('[data-layer]'), (button) => [
+    button.dataset.layer, button.querySelector('strong').textContent.replace(/^\d · /, ''),
+  ]));
 
   const ROWS = [
     ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
@@ -131,10 +143,7 @@
 
   function layerBadgeInfo() {
     if (state.english) return { cls: 'dot-en', text: 'EN · 英文直通' };
-    if (state.layer === 'G') return { cls: 'dot-g', text: '形 · 几何 (29,092)' };
-    if (state.layer === 'T') return { cls: 'dot-t', text: '拟 · 拟像 (4,366)' };
-    if (state.layer === 'X') return { cls: 'dot-x', text: '附 · 附标 (2,269)' };
-    return { cls: 'dot-z', text: '汉 · Z 保留位' };
+    return { cls: 'dot-' + state.layer.toLowerCase(), text: layerLabels[state.layer] };
   }
 
   function guideTargetCode() {
@@ -183,9 +192,7 @@
           renderAll();
         };
       } else {
-        const posLabel = state.layer === 'G'
-          ? (state.order === 'BCDA' ? ['B', 'C', 'D', 'A'][i] : ['A', 'B', 'C', 'D'][i])
-          : ['B', 'C', 'D', 'A'][i];
+        const posLabel = state.order[i];
         div.innerHTML = `<span class="slot-k" style="opacity:.45">${posLabel}</span><span class="slot-txt">待选</span>`;
         div.disabled = true;
       }
@@ -209,10 +216,6 @@
 
     if (state.english) {
       $('#candSummary').textContent = '英文直通模式：按键直接输入字母';
-      return;
-    }
-    if (state.layer === 'Z') {
-      $('#candSummary').textContent = 'Z 桶预留给远期汉字与谚文 IDS 结构键盘';
       return;
     }
     if (!state.seq.length) {
@@ -334,7 +337,7 @@
     const el = $('#hoverReadout');
     if (!el || !state.showHoverHint) return;
     if (!keyInfo) {
-      el.innerHTML = '<span>悬停或按下按键查看当前层含义</span><span>v7-A1 · 35,727</span>';
+      el.innerHTML = '<span>悬停或按下按键查看当前层含义</span><span>v8 · 84,403</span>';
       return;
     }
     el.innerHTML = `<span><strong>${keyInfo.key}</strong> · ${keyInfo.sym} · ${keyInfo.full}</span><span>${keyInfo.count} 字</span>`;
@@ -427,7 +430,7 @@
     const r2 = document.createElement('div');
     r2.className = 'vk-row vk-row-2';
     r2.appendChild(createFnKey(
-      state.layer === 'G' ? '形' : state.layer === 'T' ? '拟' : state.layer === 'X' ? '附' : 'Z',
+      layerNames[state.layer],
       '切层',
       '',
       cycleLayer
@@ -510,7 +513,7 @@
       btn.innerHTML = `
         <span class="guide-ch">${formatDisplayChar(g.char)}</span>
         <span class="guide-meta">
-          <strong>${g.bcda}</strong> · ${g.cp}<br>
+          <strong>${g.bcda} / ${g.abcd}</strong> · ${g.cp}<br>
           <span class="muted">${g.desc}</span>
         </span>
       `;
@@ -523,7 +526,7 @@
     const q = $('#searchInput').value.trim();
     const out = $('#searchOut');
     if (!q) {
-      out.innerHTML = '<div class="muted">支持输入字符（如 ○、↗、🐱）、码点（U+25CB）、四码前缀（如 PBK）或中文关键词（如 箭头、双孔）。</div>';
+      out.innerHTML = '<div class="muted">支持输入字符（如 ○、↗、明）、码点（U+25CB）、四码或前缀（如 PBKA）或中文关键词（如 箭头、双孔）。</div>';
       return;
     }
     const hits = engine.reverseSearch(q);
@@ -594,7 +597,6 @@
       insertTextAtCaret(letter.toLowerCase());
       return;
     }
-    if (state.layer === 'Z') return;
     const info = lastStageData?.keys?.[letter];
     if (!info || !info.enabled) return;
     state.seq.push(letter);
@@ -653,14 +655,20 @@
     }
   }
 
-  function cycleLayer() {
-    const orderLayers = ['G', 'T', 'X', 'Z'];
+  function selectLayer(layer) {
     state.english = false;
-    state.layer = orderLayers[(orderLayers.indexOf(state.layer) + 1) % orderLayers.length];
+    state.layer = layer;
+    state.menuOpen = false;
+    state.guide = null;
+    state.inspectedRow = null;
     state.seq = [];
     state.selectedIdx = 0;
     state.expanded = false;
     renderAll();
+  }
+
+  function cycleLayer() {
+    selectLayer(layers[(layers.indexOf(state.layer) + 1) % layers.length]);
   }
 
   function toggleOrder() {
@@ -756,18 +764,12 @@
       return;
     }
 
-    // 菜单打开时接管 1-4 / U / I / Esc
+    // 菜单打开时接管 1-7 / U / I / Esc
     if (state.menuOpen) {
       if (e.key === 'Escape') { e.preventDefault(); state.menuOpen = false; renderModeMenu(); return; }
-      if (['1', '2', '3', '4'].includes(e.key)) {
+      if (/^[1-7]$/.test(e.key)) {
         e.preventDefault();
-        const map = { '1': 'G', '2': 'T', '3': 'X', '4': 'Z' };
-        state.english = false;
-        state.layer = map[e.key];
-        state.seq = [];
-        state.selectedIdx = 0;
-        state.menuOpen = false;
-        renderAll();
+        selectLayer(layers[Number(e.key) - 1]);
         return;
       }
       if (e.code === 'KeyU') { e.preventDefault(); state.menuOpen = false; renderModeMenu(); $('#searchInput').focus(); return; }
@@ -875,12 +877,7 @@
     const btn = e.target.closest('button');
     if (!btn) return;
     if (btn.dataset.layer) {
-      state.english = false;
-      state.layer = btn.dataset.layer;
-      state.seq = [];
-      state.selectedIdx = 0;
-      state.menuOpen = false;
-      renderAll();
+      selectLayer(btn.dataset.layer);
     } else if (btn.dataset.order) {
       state.order = btn.dataset.order;
       state.seq = [];
