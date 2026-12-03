@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>个人 Unicode 系统输入法 · v8 · 84,403 七层全域四键</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="app.css?v=20261203.2">
 </head>
 <body>
   <header class="topbar">
@@ -132,13 +132,19 @@
   <script>
     (() => {
       const btn = document.getElementById('homeThemeBtn');
-      let theme = localStorage.getItem('v7_proto_theme') || 'dark';
+      let theme = 'dark';
+      try {
+        if (localStorage.getItem('v7_proto_theme') === 'light') theme = 'light';
+      } catch {}
       function sync() {
         document.documentElement.setAttribute('data-theme', theme);
-        localStorage.setItem('v7_proto_theme', theme);
         btn.textContent = theme === 'dark' ? '☀ 浅色主题' : '🌙 深色主题';
       }
-      btn.onclick = () => { theme = theme === 'dark' ? 'light' : 'dark'; sync(); };
+      btn.onclick = () => {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        sync();
+        try { localStorage.setItem('v7_proto_theme', theme); } catch {}
+      };
       sync();
     })();
   </script>

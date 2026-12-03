@@ -2,7 +2,7 @@
   font-family: "Noto Serif Tangut";
   src: url("fonts/NotoSerifTangut-Regular.ttf") format("truetype");
   font-display: swap;
-  unicode-range: U+17000-18AFF, U+18D00-18D8F;
+  unicode-range: U+16FE0, U+17000-18AFF, U+18D00-18D8F;
 }
 
 @font-face {
@@ -37,8 +37,9 @@
   --layer-x: #72b6f5;
   --layer-z: #b08df0;
   --shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
-  --font-sans: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --script-fonts: "Noto Serif Tangut", "Noto Serif Khitan Small Script";
+  --font-sans: var(--script-fonts), "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: var(--script-fonts), ui-monospace, "Cascadia Code", Consolas, monospace;
 }
 
 [data-theme="light"] {
@@ -61,6 +62,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; padding: 0; }
 body {
   background: var(--bg);
@@ -97,6 +99,7 @@ button.primary:hover:not(:disabled) { filter: brightness(1.06); }
   position: sticky;
   top: 0;
   z-index: 30;
+  background: var(--bg-elev);
   background: color-mix(in srgb, var(--bg-elev) 92%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
@@ -180,6 +183,14 @@ button.primary:hover:not(:disabled) { filter: brightness(1.06); }
 .mini-cap strong { display: block; font-size: 16px; color: var(--accent); }
 
 /* 调试主工作区 */
+.keyboard-startup {
+  max-width: 500px;
+  margin: 16px auto;
+  padding: 12px 16px;
+}
+.keyboard-startup p { margin: 0 0 6px; }
+.keyboard-startup a { text-decoration: underline; }
+
 .studio {
   max-width: 1400px;
   margin: 0 auto;
@@ -604,6 +615,7 @@ body[data-keyboard-mode="symbol"] .vk-key.fn-key .vk-txt { display: block; font-
   max-height: 260px;
   overflow-y: auto;
 }
+.search-results > .muted { grid-column: 1 / -1; }
 .sr-card {
   border: 1px solid var(--border);
   background: var(--bg-card);
@@ -636,7 +648,35 @@ kbd {
   .phone-shell { max-width: 520px; width: 100%; margin: 0 auto; }
 }
 
-/* The script fonts only participate for glyphs inside their Unicode ranges. */
-body:is([data-active-layer="W"], [data-active-layer="V"]) :is(.vk-sym, .cand-char, .inspect-char, .guide-ch, .slot-sym, .sr-card), #editorArea {
-  font-family: "Noto Serif Tangut", "Noto Serif Khitan Small Script", var(--font-ui, system-ui), sans-serif;
+@media (max-width: 540px) {
+  body[data-keyboard-mode] .topbar { position: static; padding: 8px 10px; gap: 7px; }
+  body[data-keyboard-mode] .brand { gap: 4px 8px; }
+  body[data-keyboard-mode] .brand h1 { font-size: 15px; }
+  body[data-keyboard-mode] .nav-links { gap: 4px; }
+  body[data-keyboard-mode] .nav-links > * { font-size: 12px; padding: 4px 6px; }
+  .studio { padding: 8px 6px 28px; }
+  .phone-shell { min-width: 0; padding: 7px 5px; gap: 5px; border-radius: 14px; }
+  .phone-status { gap: 4px; padding-inline: 2px; }
+  .toggle-bar { gap: 5px; }
+  .target-box, .comp-bar, .cand-panel { padding: 5px 6px; }
+  #editorArea { min-height: 40px; }
+  .target-head { margin-bottom: 2px; }
+  .caret-info { margin-top: 0; padding-top: 1px; }
+  .cand-head { flex-wrap: wrap; margin-bottom: 2px; }
+  .cand-strip:not(.expanded) {
+    display: flex;
+    overflow-x: auto;
+  }
+  .cand-strip:not(.expanded) .cand-item { flex: 0 0 64px; }
+  .hover-readout { order: 1; }
+  .vk-board { padding: 4px; gap: 4px; }
+  .vk-row { gap: 2px; }
+  .vk-key { min-width: 0; touch-action: manipulation; }
+  body[data-keyboard-mode="text"] .vk-key,
+  body[data-keyboard-mode="symbol"] .vk-key { min-height: 45px; }
+  .vk-row-3 { grid-template-columns: repeat(2, minmax(0, 1.15fr)) minmax(0, 3.6fr) minmax(0, 1.25fr) minmax(0, 1.35fr); }
+  .vk-key.fn-key { padding-inline: 1px; }
+  .vk-key .vk-txt { padding-inline: 0; }
+  body[data-keyboard-mode="text"] .vk-key .vk-txt { font-size: 9px; }
+  .vk-alpha { left: 3px; }
 }
