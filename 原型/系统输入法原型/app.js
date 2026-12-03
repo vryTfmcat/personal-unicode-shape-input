@@ -3,6 +3,7 @@
 
   const MODE = document.body.dataset.keyboardMode || 'text'; // 'text' | 'symbol'
   const data = window.V8_SHAPE_DATA;
+  if (!data || !window.V7_SYMBOL_MAP || !window.V7Engine) return;
   const symbolMap = { ...window.V7_SYMBOL_MAP };
   for (const [name, meanings] of Object.entries({ B: data.bNames, C: data.cells, D: data.dKeys })) {
     symbolMap[name] = Object.fromEntries(Object.entries(meanings).map(([key, full]) => {
@@ -32,7 +33,7 @@
     english: false,
     selectedIdx: 0,
     menuOpen: false,
-    theme: localStorage.getItem('v7_proto_theme') || 'dark',
+    theme: getTheme(),
     showAlpha: MODE === 'text',
     showHoverHint: true,
     guide: null, // { char, bcda, abcd, desc }
@@ -47,9 +48,16 @@
 
   const $ = (sel) => document.querySelector(sel);
 
+  function getTheme() {
+    try {
+      return localStorage.getItem('v7_proto_theme') === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  }
+
   function applyTheme() {
     document.documentElement.setAttribute('data-theme', state.theme);
-    localStorage.setItem('v7_proto_theme', state.theme);
     const btn = $('#themeBtn');
     if (btn) btn.textContent = state.theme === 'dark' ? '☀ 浅色主题' : '🌙 深色主题';
   }
@@ -517,7 +525,12 @@
           <span class="muted">${g.desc}</span>
         </span>
       `;
-      btn.onclick = () => startGuide(g);
+      btn.onclick = () => {
+        startGuide(g);
+        if (window.matchMedia('(max-width: 540px)').matches) {
+          $('#vkBoard').scrollIntoView({ block: 'nearest' });
+        }
+      };
       list.appendChild(btn);
     }
   }
@@ -852,6 +865,7 @@
   $('#themeBtn').onclick = () => {
     state.theme = state.theme === 'dark' ? 'light' : 'dark';
     applyTheme();
+    try { localStorage.setItem('v7_proto_theme', state.theme); } catch {}
   };
   $('#toggleAlpha').onchange = (e) => { state.showAlpha = e.target.checked; applyDisplayFlags(); };
   $('#toggleHoverHint').onchange = (e) => { state.showHoverHint = e.target.checked; applyDisplayFlags(); };
@@ -898,4 +912,6 @@
   runReverseSearch();
   updateCaretInfo();
   renderAll();
+  $('#keyboardStudio').hidden = false;
+  $('#keyboardStartup').hidden = true;
 })();

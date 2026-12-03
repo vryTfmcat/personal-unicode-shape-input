@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>v8 · 84,403 文字说明动态键盘 · 个人 Unicode 输入法原型</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="app.css?v=20261203.2">
 </head>
 <body data-keyboard-mode="text">
   <header class="topbar">
@@ -21,7 +21,15 @@
     </nav>
   </header>
 
-  <main class="studio">
+  <section class="keyboard-startup" id="keyboardStartup" aria-live="polite">
+    <p id="keyboardStartupMessage">正在载入七层码表和键盘…</p>
+    <a id="keyboardRetry" href="keyboard-text.html" hidden>重新加载键盘</a>
+  </section>
+  <noscript>
+    <style>#keyboardStartup { display: none; }</style>
+    <p class="keyboard-startup">此键盘需要 JavaScript。请启用后重新打开网页。</p>
+  </noscript>
+  <main class="studio" id="keyboardStudio" hidden>
     <section class="phone-shell" aria-label="仿真手机输入法调试框">
       <div class="phone-status">
         <span class="mode-chip" id="modeChip"></span>
@@ -34,13 +42,13 @@
 
       <div class="target-box">
         <div class="target-head">
-          <span>模拟目标应用输入框（可直接用实体键盘或下方虚拟键输入）</span>
+          <span>试打输出</span>
           <div class="target-actions">
             <button type="button" id="copyTextBtn">复制</button>
             <button type="button" id="clearTextBtn">清空</button>
           </div>
         </div>
-        <textarea id="editorArea" placeholder="在此试打 Unicode 字符…"></textarea>
+        <textarea id="editorArea" aria-label="试打输出" placeholder="在此试打 Unicode 字符…"></textarea>
         <div class="caret-info">
           <span id="caretCode">U+—</span>
           <span id="caretCount">总字符 0</span>
@@ -112,9 +120,28 @@
     </aside>
   </main>
 
-  <script src="data/v8-batch3.js"></script>
-  <script src="v7-symbol-map.js"></script>
-  <script src="v7-engine.js"></script>
-  <script src="app.js"></script>
+  <script>
+    (function () {
+      var studio = document.getElementById('keyboardStudio');
+      var message = document.getElementById('keyboardStartupMessage');
+      var retry = document.getElementById('keyboardRetry');
+      function showStatus(text) {
+        if (!studio.hidden) return;
+        message.textContent = text;
+        retry.hidden = false;
+      }
+      var slow = setTimeout(function () {
+        showStatus('码表仍在下载，可以继续等待或重新加载。');
+      }, 8000);
+      document.addEventListener('DOMContentLoaded', function () {
+        clearTimeout(slow);
+        showStatus('键盘未能载入。请重新加载，或在浏览器中打开此页。');
+      });
+    })();
+  </script>
+  <script defer src="data/v8-batch3.js?v=20261203.2"></script>
+  <script defer src="v7-symbol-map.js?v=20261203.2"></script>
+  <script defer src="v7-engine.js?v=20261203.2"></script>
+  <script defer src="app.js?v=20261203.2"></script>
 </body>
 </html>
