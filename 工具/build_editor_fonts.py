@@ -4,7 +4,7 @@ Uses existing project fonts and @free-fonts/plangothic 1.0.0 (fonts only,
 no package code). Source paths never appear in the public manifest.
 """
 from pathlib import Path
-from external_paths import font_work_dir
+from external_paths import external_root, font_work_dir
 import argparse
 import hashlib
 import io
@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EDITOR = ROOT / '原型/键位编辑器'
 OUT = EDITOR / 'fonts'
 WORK = font_work_dir()
-ASSETS = Path('C:/Users/86137/Documents/Codex/codex资料/字体/Obsidian Unicode')
+ASSETS = external_root().parent.parent / '字体/Obsidian Unicode'
 
 
 def ranges(points):

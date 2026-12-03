@@ -14,4 +14,4 @@ Outline quality update: all 80 Gurmukhi characters now use Noto Sans Gurmukhi, w
 
 ## Storage update (2026-10-15)
 
-Build source fonts and validation outputs now use the external `cache/font-sources/editor-fonts/` directory under the project engineering root. On ThinkBook this is `C:/Users/86137/Documents/Codex/codex资料/项目/个人Unicode音型输入法/`. Set `UNICODE_EXTERNAL_ROOT` to override that project root. The helper `工具/external_paths.py` preserves existing local source paths on devices that have not migrated. Shipped editor fonts and licenses remain in this directory.
+Build source fonts and validation outputs now use the external `cache/font-sources/editor-fonts/` directory under the project engineering root. Set `UNICODE_EXTERNAL_ROOT` to override that project root. The helper `工具/external_paths.py` preserves existing local source paths on devices that have not migrated. Shipped editor fonts and licenses remain in this directory.

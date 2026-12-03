@@ -1,5 +1,9 @@
 #!/bin/sh
 if command -v python >/dev/null 2>&1; then
-  exec python "工具/git_precommit_check.py"
+  exec python -X utf8 "工具/git_precommit_check.py"
 fi
-exec "C:/Users/86137/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe" "工具/git_precommit_check.py"
+if command -v py >/dev/null 2>&1; then
+  exec py -3 -X utf8 "工具/git_precommit_check.py"
+fi
+echo "Python 3 is required to run the Git pre-commit check." >&2
+exit 1

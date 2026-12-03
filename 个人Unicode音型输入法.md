@@ -37,8 +37,7 @@ engine: Rime Weasel / Web editor
 
 ## 最新网站部署
 
-- 网站：[Unicode 音型键位编辑器](https://amd-fedor.tail73cba1.ts.net/unicode-editor/)
-- AMD Fedora 运行时协作数据目录：`/home/vrytfmcat/文档/unicode键位编辑器/`
+- 公开试打：[全形输入法网页](https://vrytfmcat.github.io/personal-unicode-shape-input/index.html)
 - 已启用：共享键位提交、服务端持久化、版本冲突保护、数据备份、编辑口令保护。
 - 安全边界：项目笔记不记录编辑口令明文；口令只在服务器部署环境维护。
 - 协作约定：线上协作产生的数据以 AMD Fedora 运行时目录为准；重要规则、稳定结论和版本里程碑再回写本项目与 Git。
@@ -85,7 +84,7 @@ engine: Rime Weasel / Web editor
 ## 继续入口
 
 1. 日常查看或邀请协作，使用 AMD Fedora 在线网站。
-2. 服务器维护与协作数据恢复，从 `/home/vrytfmcat/文档/unicode键位编辑器/` 开始。
+2. 服务器维护与协作数据恢复，从服务器部署目录开始。
 3. 修改编码规则或生成 Rime，使用本仓库 `工具/` 和 `原型/rime/`。
 4. 将线上稳定键位、联想和主题定期回写 `数据/联想图谱/association-graph.json`，运行完整测试后提交 Git。
 5. 继续理论研究时，从 [[理论/理论索引]]、[[理论/音形键位分配]] 与 [[理论/符号学与个人语义]] 进入。

@@ -1,6 +1,7 @@
 """Audit preview coverage and build portable native-first CSS without changing characters."""
 import base64, hashlib, io, json, re, shutil
 from pathlib import Path
+from external_paths import external_root
 from collections import Counter
 from fontTools.ttLib import TTFont
 from fontTools import subset
@@ -8,9 +9,9 @@ from fontTools import subset
 ROOT=Path(__file__).resolve().parents[1]
 VAULT=ROOT.parents[1]
 LAB=ROOT/'数据/三模式/规则库'
-RUN=Path(json.loads((LAB/'人工核对/最新人工核对.json').read_text(encoding='utf-8'))['run'])
+RUN=ROOT/Path(json.loads((LAB/'人工核对/最新人工核对.json').read_text(encoding='utf-8'))['run'])
 OUT=RUN/'字体全面检查-20261014'
-ASSETS=Path('C:/Users/86137/Documents/Codex/codex资料/字体/Obsidian Unicode')
+ASSETS = external_root().parent.parent / '字体/Obsidian Unicode'
 CSS=VAULT/'.obsidian/snippets/unicode-font-fallback.css'
 
 def names(font):

@@ -1,6 +1,6 @@
 {
-  "run": "C:\\Users\\86137\\Documents\\Codex\\codex资料\\项目\\个人Unicode音型输入法\\worktree\\数据\\三模式\\规则库\\运行\\20261012-123535",
-  "report": "C:\\Users\\86137\\Documents\\Codex\\codex资料\\项目\\个人Unicode音型输入法\\worktree\\数据\\三模式\\规则库\\运行\\20261012-123535\\规则策略实验报告.md",
+  "run": "数据/三模式/规则库/运行/20261012-123535",
+  "report": "数据/三模式/规则库/运行/20261012-123535/规则策略实验报告.md",
   "winner": {
     "id": "shape-fine",
     "status": "provisional-score-winner",

@@ -12,7 +12,7 @@ from save_shape_pictorial_review import validate
 
 OUT=V7.parent/'20261023-pictorial-intake-review-v8'
 VERSION='pictorial-intake-20261023-v8'
-EXPORT=Path(r'C:\Users\86137\Downloads\拟物收入审核结果-2026-10-22 (1).json')
+EXPORT = Path.home() / "Downloads" / "拟物收入审核结果-2026-10-22 (1).json"
 
 
 def build():

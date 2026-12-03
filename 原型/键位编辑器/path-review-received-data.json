@@ -788,5 +788,5 @@
   "candidateStatus": "总控已精确入库；原始候选保留历史，不重复写入",
   "confirmationState": "recorded",
   "confirmationFieldCanonicalSHA256": "156345c7b57c3af3c27de55baabfddc1617978856eb5e14105d30d2e32b577ff",
-  "confirmationArchive": "C:\\Users\\86137\\Documents\\Codex\\codex资料\\项目\\个人Unicode音型输入法\\archive\\2026-10-26-24字路径答复入库\\确认与材料增量.zip"
+  "confirmationArchive": "archive/2026-10-26-24字路径答复入库/确认与材料增量.zip"
 }

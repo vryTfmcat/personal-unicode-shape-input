@@ -11,7 +11,7 @@ from save_shape_pictorial_review import validate, save_snapshot
 
 OUT = V10.parent / '20261023-pictorial-intake-review-v11'
 VERSION = 'pictorial-intake-20261023-v11'
-EXPORT = Path('C:/Users/86137/Downloads/拟物收入审核结果-2026-10-22 (2).json')
+EXPORT = Path.home() / "Downloads" / "拟物收入审核结果-2026-10-22 (2).json"
 EMOJI = EDITOR / '测试输出/pictorial-intake-review/emoji-test-17.0.txt'
 SOURCE_URL = 'https://www.unicode.org/Public/17.0.0/emoji/emoji-test.txt'
 

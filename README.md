@@ -1,5 +1,14 @@
 # Personal Unicode Shape-Phonetic Input
 
+## v0.8.0 · 全形 v8 · 84,403 字七层封版
+
+G 几何 29,372 / T 拟像 4,975 / X 附标 2,269 / Z 汉字 28,056 / Y 谚文 11,620 / W 西夏 6,959 / V 契丹与余项 1,152。A = S / U 留空，BCDA ↔ ABCD 双向可逆。
+
+- **小狼毫分层方案**。默认符号 BCDA 主方案收 37,768 个非汉字符号、0 汉字。F4 可选七层全集 ABCD、独立汉字 Z、谚文与西夏 YW。Ctrl+Shift+E 展开或收起候选面板。
+- **Windows 桌面悬浮输入器**。全形模式支持七层和两种码序，随包提供西夏与契丹字体。
+- **线上试打**。 [文字与纯符号动态键盘](https://vrytfmcat.github.io/personal-unicode-shape-input/index.html)。
+- **下载**。 [GitHub Release v0.8.0](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/tag/v0.8.0)提供 Rime／小狼毫、Windows x64 悬浮器、离线浏览器三个压缩包及 SHA-256 校验文件。
+
 Local four-round shape-overview work uses the version and privacy boundaries in
 [DEVELOPMENT.md](DEVELOPMENT.md). The current local combination is t/b v17,
 structure counts v5, subject attachments v1 and bucket-order queries. It includes
@@ -60,18 +69,6 @@ On Windows, run:
 The service binds to `127.0.0.1:8765`, saves revisioned codebooks and graph
 snapshots to project files, and publishes the new Weasel schema after isolated
 native Rime verification. Python dependencies are NumPy, Pillow and PyYAML.
-
-## Hosted collaborative editor
-
-The earlier collaborative editor is available at:
-
-<https://amd-fedor.tail73cba1.ts.net/unicode-editor/>
-
-Its runtime collaboration data is stored on the server at
-`/home/vrytfmcat/文档/unicode键位编辑器/`. The hosted version supports shared
-key submissions, server-side persistence, optimistic version-conflict
-protection, backups, and password-protected editing. Credentials are not kept
-in this repository.
 
 ## Privacy and licensing
 

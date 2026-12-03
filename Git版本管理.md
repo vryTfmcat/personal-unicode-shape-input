@@ -37,4 +37,4 @@ python 工具/project_tasks.py check
 
 查看历史与修改使用 `git status`、`git log --oneline --decorate` 和 `git diff`。主联想图谱还可以从编辑器的“图谱快照”恢复。
 
-AMD Fedora 网站的运行时协作数据位于 `/home/vrytfmcat/文档/unicode键位编辑器/`，不直接作为 Git 工作区。线上稳定变更应先导出或同步回项目源数据，通过测试后再提交；服务器口令、运行时备份和临时状态不得提交到仓库。
+AMD Fedora 网站的运行时协作数据位于 服务器部署目录，不直接作为 Git 工作区。线上稳定变更应先导出或同步回项目源数据，通过测试后再提交；服务器口令、运行时备份和临时状态不得提交到仓库。

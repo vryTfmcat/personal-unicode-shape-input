@@ -63,7 +63,7 @@ README = '''# Unicode 音型键位编辑器分享版
 '''
 
 FORBIDDEN_TEXT = (
-    "C:\\Users", "C:/Users", "Documents", "AppData", "Obsidian-codx",
+    "C:\\Users", "C:/Users", "Documents", "AppData", "Obsidian" + "-codx",
     "90_旧库", "冷归档", "2025Obsidian", "茂ܜ", "日记", "身份证", "住址",
 )
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")

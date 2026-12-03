@@ -1,7 +1,7 @@
 {
   "version": "shape-only-wedge-703-confirmed-v1",
   "date": "2026-10-16",
-  "source": "C:\\Users\\86137\\Documents\\Codex\\codex资料\\项目\\个人Unicode音型输入法\\worktree\\数据\\三模式\\规则库\\人工核对\\运行\\20261016-164722",
+  "source": "数据/三模式/规则库/人工核对/运行/20261016-164722",
   "x": {
     "categories": [
       "Mc",
@@ -3651,7 +3651,7 @@
     "groupBy": "轮廓、比例、结构、部件布局与疏密"
   },
   "acceptedRefinement": {
-    "source": "C:\\Users\\86137\\Documents\\Codex\\codex资料\\项目\\个人Unicode音型输入法\\worktree\\数据\\三模式\\规则库\\邻域优化\\运行\\20261015-140139",
+    "source": "数据/三模式/规则库/邻域优化/运行/20261015-140139",
     "count": 262,
     "members": [
       172,
@@ -3921,7 +3921,7 @@
   },
   "acceptedShapeRefinements": [
     {
-      "source": "C:\\Users\\86137\\Documents\\Codex\\codex资料\\项目\\个人Unicode音型输入法\\worktree\\数据\\三模式\\规则库\\邻域优化\\运行\\20261016-165346",
+      "source": "数据/三模式/规则库/邻域优化/运行/20261016-165346",
       "count": 703,
       "members": [
         10042,

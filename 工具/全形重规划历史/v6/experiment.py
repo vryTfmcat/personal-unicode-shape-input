@@ -3,13 +3,15 @@ import argparse
 from collections import Counter, defaultdict
 from pathlib import Path
 import re
+import runpy
 from geometry import OUT, ROOT, THRESHOLDS, V41, V5, checksummed, digest, read
 from extract import FEATURES, OUTPUT, P, save, extract
 from pictorial import ALLOC, AUDIT, DETAIL, INTAKE, analyze
 from rules import classify, D_KEYS, NAMES
 
 RESULT=OUT/"BCD分配结果-全域-v6.json"
-PROJECT=ROOT.parents[3]/"Obsidian/Obsidian-codx/70_unicode/个人Unicode音型输入法/理论"
+vault_root = runpy.run_path(str(ROOT / "工具/external_paths.py"))["vault_root"]
+PROJECT = vault_root() / "70_unicode/个人Unicode音型输入法/理论"
 SPEC=PROJECT/"全形模式-BCD规则重构草案-v6-2026-11-24.md"
 TASK=PROJECT/"派发单-Codex-v6-BCD规则重构与tb双方案-2026-11-24.md"
 BASE=V41/"BC分配结果-全域-v4.1.json"

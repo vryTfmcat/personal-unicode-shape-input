@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="jade">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+  <title>Unicode 全形 v8 悬浮输入器</title>
+  <link rel="stylesheet" href="overlay.css">
+  <script defer src="data/v8-batch3.js"></script>
+  <script defer src="data/three-modes-data.js"></script>
+  <script defer src="v7-symbol-map.js"></script>
+  <script defer src="v7-engine.js"></script>
+  <script defer src="three-modes.js"></script>
+  <script defer src="overlay.js"></script>
+</head>
+<body>
+<main id="overlay" tabindex="-1">
+  <header id="toolbar" aria-label="拖动悬浮窗">
+    <button id="mode" type="button" class="mode-pill" title="模式菜单（Ctrl+`）">
+      <span id="modeIcon" class="mode-icon" aria-hidden="true"></span>
+      <span id="modeLabel">全形</span>
+    </button>
+    <button id="mini" type="button" title="切换迷你条与动态键盘（Ctrl+Shift+K）">迷你</button>
+    <button id="version" type="button" title="切换键盘版本（文字说明 / 纯符号）">文字</button>
+    <span class="grab" id="targetApp" title="按住此处拖动窗口">→ 未锁定</span>
+    <button id="peek" type="button" class="icon-btn" title="按住或按住 Alt 透视底下内容" aria-label="透视底下内容">
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M1.5 8s2.4-4 6.5-4 6.5 4 6.5 4-2.4 4-6.5 4-6.5-4-6.5-4Z"/>
+        <circle cx="8" cy="8" r="2"/>
+      </svg>
+    </button>
+    <button id="pin" type="button" class="icon-btn" title="切换单次与连续钉住" aria-label="钉住">
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M5.2 2.5h5.6l-.8 4 2 2v1.2H4V8.5l2-2-.8-4ZM8 9.7v4.3"/>
+      </svg>
+    </button>
+    <button id="theme" type="button" class="icon-btn" title="切换主题配色（墨玉 / 黑曜 / 云宣）" aria-label="切换主题">
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4">
+        <circle cx="8" cy="8" r="5.5"/>
+        <path d="M8 2.5a5.5 5.5 0 0 0 0 11Z" fill="currentColor" stroke="none"/>
+      </svg>
+    </button>
+    <button id="lookup" type="button" class="icon-btn" title="反查与码点直查（菜单 U）" aria-label="反查与码点直查">U</button>
+    <button id="inspect" type="button" class="icon-btn" title="候选详情与收藏（菜单 I）" aria-label="候选详情">I</button>
+    <button id="close" type="button" class="icon-btn close-btn" title="隐藏（Esc）" aria-label="隐藏">×</button>
+  </header>
+
+  <section id="modeMenu" hidden aria-label="模式与外观设置">
+    <div class="menu-section">
+      <span class="menu-title">模式预设（1–4）</span>
+      <div class="options">
+        <button data-preset="block" type="button"><span class="swatch sw-b"></span>1 区块</button>
+        <button data-preset="shape" type="button"><span class="swatch sw-s"></span>2 全形</button>
+        <button data-preset="personal" type="button"><span class="swatch sw-p"></span>3 收藏</button>
+        <button data-preset="mixed" type="button"><span class="swatch sw-m"></span>4 混合</button>
+        <button id="english" type="button">EN 英文直通</button>
+      </div>
+    </div>
+    <div class="menu-section">
+      <span class="menu-title">来源叠加（B/S/P）与全形子层</span>
+      <div class="options">
+        <button id="srcBlock" data-src="block" type="button"><span class="swatch sw-b"></span>B 区块</button>
+        <button id="srcShape" data-src="shape" type="button"><span class="swatch sw-s"></span>S 全形</button>
+        <button id="srcPersonal" data-src="personal" type="button"><span class="swatch sw-p"></span>P 收藏</button>
+        <span class="sep"></span>
+        <button data-layer="G" type="button">形</button>
+        <button data-layer="T" type="button">拟</button>
+        <button data-layer="X" type="button">附</button>
+        <button data-layer="Z" type="button">汉</button>
+        <button data-layer="Y" type="button">谚</button>
+        <button data-layer="W" type="button">夏</button>
+        <button data-layer="V" type="button">契</button>
+        <button id="order" type="button" title="切换编码顺序">BCDA</button>
+      </div>
+    </div>
+    <div class="menu-section">
+      <span class="menu-title">透视与显示</span>
+      <div class="options">
+        <button data-opacity="0.96" type="button">96%清晰</button>
+        <button data-opacity="0.82" type="button">82%通透</button>
+        <button data-opacity="0.60" type="button">60%幽灵</button>
+        <label><input id="autoGhost" type="checkbox">移开半透</label>
+        <label><input id="fixedOrder" type="checkbox">纯规则序</label>
+        <label><input id="alpha" type="checkbox">字母</label>
+        <label><input id="hint" type="checkbox">提示</label>
+        <button id="output" type="button">上屏·自动</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="composition" aria-label="组字与候选">
+    <div class="composition-head">
+      <div id="slots" aria-label="组字槽位"></div>
+      <button id="group" type="button" title="切换半码候选聚合方式">G8</button>
+      <button id="commitAll" type="button" title="一键打出全部候选（Ctrl+Shift+A；Shift+点击加空格）">全打</button>
+      <button id="expand" type="button" title="展开或收起候选（Ctrl+Shift+E）">全铺</button>
+    </div>
+    <div id="candidates" aria-label="候选字"></div>
+    <div class="candidate-foot">
+      <output id="summary" aria-live="polite"></output>
+      <div id="pages" hidden>
+        <button id="previous" type="button" title="上一页（PageUp）">‹</button>
+        <button id="next" type="button" title="下一页（PageDown）">›</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="keyboard" hidden aria-label="动态键盘">
+    <div id="keys"></div>
+    <output id="hover" hidden></output>
+  </section>
+
+  <section id="drawer" hidden aria-label="反查或候选详情">
+    <div class="drawer-head">
+      <strong id="drawerTitle"></strong>
+      <button id="closeDrawer" type="button" aria-label="关闭抽屉">×</button>
+    </div>
+    <div id="lookupPanel" hidden>
+      <div class="search">
+        <input id="query" type="text" autocomplete="off" spellcheck="false"
+               placeholder="码点 U+11320 / 序列 / 名称 ARROW / 字符 / 编码" aria-label="反查与码点直查">
+        <button id="paste" type="button">剪贴板</button>
+      </div>
+      <div id="cpBox" hidden></div>
+      <div id="results"></div>
+    </div>
+    <div id="inspectPanel" hidden></div>
+  </section>
+
+  <output id="notice" hidden role="status"></output>
+</main>
+</body>
+</html>
