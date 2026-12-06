@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交互浏览器 · v8 · 84,403 字</title>
+<link rel="stylesheet" href="viewer.css">
+<script defer src="keymap-data.js"></script>
+<script defer src="viewer.js"></script>
+</head>
+<body data-view="browse">
+<main>
+<header class="bar"><h1>交互浏览器 · v8（84,403 字）</h1><div class="bar-links"><a href="../index.html">← 返回总览</a><a href="map.html">全域地图 ↗</a><a href="../audit/visual-buckets.html">视觉归桶审图 ↗</a></div></header>
+<nav id="layers" aria-label="码层"></nav>
+<section class="pane"><form id="form"><label for="query">码位、字符、主码或 D3</label><div class="search"><input id="query" type="search" placeholder="U+AC00、가、AAAY" autocomplete="off"><label><select id="order" aria-label="码序"><option>BCDA</option><option>ABCD</option></select></label><button type="submit">查询</button></div></form><div id="browsekeys" aria-label="逐键浏览"></div></section>
+<section class="pane results" aria-labelledby="resultsLabel">
+<h2 id="resultsLabel">候选</h2><div id="filters" aria-label="D 键"></div><p id="stats" role="status"></p>
+<div id="cards"></div><button id="more" type="button">更多候选</button>
+</section>
+</main>
+</body></html>
+
