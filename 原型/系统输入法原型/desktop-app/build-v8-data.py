@@ -9,7 +9,27 @@ from pathlib import Path
 DESKTOP = Path(__file__).resolve().parent
 BASELINE_SHA256 = "8e2cd21ad08531ad3d6acbcfc6ea6fc15c6333fc68e34e5dae101180aba0135f"
 ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-OLD_B = ["原始初声", "原始中声", "原始终声", "兼容辅音", "兼容元音", "古字母扩展", "填充符"]
+OLD_B = [
+    ("初", "原始初声"),
+    ("中", "原始中声"),
+    ("终", "原始终声"),
+    ("辅", "兼容辅音"),
+    ("元", "兼容元音"),
+    ("古", "古字母扩展"),
+    ("填", "填充符"),
+]
+V_REST_B = [
+    ("㆒", "训读声调", "余项·汉文训读与声调"),
+    ("㊀", "带圈日韩", "余项·带圈日韩记号"),
+    ("㈠", "括号表意", "余项·括号韩文与表意符号"),
+    ("㍉", "方框复合", "余项·方框复合词"),
+    ("ｱ", "半角假名", "余项·半角片假名及其标点"),
+    ("ﾡ", "半角谚文", "余项·半角谚文字母"),
+    ("仮", "假名扩展B", "余项·假名扩展 B"),
+    ("夏", "西夏补充", "余项·西夏补充构件"),
+    ("。", "表意标点", "余项·表意标点与重复记号"),
+    ("︒", "其他余项", "余项·其他余项"),
+]
 L_KEYS = list("ᄀᄁᄂᄃᄄᄅᄆᄇᄈᄉᄊᄋᄌᄍᄎᄏᄐᄑᄒ")
 M_KEYS = list("ᅡᅢᅣᅤᅥᅦᅧᅨᅩᅪᅫᅬᅭᅮᅯᅰᅱᅲᅳᅴᅵ")
 T_KEYS = [
@@ -43,8 +63,8 @@ def build_ywv_semantics(key_design):
         if i < len(L_KEYS):
             y_b[k] = [L_KEYS[i], "初声 " + L_KEYS[i], "谚文初声 " + L_KEYS[i]]
         else:
-            lbl = OLD_B[i - len(L_KEYS)]
-            y_b[k] = [lbl[0], lbl, "谚文·" + lbl]
+            sym, lbl = OLD_B[i - len(L_KEYS)]
+            y_b[k] = [sym, lbl, "谚文·" + lbl]
     y_c = {ABC[i]: [M_KEYS[i], "中声 " + M_KEYS[i], "谚文中声 " + M_KEYS[i]] for i in range(len(M_KEYS))}
     y_d = {ABC[i]: [T_KEYS[i].split("/")[0], T_KEYS[i], "谚文终声 " + T_KEYS[i]] for i in range(len(T_KEYS))}
 
@@ -56,14 +76,13 @@ def build_ywv_semantics(key_design):
 
     v_b = {}
     khitan = key_design["V"]["khitan"]
-    rest = key_design["V"]["rest"]
     for i, k in enumerate(ABC):
         if i < 16:
             rep = chr(int(khitan[k][0][2:], 16))
             v_b[k] = [rep, f"契丹 {k}簇", f"契丹小字几何簇 {k}（代表 {rep}）"]
         else:
-            lbl = rest[i - 16]
-            v_b[k] = [k, lbl[:5], f"余项·{lbl}"]
+            sym, short, full = V_REST_B[i - 16]
+            v_b[k] = [sym, short, full]
 
     return {
         "Y": {"B": y_b, "C": y_c, "D": y_d},
@@ -83,8 +102,10 @@ def main():
     key_design = json.loads((args.baseline.parent / "key-design.json").read_text(encoding="utf-8"))
     batch3_baseline = json.loads((args.baseline.resolve().parent.parent.parent / "整体重规划-20261203-v8-Z批次导入/batch3/baseline.json").read_text(encoding="utf-8"))
 
-    sprite_data = read_js_data(DESKTOP.parent / "data/v7-a1/keymap-data.js")
-    sprites = {(int(row[0][2:], 16), row[1]): row[5:7] for row in sprite_data["rows"]}
+    sprite_manifest = json.loads((DESKTOP.parent / "data/v8-sprites/manifest.json").read_text(encoding="utf-8"))
+    sprite_entries = sprite_manifest["entries"]
+    compat_doc = json.loads((DESKTOP.parent / "data/compat-cmaps.json").read_text(encoding="utf-8"))
+    compat_masks = compat_doc["masks"]
     rows = []
     for cp, row in data["rows"].items():
         codepoint = int(cp[2:], 16)
@@ -95,10 +116,13 @@ def main():
         assert row["ABCD"] == bcda[-1] + bcda[:3]
         assert all(re.fullmatch("[A-Z]{3}", code) for code in d3)
         representative = data["buckets"][bcda]["representativeChar"] == char
-        sheet, slot = sprites.get((codepoint, char), (-1, -1))
+        sheet, slot = sprite_entries.get(f"{cp}\t{char}", (-1, -1))
         rows.append([cp, char, row["layer"], bcda, d3, sheet, slot,
                      primary_weight(row, representative)])
     rows.sort(key=lambda row: (row[3], -row[7], ord(row[1])))
+    compat_chars = [str(compat_masks[row[0]]) for row in rows]
+    compat_str = "".join(compat_chars)
+    assert len(compat_str) == len(rows) and all(ch in "01234567" for ch in compat_str)
     assert collections.Counter(row[2] for row in rows) == {
         "G": 29372, "T": 4975, "X": 2269, "Z": 28056,
         "Y": 11620, "W": 6959, "V": 1152,
@@ -107,15 +131,17 @@ def main():
     buckets = {}
     for code, bucket in data["buckets"].items():
         char = bucket["representativeChar"]
-        sprite = sprites.get((ord(char), char), (-1, -1)) if len(char) == 1 else (-1, -1)
+        sprite = sprite_entries.get(f"U+{ord(char):04X}\t{char}", (-1, -1)) if len(char) == 1 else (-1, -1)
         buckets[code] = [char, bucket["count"], *sprite]
     payload = {
         "version": data["version"],
+        "spriteCount": sprite_manifest["sheetCount"],
         "bNames": batch3_baseline["bNames"],
         "cells": batch3_baseline["cells"],
         "dKeys": batch3_baseline["dKeys"],
         "zSemantics": batch3_baseline["zSemantics"],
         "ywvSemantics": build_ywv_semantics(key_design),
+        "compat": compat_str,
         "rows": rows,
         "buckets": buckets,
     }

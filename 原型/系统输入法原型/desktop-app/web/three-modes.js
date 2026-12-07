@@ -41,13 +41,15 @@
       arr.push(e.code);
     }
 
-    // Index v7-A1 rows by text for enrichment & cross-lookup
+    // Index v7-A1 / v8 rows by text for enrichment & cross-lookup
     const shapeRowByText = new Map();
     if (v7Data?.rows) {
+      const compatStr = typeof v7Data.compat === 'string' ? v7Data.compat : '';
       for (let i = 0; i < v7Data.rows.length; i++) {
         const r = v7Data.rows[i];
         const ch = r[1];
         if (!shapeRowByText.has(ch)) {
+          const compat = i < compatStr.length ? parseInt(compatStr[i], 10) : 7;
           shapeRowByText.set(ch, {
             cp: r[0],
             cpInt: parseInt(r[0].slice(2), 16),
@@ -58,9 +60,20 @@
             d3: r[4] || [],
             sheet: r[5],
             slot: r[6],
+            compat,
+            tier: compat === 7 ? 1 : compat === 0 ? 3 : 2,
           });
         }
       }
+    }
+
+    function passesTextCompat(text, compatFilter, platformBit) {
+      if (!compatFilter || compatFilter === 'all') return true;
+      const sr = shapeRowByText.get(text) || v7Engine.getRowByChar(text);
+      if (!sr) return true;
+      if (compatFilter === 'universal') return sr.tier === 1;
+      if (compatFilter === 'local') return (sr.compat & (platformBit || 1)) !== 0;
+      return true;
     }
 
     function getMetaForCodepoint(cpInt) {
@@ -143,14 +156,16 @@
     }
 
     function queryCombined(state, favorites) {
-      const { sources, layer, order, seq, groupMode } = state;
+      const { sources, layer, order, seq, groupMode, compatFilter = 'all', platformBit = 1 } = state;
       if (isOnlyShape(sources)) {
-        const res = v7Engine.getCandidates({ layer, order, seq, groupMode });
+        const res = v7Engine.getCandidates({ layer, order, seq, groupMode, compatFilter, platformBit });
         return {
           ...res,
           pureShape: true,
           items: res.items.map((item) => ({
             ...item,
+            compat: item.compat ?? item.row?.compat ?? 7,
+            tier: item.tier ?? item.row?.tier ?? 1,
             sources: ['S'],
             text: item.type === 'bucket' ? item.repChar : item.row.ch,
           })),
@@ -183,7 +198,11 @@
               d3: [],
               sheet: -1,
               slot: -1,
+              compat: 7,
+              tier: 1,
             },
+            compat: shapeRow?.compat ?? 7,
+            tier: shapeRow?.tier ?? 1,
             sources: [],
             sourceCodes: {},
             bestExact: false,
@@ -212,11 +231,12 @@
       }
       if (sources.block) {
         for (const b of queryBlock(seqStr)) {
+          if (!passesTextCompat(b.text, compatFilter, platformBit)) continue;
           upsert(b.text, 'B', b.code, b.exact);
         }
       }
       if (sources.shape) {
-        const sRes = v7Engine.getCandidates({ layer, order, seq, groupMode: 'flat' });
+        const sRes = v7Engine.getCandidates({ layer, order, seq, groupMode: 'flat', compatFilter, platformBit });
         for (const item of sRes.items) {
           const r = item.row;
           upsert(r.ch, 'S', item.displayCode, item.displayCode === seqStr, { shapeRow: r });
@@ -240,14 +260,14 @@
     }
 
     function getStageKeys(state, favorites) {
-      const { sources, layer, order, seq } = state;
+      const { sources, layer, order, seq, compatFilter = 'all', platformBit = 1 } = state;
       if (isOnlyShape(sources)) {
-        return v7Engine.getStageKeys({ layer, order, seq });
+        return v7Engine.getStageKeys({ layer, order, seq, compatFilter, platformBit });
       }
 
       const seqStr = seq.join('');
       const idx = seq.length;
-      const shapeStage = sources.shape ? v7Engine.getStageKeys({ layer, order, seq }) : null;
+      const shapeStage = sources.shape ? v7Engine.getStageKeys({ layer, order, seq, compatFilter, platformBit }) : null;
 
       // Count block & personal next keys
       const blockCounts = Object.create(null);
@@ -256,7 +276,7 @@
       if (sources.block) {
         for (let i = 0; i < blockEntries.length; i++) {
           const e = blockEntries[i];
-          if (!seqStr || e.code.startsWith(seqStr)) {
+          if ((!seqStr || e.code.startsWith(seqStr)) && passesTextCompat(e.text, compatFilter, platformBit)) {
             blockTotal++;
             if (idx < e.code.length) {
               const nextKey = e.code[idx];

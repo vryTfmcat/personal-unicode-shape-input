@@ -36,6 +36,7 @@ internal sealed record OverlayConfig
     public double Opacity { get; init; } = 0.88;
     public bool AutoGhost { get; init; }
     public bool FixedOrderOnly { get; init; }
+    public string CompatFilter { get; init; } = "all";
     public SourceConfig Sources { get; init; } = new();
     public int? X { get; init; }
     public int? Y { get; init; }
@@ -48,6 +49,13 @@ internal sealed record OverlayConfig
         "light" or "paper" => "paper",
         "obsidian" => "obsidian",
         _ => "jade"
+    };
+
+    internal static string NormalizeCompat(string? value) => value switch
+    {
+        "local" => "local",
+        "universal" => "universal",
+        _ => "all"
     };
 
     internal static double NormalizeOpacity(double value) =>
@@ -66,6 +74,7 @@ internal sealed record OverlayConfig
             ClipboardRestoreDelayMs = Math.Clamp(config.ClipboardRestoreDelayMs, 120, 2000),
             Order = config.Order == "ABCD" ? "ABCD" : "BCDA",
             Opacity = NormalizeOpacity(config.Opacity),
+            CompatFilter = NormalizeCompat(config.CompatFilter),
             Sources = (config.Sources ?? new SourceConfig()).EnsureAtLeastOne()
         };
     }

@@ -1,4 +1,10 @@
 @font-face {
+  font-family: "Segoe UI Key Symbols";
+  src: local("Segoe UI Symbol");
+  unicode-range: U+20D0-20FF, U+2190-23FF, U+2500-27BF, U+2900-2BFF;
+}
+
+@font-face {
   font-family: "Noto Serif Tangut";
   src: url("fonts/NotoSerifTangut-Regular.ttf") format("truetype");
   font-display: swap;
@@ -386,6 +392,15 @@ button.primary:hover:not(:disabled) { filter: brightness(1.06); }
 .cand-glyph-wrap { height: 32px; display: flex; align-items: center; justify-content: center; gap: 3px; margin-top: 4px; }
 .cand-char { font-size: 20px; line-height: 1.1; }
 .cand-sub { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+.compat-warn {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+}
 
 /* 雪碧图：白底黑字灰度图，深色自动反色去黑底 */
 .sp {
@@ -498,6 +513,7 @@ button.primary:hover:not(:disabled) { filter: brightness(1.06); }
   line-height: 1;
 }
 .vk-sym {
+  font-family: "Segoe UI Key Symbols", "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", var(--font-sans);
   font-size: 18px;
   line-height: 1.1;
   color: var(--accent);

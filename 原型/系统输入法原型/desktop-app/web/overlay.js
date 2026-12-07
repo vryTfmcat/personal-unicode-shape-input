@@ -12,7 +12,7 @@
     for (const [name, meanings] of Object.entries({ B: data.bNames, C: data.cells, D: data.dKeys })) {
       symbols[name] = Object.fromEntries(Object.entries(meanings).map(([key, full]) => {
         const existing = symbols[name][key];
-        return [key, existing?.full === full ? existing : { sym: existing?.sym ?? key, short: full.slice(0, 6), full }];
+        return [key, existing?.full === full ? existing : { sym: existing?.sym ?? key.slice(-1), short: existing?.short ?? full.slice(0, 6), full }];
       }));
     }
     v7Engine = window.V7Engine.createEngine(data, symbols);
@@ -42,6 +42,7 @@
     opacity: 0.88,
     autoGhost: false,
     fixedOrderOnly: false,
+    compatFilter: 'all',
     sources: { block: false, shape: true, personal: false },
   };
 
@@ -96,7 +97,7 @@
     node.setAttribute('role', 'img');
     node.setAttribute('aria-label', showChar(ch));
     node.style.setProperty('--unit', size + 'px');
-    node.style.backgroundImage = 'url("data/v7-a1/sprites/s' + String(sheet).padStart(2, '0') + '.png")';
+    node.style.backgroundImage = 'url("data/v8-sprites/s' + String(sheet).padStart(2, '0') + '.png")';
     node.style.backgroundSize = (50 * size) + 'px auto';
     node.style.backgroundPosition = (-slot % 50 * size) + 'px ' + (-Math.floor(slot / 50) * size) + 'px';
     return node;
@@ -285,7 +286,7 @@
   }
 
   function render() {
-    const engineState = { ...state, order: prefs.order, sources: prefs.sources };
+    const engineState = { ...state, order: prefs.order, sources: prefs.sources, compatFilter: prefs.compatFilter, platformBit: 1 };
     stage = threeEngine.getStageKeys(engineState, userData.favorites);
     candidates = threeEngine.queryCombined(engineState, userData.favorites);
 
@@ -317,6 +318,9 @@
     }
     for (const item of $('modeMenu').querySelectorAll('[data-opacity]')) {
       item.classList.toggle('active', Math.abs(Number(item.dataset.opacity) - prefs.opacity) < 0.04);
+    }
+    for (const item of $('modeMenu').querySelectorAll('[data-compat]')) {
+      item.classList.toggle('active', item.dataset.compat === prefs.compatFilter);
     }
 
     $('order').textContent = prefs.order;
@@ -406,6 +410,14 @@
           ? `${item.displayCode} · ${item.count} 字`
           : `${showChar(ch)} ${row.cp} · ${srcList.join('+')}`;
       }
+      const cTier = item.tier ?? item.row?.tier ?? 1;
+      const cMask = item.compat ?? item.row?.compat ?? 7;
+      if (cTier === 3 || (cMask & 1) === 0) {
+        const warn = textNode('span', '', 'compat-warn');
+        warn.title = cTier === 3 ? 'T3：需额外字体，目标应用可能显示方框' : 'Win 系统原生字库未收录';
+        card.append(warn);
+        card.title += '（可能缺字）';
+      }
       return card;
     });
 
@@ -433,6 +445,8 @@
       if (candidates.mode === 'grouped') summary += ' · ' + candidates.bucketCount.toLocaleString() + ' 桶';
       if (count > 1) summary += ' · ' + (page + 1) + '/' + count + ' 页';
     }
+    if (prefs.compatFilter === 'local') summary += ' · 本机可显';
+    else if (prefs.compatFilter === 'universal') summary += ' · 通用 T1';
     $('summary').textContent = summary;
   }
 
@@ -567,6 +581,14 @@
     panel.replaceChildren(head, metaLines, codeLines, parts, favForm);
     if (det.shapeRow?.d3?.length) {
       panel.append(textNode('div', 'D3 次路径 · ' + det.shapeRow.d3.join('、'), 'inspect-meta'));
+    }
+    if (det.shapeRow) {
+      const m = det.shapeRow.compat ?? 7;
+      const t = det.shapeRow.tier ?? (m === 7 ? 1 : m === 0 ? 3 : 2);
+      const compatText = t === 1 ? '兼容 T1 · 全平台通用（Win / 安卓 / 鸿蒙）'
+        : t === 3 ? '兼容 T3 · 需额外字体（目标应用未装专有字体时可能显示方框）'
+        : '兼容 T2 · 部分平台（' + [[1, 'Win'], [2, '安卓'], [4, '鸿蒙']].filter(([b]) => m & b).map((x) => x[1]).join(' / ') + '）';
+      panel.append(textNode('div', compatText, 'inspect-meta'));
     }
   }
 
@@ -908,6 +930,11 @@
     else if (item.dataset.src) toggleSource(item.dataset.src);
     else if (item.dataset.layer) selectLayer(item.dataset.layer);
     else if (item.dataset.opacity) setting('opacity', Number(item.dataset.opacity));
+    else if (item.dataset.compat) {
+      state.selected = 0;
+      state.menu = false;
+      setting('compatFilter', item.dataset.compat);
+    }
   };
 
   $('toolbar').onpointerdown = (event) => {
@@ -960,8 +987,8 @@
 
   window.verifyOverlayAssets = async () => {
     try {
-      const sprites = await Promise.all(Array.from({ length: 14 }, async (_, i) => {
-        const path = 'data/v7-a1/sprites/s' + String(i).padStart(2, '0') + '.png';
+      const sprites = await Promise.all(Array.from({ length: 18 }, async (_, i) => {
+        const path = 'data/v8-sprites/s' + String(i).padStart(2, '0') + '.png';
         const response = await fetch(path);
         if (!response.ok) throw Error(path + ' · HTTP ' + response.status);
         const image = await createImageBitmap(await response.blob());

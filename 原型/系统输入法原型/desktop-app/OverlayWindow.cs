@@ -459,6 +459,7 @@ internal sealed class OverlayWindow : Form
             "opacity" => config with { Opacity = OverlayConfig.NormalizeOpacity(value.GetDouble()) },
             "autoGhost" => config with { AutoGhost = value.GetBoolean() },
             "fixedOrderOnly" => config with { FixedOrderOnly = value.GetBoolean() },
+            "compatFilter" => config with { CompatFilter = OverlayConfig.NormalizeCompat(value.GetString()) },
             "sources" => config with
             {
                 Sources = (JsonSerializer.Deserialize<SourceConfig>(value.GetRawText(), MessageJson) ?? config.Sources)

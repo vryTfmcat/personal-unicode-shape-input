@@ -15,8 +15,8 @@
              Link="web/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../data/three-modes-data.js"
              Link="web/data/three-modes-data.js" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <Content Include="../data/v7-a1/**"
-             Link="web/data/v7-a1/%(RecursiveDir)%(Filename)%(Extension)"
+    <Content Include="../data/v8-sprites/**"
+             Link="web/data/v8-sprites/%(RecursiveDir)%(Filename)%(Extension)"
              CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <InternalsVisibleTo Include="UnicodeImeOverlay.Tests" />
   </ItemGroup>
