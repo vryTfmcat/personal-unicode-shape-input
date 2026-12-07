@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>v8 · 84,403 纯符号动态键盘 · 个人 Unicode 输入法原型</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="app.css?v=20261203.2">
+  <link rel="stylesheet" href="app.css?v=20261207.1">
 </head>
 <body data-keyboard-mode="symbol">
   <header class="topbar">
@@ -97,6 +97,9 @@
           <button type="button" data-order="ABCD"><strong>ABCD 顺序</strong><br><span class="muted">先视觉/大类后规则</span></button>
           <button type="button" data-group="grouped"><strong>G8 聚合代表字</strong><br><span class="muted">半码每桶一代表</span></button>
           <button type="button" data-group="flat"><strong>平铺全部候选</strong><br><span class="muted">半码直接平铺字符</span></button>
+          <button type="button" data-compat="all"><strong>全库 84,403</strong><br><span class="muted">显示全部字符</span></button>
+          <button type="button" data-compat="local"><strong>本机可显</strong><br><span class="muted">当前系统字库支持</span></button>
+          <button type="button" data-compat="universal"><strong>通用 T1 · 64,698</strong><br><span class="muted">Win/安卓/鸿蒙通用</span></button>
         </div>
       </div>
     </section>
@@ -142,9 +145,9 @@
       });
     })();
   </script>
-  <script defer src="data/v8-batch3.js?v=20261203.2"></script>
-  <script defer src="v7-symbol-map.js?v=20261203.2"></script>
-  <script defer src="v7-engine.js?v=20261203.2"></script>
-  <script defer src="app.js?v=20261203.2"></script>
+  <script defer src="data/v8-batch3.js?v=20261207.1"></script>
+  <script defer src="v7-symbol-map.js?v=20261207.1"></script>
+  <script defer src="v7-engine.js?v=20261207.1"></script>
+  <script defer src="app.js?v=20261207.1"></script>
 </body>
 </html>

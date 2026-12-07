@@ -8,18 +8,24 @@
       throw new Error('缺少 V7_DATA 或 V7_SYMBOL_MAP');
     }
 
-    const rows = data.rows.map((r, idx) => ({
-      id: idx,
-      cp: r[0],
-      cpInt: parseInt(r[0].slice(2), 16),
-      ch: r[1],
-      layer: r[2],
-      bcda: r[3],
-      abcd: r[3][3] + r[3].slice(0, 3),
-      d3: r[4] || [],
-      sheet: r[5],
-      slot: r[6],
-    }));
+    const compatStr = typeof data.compat === 'string' ? data.compat : '';
+    const rows = data.rows.map((r, idx) => {
+      const compat = idx < compatStr.length ? parseInt(compatStr[idx], 10) : 7;
+      return {
+        id: idx,
+        cp: r[0],
+        cpInt: parseInt(r[0].slice(2), 16),
+        ch: r[1],
+        layer: r[2],
+        bcda: r[3],
+        abcd: r[3][3] + r[3].slice(0, 3),
+        d3: r[4] || [],
+        sheet: r[5],
+        slot: r[6],
+        compat,
+        tier: compat === 7 ? 1 : compat === 0 ? 3 : 2,
+      };
+    });
 
     const v8 = Boolean(data.zSemantics);
     const hasYwv = Boolean(data.ywvSemantics);
@@ -52,13 +58,21 @@
       return order === 'ABCD' ? row.abcd : row.bcda;
     }
 
-    function filterByPrefix(layer, order, seqStr) {
+    function passesCompat(row, compatFilter, platformBit) {
+      if (!compatFilter || compatFilter === 'all') return true;
+      if (compatFilter === 'universal') return row.tier === 1;
+      if (compatFilter === 'local') return (row.compat & (platformBit || 1)) !== 0;
+      return true;
+    }
+
+    function filterByPrefix(layer, order, seqStr, compatFilter, platformBit) {
       const pool = byLayer[layer] || [];
-      if (!seqStr) return pool;
+      const checkCompat = Boolean(compatFilter && compatFilter !== 'all');
+      if (!seqStr && !checkCompat) return pool;
       const out = [];
       for (let i = 0; i < pool.length; i++) {
         const r = pool[i];
-        if (codeFor(r, order).startsWith(seqStr)) {
+        if ((!seqStr || codeFor(r, order).startsWith(seqStr)) && (!checkCompat || passesCompat(r, compatFilter, platformBit))) {
           out.push(r);
         }
       }
@@ -233,7 +247,7 @@
     }
 
     function getStageKeys(state) {
-      const { order, layer, seq } = state;
+      const { order, layer, seq, compatFilter = 'all', platformBit = 1 } = state;
       const stepIdx = Math.min(seq.length, 3);
       const stageTitle = describeStage(layer, order, stepIdx);
 
@@ -260,7 +274,7 @@
       }
 
       const seqStr = seq.join('');
-      const currentPool = filterByPrefix(layer, order, seqStr);
+      const currentPool = filterByPrefix(layer, order, seqStr, compatFilter, platformBit);
       const isComplete = seq.length >= 4;
 
       // 按下一位字母分桶统计
@@ -279,16 +293,18 @@
           const activeThis = seq[3] === k;
           const bcda = order === 'ABCD' ? (seqStr.slice(1) + seqStr[0]) : seqStr;
           const bi = activeThis ? getBucketInfo(bcda) : null;
+          const repRow = activeThis ? (currentPool.find((x) => x.ch === bi?.repChar) || currentPool[0] || null) : null;
+          const sp = repRow && repRow.sheet >= 0 ? [repRow.sheet, repRow.slot] : (bi && bi.sheet >= 0 ? [bi.sheet, bi.slot] : null);
           resultKeys[k] = {
             key: k,
             enabled: false,
             active: activeThis,
             count: activeThis ? currentPool.length : 0,
-            sym: bi ? bi.repChar : '·',
-            short: bi ? `代表 ${bi.repChar}` : '已满4位',
-            full: bi ? `当前已选中四码 ${seqStr}（${currentPool.length} 字）` : '已输入 4 位编码，请选字或退格',
-            sprite: bi && bi.sheet >= 0 ? [bi.sheet, bi.slot] : null,
-            repChar: bi ? bi.repChar : null,
+            sym: repRow ? repRow.ch : (bi ? bi.repChar : '·'),
+            short: repRow ? '代表' : '已满4位',
+            full: repRow ? `当前已选中四码 ${seqStr}（${currentPool.length} 字）` : '已输入 4 位编码，请选字或退格',
+            sprite: sp,
+            repChar: repRow ? repRow.ch : (bi ? bi.repChar : null),
             nextSeq: null,
           };
           continue;
@@ -298,9 +314,14 @@
         const prefix = seqStr + k;
         const secondary = d3Prefixes[layer]?.get(prefix);
         let secondaryCount = 0;
+        let firstSec = null;
         if (secondary) {
           for (const row of secondary) {
-            if (!codeFor(row, order).startsWith(prefix)) secondaryCount++;
+            if (!passesCompat(row, compatFilter, platformBit)) continue;
+            if (!codeFor(row, order).startsWith(prefix)) {
+              if (!firstSec) firstSec = row;
+              secondaryCount++;
+            }
           }
         }
         const count = list.length + secondaryCount;
@@ -311,10 +332,11 @@
         let sprite = null;
         let repChar = null;
 
-        if (!list.length && secondaryCount) {
-          sym = secondary.values().next().value.ch;
+        if (!list.length && secondaryCount && firstSec) {
+          sym = firstSec.ch;
           short = 'D3 次路径';
           full = prefix + ' · D3 次路径';
+          if (firstSec.sheet >= 0) sprite = [firstSec.sheet, firstSec.slot];
         }
         if (list.length > 0) {
           const nextSeqStr = prefix;
@@ -323,28 +345,47 @@
             const bcda = order === 'ABCD' ? (nextSeqStr.slice(1) + nextSeqStr[0]) : nextSeqStr;
             const bi = getBucketInfo(bcda);
             if (bi) {
-              repChar = bi.repChar;
-              if (bi.sheet >= 0) sprite = [bi.sheet, bi.slot];
+              const repRow = list.find((x) => x.ch === bi.repChar) || list[0];
+              repChar = repRow.ch;
+              if (repRow.sheet >= 0) sprite = [repRow.sheet, repRow.slot];
+              else if (bi.sheet >= 0 && compatFilter === 'all') sprite = [bi.sheet, bi.slot];
+              else {
+                const sp = pickBestSpriteForGroup(list);
+                if (sp[0] >= 0) sprite = sp;
+              }
               if (layer !== 'G' || order === 'BCDA') {
-                sym = bi.repChar;
-                short = layer === 'G' ? `代表「${bi.repChar}」` : `${meta.short}·${bi.repChar}`;
-                full = `${nextSeqStr}（代表字形「${bi.repChar}」，共 ${bi.count} 字）`;
+                sym = repChar;
+                short = layer === 'G' ? '代表' : meta.short;
+                full = `${nextSeqStr}（代表字形「${repChar}」，共 ${list.length} 字）`;
               } else {
                 // ABCD 顺序第 4 位为 D 属性，保留清晰属性符号与语义，同时在详情提示代表字形
-                full = `${meta.full} → ${nextSeqStr}（代表「${bi.repChar}」，${bi.count} 字）`;
+                full = `${meta.full} → ${nextSeqStr}（代表「${repChar}」，${list.length} 字）`;
               }
             }
           } else if ((layer === 'T' || layer === 'X' || layer === 'W' || layer === 'V' || (layer === 'Y' && seq[order === 'ABCD' ? 1 : 0] > 'S')) && (order === 'BCDA' ? (seq.length === 1 || seq.length === 2) : seq.length === 2)) {
             // T/X/W/V 层或古谚文第 2/3 位为视觉聚类子簇，展示该簇代表字形
             const firstBcda = list[0].bcda;
             const bi = getBucketInfo(firstBcda);
-            const sp = pickBestSpriteForGroup(list);
-            const rep = bi ? bi.repChar : list[0].ch;
+            const repRow = list.find((x) => x.ch === bi?.repChar) || list[0];
+            const sp = repRow.sheet >= 0 ? [repRow.sheet, repRow.slot] : pickBestSpriteForGroup(list);
+            const rep = repRow.ch;
             repChar = rep;
             sym = rep;
             if (sp[0] >= 0) sprite = sp;
-            short = rep === ' ' ? '无图' : `簇「${rep}」`;
+            const isSecondStep = order === 'BCDA' ? seq.length === 1 : seq.length === 2;
+            short = rep === ' ' ? '无图' : (layer === 'W' ? (isSecondStep ? '次构件' : '末区') : '子簇');
             full = `${layer} 层子簇（代表「${rep}」，含 ${count} 字）`;
+          } else if ((layer === 'W' || (layer === 'V' && k <= 'P')) && (order === 'BCDA' ? seq.length === 0 : seq.length === 1)) {
+            const mr = byChar[meta.sym]?.[0];
+            if (mr && mr.sheet >= 0) {
+              sprite = [mr.sheet, mr.slot];
+            } else {
+              const sp = pickBestSpriteForGroup(list);
+              if (sp[0] >= 0) sprite = sp;
+            }
+          } else if (layer === 'W' && k === 'W' && order === 'ABCD' && seq.length === 0) {
+            const mr = byChar[meta.sym]?.[0];
+            if (mr && mr.sheet >= 0) sprite = [mr.sheet, mr.slot];
           }
         }
 
@@ -366,20 +407,29 @@
         stageIndex: stepIdx,
         stageTitle,
         totalMatches: currentPool.length + (seqStr ? [...(d3Prefixes[layer]?.get(seqStr) || [])]
-          .filter((row) => !codeFor(row, order).startsWith(seqStr)).length : 0),
+          .filter((row) => passesCompat(row, compatFilter, platformBit) && !codeFor(row, order).startsWith(seqStr)).length : 0),
         keys: resultKeys,
       };
     }
 
     function getCandidates(state) {
-      const { order, layer, seq, groupMode } = state;
+      const { order, layer, seq, groupMode, compatFilter = 'all', platformBit = 1 } = state;
       if ((layer === 'Z' && !v8) || seq.length === 0) {
         return { total: 0, mode: 'empty', items: [], exactBucket: null };
       }
       const seqStr = seq.join('');
-      let matched = filterByPrefix(layer, order, seqStr);
-      const secondaryRows = seq.length === 3 ? d3Prefixes[layer]?.get(seqStr) : null;
-      const secondary = Array.from(secondaryRows || [], (row) => ({ type: 'char', row, displayCode: seqStr }));
+      let matched = filterByPrefix(layer, order, seqStr, compatFilter, platformBit);
+      const rawSecondaryRows = seq.length === 3 ? d3Prefixes[layer]?.get(seqStr) : null;
+      const secondaryRows = rawSecondaryRows
+        ? new Set([...rawSecondaryRows].filter((row) => passesCompat(row, compatFilter, platformBit)))
+        : null;
+      const secondary = Array.from(secondaryRows || [], (row) => ({
+        type: 'char',
+        row,
+        displayCode: seqStr,
+        compat: row.compat,
+        tier: row.tier,
+      }));
       secondary.sort((a, b) => a.row.cpInt - b.row.cpInt);
       if (!matched.length && !secondary.length) {
         return { total: 0, mode: 'empty', items: [], exactBucket: null };
@@ -402,6 +452,8 @@
             type: 'char',
             row: r,
             displayCode: codeFor(r, order),
+            compat: r.compat,
+            tier: r.tier,
           })),
         };
       }
@@ -417,8 +469,9 @@
         const groups = Object.entries(bucketMap).map(([dispCode, list]) => {
           const bcda = list[0].bcda;
           const bi = getBucketInfo(bcda);
-          const repChar = bi ? bi.repChar : list[0].ch;
-          const repRow = list.find((x) => x.ch === repChar) || list[0];
+          const repCandidate = bi ? bi.repChar : list[0].ch;
+          const repRow = list.find((x) => x.ch === repCandidate) || list[0];
+          const repChar = repRow.ch;
           return {
             type: 'bucket',
             displayCode: dispCode,
@@ -427,8 +480,10 @@
             abcd: list[0].abcd,
             repChar,
             row: repRow,
-            sheet: bi && bi.sheet >= 0 ? bi.sheet : repRow.sheet,
-            slot: bi && bi.slot >= 0 ? bi.slot : repRow.slot,
+            sheet: repRow.sheet >= 0 ? repRow.sheet : (bi && bi.sheet >= 0 ? bi.sheet : -1),
+            slot: repRow.sheet >= 0 ? repRow.slot : (bi && bi.sheet >= 0 ? bi.slot : -1),
+            compat: repRow.compat,
+            tier: repRow.tier,
             count: list.length,
           };
         });
@@ -451,6 +506,8 @@
           type: 'char',
           row: r,
           displayCode: codeFor(r, order),
+          compat: r.compat,
+          tier: r.tier,
         }))],
       };
     }
@@ -599,6 +656,7 @@
       reverseSearch,
       getBucketInfo,
       getStepMeta,
+      passesCompat,
       getRowByChar: (ch) => byChar[ch]?.[0] || null,
     };
   }

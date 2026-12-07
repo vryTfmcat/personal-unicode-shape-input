@@ -8,7 +8,7 @@
   for (const [name, meanings] of Object.entries({ B: data.bNames, C: data.cells, D: data.dKeys })) {
     symbolMap[name] = Object.fromEntries(Object.entries(meanings).map(([key, full]) => {
       const existing = symbolMap[name][key];
-      return [key, existing?.full === full ? existing : { sym: existing?.sym ?? key, short: full.slice(0, 6), full }];
+      return [key, existing?.full === full ? existing : { sym: existing?.sym ?? key.slice(-1), short: existing?.short ?? full.slice(0, 6), full }];
     }));
   }
   const engine = window.V7Engine.createEngine(data, symbolMap);
@@ -24,11 +24,15 @@
     ['Z', 'X', 'C', 'V', 'B', 'N', 'M'],
   ];
 
+  const platformBit = /HarmonyOS|OpenHarmony/i.test(navigator.userAgent) ? 4 : (/Android/i.test(navigator.userAgent) ? 2 : 1);
+
   const state = {
     order: 'BCDA',
     layer: 'G',
     seq: [],
     groupMode: 'grouped', // 'grouped' | 'flat'
+    compatFilter: getCompatFilter(),
+    platformBit,
     expanded: false,
     english: false,
     selectedIdx: 0,
@@ -56,6 +60,27 @@
     }
   }
 
+  function getCompatFilter() {
+    try {
+      const v = localStorage.getItem('v8_proto_compat');
+      return v === 'local' || v === 'universal' ? v : 'all';
+    } catch {
+      return 'all';
+    }
+  }
+
+  function formatCompatLine(row) {
+    const mask = row.compat ?? 7;
+    const tier = row.tier ?? (mask === 7 ? 1 : mask === 0 ? 3 : 2);
+    if (tier === 1) return '兼容 T1 · 全平台通用（Win / 安卓 / 鸿蒙原生可显）';
+    if (tier === 3) return '兼容 T3 · 需额外字体（目标应用未装专有字体时可能显示方框）';
+    const plats = [];
+    if (mask & 1) plats.push('Win');
+    if (mask & 2) plats.push('安卓');
+    if (mask & 4) plats.push('鸿蒙');
+    return `兼容 T2 · 部分平台原生可显（${plats.join(' / ')}）`;
+  }
+
   function applyTheme() {
     document.documentElement.setAttribute('data-theme', state.theme);
     const btn = $('#themeBtn');
@@ -79,7 +104,7 @@
       const r = Math.floor(slot / 50);
       const c = slot % 50;
       const num = String(sheet).padStart(2, '0');
-      sp.style.backgroundImage = `url("data/v7-a1/sprites/s${num}.png")`;
+      sp.style.backgroundImage = `url("data/v8-sprites/s${num}.png")`;
       sp.style.backgroundSize = `${small ? 1200 : 1400}px auto`;
       const unit = small ? 24 : 28;
       sp.style.backgroundPosition = `${-c * unit}px ${-r * unit}px`;
@@ -169,7 +194,8 @@
 
   function renderStatusAndSlots(stageData) {
     const info = layerBadgeInfo();
-    $('#modeChip').innerHTML = `<span class="dot ${info.cls}"></span><span>${info.text}</span>`;
+    const compatSuffix = state.compatFilter === 'local' ? ' · 本机' : state.compatFilter === 'universal' ? ' · T1' : '';
+    $('#modeChip').innerHTML = `<span class="dot ${info.cls}"></span><span>${info.text}${compatSuffix}</span>`;
     $('#orderChip').textContent = state.order;
 
     const slotsEl = $('#slots');
@@ -313,6 +339,15 @@
           state.inspectedRow = r;
           commitSelectedCandidate();
         };
+      }
+      const itemTier = item.tier ?? item.row?.tier ?? 1;
+      const itemCompat = item.compat ?? item.row?.compat ?? 7;
+      if (itemTier === 3 || (itemCompat & state.platformBit) === 0) {
+        const warn = document.createElement('span');
+        warn.className = 'compat-warn';
+        warn.title = itemTier === 3 ? 'T3：需额外字体，目标应用可能显示方框' : '本机系统字库缺字，目标应用可能显示方框';
+        btn.appendChild(warn);
+        btn.title += '（可能缺字）';
       }
       btn.addEventListener('mouseenter', () => {
         const row = item.row;
@@ -484,6 +519,7 @@
         <span style="font-family:var(--font-mono);color:var(--accent)">BCDA: ${row.bcda} / ABCD: ${row.abcd}</span>
       </div>
       ${row.d3?.length ? `<div class="muted" style="font-size:12px;margin-top:3px">D3 次路径：${row.d3.join(' 、 ')}</div>` : ''}
+      <div class="muted" style="font-size:12px;margin-top:3px">${formatCompatLine(row)}</div>
       <div class="parts-row">
         ${parts.map((p) => `
           <div class="part-pill">
@@ -579,6 +615,7 @@
     menu.querySelectorAll('[data-layer]').forEach((b) => b.classList.toggle('active', b.dataset.layer === state.layer));
     menu.querySelectorAll('[data-order]').forEach((b) => b.classList.toggle('active', b.dataset.order === state.order));
     menu.querySelectorAll('[data-group]').forEach((b) => b.classList.toggle('active', b.dataset.group === state.groupMode));
+    menu.querySelectorAll('[data-compat]').forEach((b) => b.classList.toggle('active', b.dataset.compat === state.compatFilter));
   }
 
   function renderAll() {
@@ -615,6 +652,7 @@
     state.seq.push(letter);
     state.selectedIdx = 0;
     state.flatLimit = 180;
+    updateHoverReadout(null);
     // 如果新状态只剩唯一全码桶且只有 1 个字，仍留在当前让用户确认，不抢自动上屏（遵守设计约定）
     renderAll();
   }
@@ -646,6 +684,7 @@
       state.seq.pop();
       state.selectedIdx = 0;
       state.flatLimit = 180;
+      updateHoverReadout(null);
       renderAll();
     } else {
       deleteLastCodepointInEditor();
@@ -677,6 +716,7 @@
     state.seq = [];
     state.selectedIdx = 0;
     state.expanded = false;
+    updateHoverReadout(null);
     renderAll();
   }
 
@@ -688,6 +728,7 @@
     state.order = state.order === 'BCDA' ? 'ABCD' : 'BCDA';
     state.seq = [];
     state.selectedIdx = 0;
+    updateHoverReadout(null);
     renderAll();
   }
 
@@ -875,7 +916,7 @@
     renderAll();
   };
   $('#expandBtn').onclick = toggleExpand;
-  $('#resetSeqBtn').onclick = () => { state.seq = []; state.selectedIdx = 0; state.guide = null; renderAll(); };
+  $('#resetSeqBtn').onclick = () => { state.seq = []; state.selectedIdx = 0; state.guide = null; updateHoverReadout(null); renderAll(); };
   $('#copyTextBtn').onclick = async () => {
     const val = $('#editorArea').value;
     try { await navigator.clipboard.writeText(val); } catch {}
@@ -900,6 +941,12 @@
       renderAll();
     } else if (btn.dataset.group) {
       state.groupMode = btn.dataset.group;
+      state.selectedIdx = 0;
+      state.menuOpen = false;
+      renderAll();
+    } else if (btn.dataset.compat) {
+      state.compatFilter = btn.dataset.compat;
+      try { localStorage.setItem('v8_proto_compat', state.compatFilter); } catch {}
       state.selectedIdx = 0;
       state.menuOpen = false;
       renderAll();
