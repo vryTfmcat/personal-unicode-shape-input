@@ -11,7 +11,8 @@
 | HarmonyOS | [华为应用市场（已上架）](https://appgallery.huawei.com/)：在华为应用市场搜索“Unicode 形符输入法”。商店版本以市场页面为准。 |
 | Android | [下载正式签名 APK](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.2-release.apk) · [SHA-256](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.2-release.apk.sha256)。安装后打开应用，同意隐私政策，在系统设置启用并切换到本输入法。Android 8.0 及以上。 |
 | Windows x64 | [下载便携 ZIP](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.2-win-x64.zip) · [SHA-256](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.2-win-x64.zip.sha256)。完整解压后运行 `UniShapeIME.exe`，按 **Ctrl+Shift+U** 呼出或隐藏。 |
-| 在线体验 | [文字与纯符号动态键盘](https://vrytfmcat.github.io/personal-unicode-shape-input/)；网页体验需要浏览器联网加载，区别于已安装应用的离线输入功能。 |
+| Rime | [下载全形 v8 公开方案包](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-v8-rime-public.zip) · [SHA-256 校验文件](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-v8-rime-public.zip.sha256)。解压后按包内 README 导入所需方案并重新部署。 |
+| 在线体验 | [文字与纯符号动态键盘](https://vrytfmcat.github.io/personal-unicode-shape-input/)；首次联网加载并完成离线资源准备后，可离线查码与试打。 |
 | 隐私政策 | [查看隐私政策](https://vrytfmcat.github.io/personal-unicode-shape-input/privacy.html)。 |
 
 **Android 旧 Debug 版升级：先导出收藏，再卸载旧版，然后安装正式版并导入。** 正式签名与 Debug 证书不同，不能直接覆盖安装；请勿在备份前卸载。
@@ -34,8 +35,9 @@ Windows 便携版未购买商业代码签名证书，首次下载可能出现 Sm
 | --- | --- |
 | `UniShapeIME-0.2.2-release.apk` | `5010f91a311d86796b7eaaebb67462ca23ea95e2caadfbb532b8da5443b48105` |
 | `UniShapeIME-0.2.2-win-x64.zip` | `a3957f09dea7bf20461543114c2d1cdd1479185a7089cd3046e04485df02e5cb` |
+| `UniShapeIME-v8-rime-public.zip` | `411bd133ce0b236a2dad41f42233242df429fa7d9b45f6f452c0aaa5f9e7a3c4` |
 
-Windows 可用 `Get-FileHash -Algorithm SHA256 文件名` 核对下载文件，或查看 Release 随附的 `.sha256`。
+Windows 可用 `Get-FileHash -Algorithm SHA256 文件名` 核对下载文件，或查看 Release 随附的 `.sha256`。Rime 校验文件保留原 ZIP 文件名；若下载后使用 ASCII 文件名，可直接计算 ZIP 的 SHA-256 并与表中值比对。
 
 ## 历史版本与开发资料
 
