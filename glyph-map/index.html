@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>字形地图 · Unicode 音型输入法</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/common.css">
+<style>
+  body{display:flex;flex-direction:column;overflow:hidden}
+  #bar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+  #q{width:300px;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:5px 10px}
+  #q:focus{outline:none;border-color:var(--accent)}
+  select{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:4px 8px}
+  #main{flex:1;display:flex;min-height:0}
+  #legend{width:220px;border-right:1px solid var(--line);background:var(--panel);overflow:auto;padding:8px;font-size:12px}
+  #legend .it{display:flex;align-items:center;gap:6px;padding:2px 4px;border-radius:5px;cursor:pointer;white-space:nowrap}
+  #legend .it:hover{background:var(--panel2)}
+  #legend .it.off{opacity:.35}
+  #legend .sw{width:10px;height:10px;border-radius:3px;flex:none}
+  #legend .ct{margin-left:auto;color:var(--muted);font-family:var(--mono)}
+  #stage{flex:1;position:relative;min-width:0}
+  #cv{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;display:block}
+  #cv.drag{cursor:grabbing}
+  #mini{position:absolute;left:10px;bottom:10px;width:180px;height:180px;border:1px solid var(--line);background:rgba(15,17,21,.85);border-radius:8px}
+  #zoomhint{position:absolute;left:200px;bottom:12px;font-size:12px;color:var(--muted);pointer-events:none}
+  #results{position:absolute;top:6px;left:10px;max-height:60%;overflow:auto;background:rgba(23,26,33,.97);border:1px solid var(--line);border-radius:8px;font-size:12px;display:none;min-width:280px;z-index:5}
+  #results .r{display:flex;gap:8px;align-items:center;padding:3px 10px;cursor:pointer}
+  #results .r:hover{background:var(--panel2)}
+  #info{width:300px;border-left:1px solid var(--line);background:var(--panel);overflow:auto;padding:14px;font-size:13px}
+  #big{display:flex;gap:12px;align-items:center}
+  #bigc{width:112px;height:112px;background:#fff;border-radius:10px;flex:none}
+  #bigt{font-size:64px;line-height:1;width:100%;text-align:center}
+  .kv{display:grid;grid-template-columns:64px 1fr;gap:3px 8px;margin-top:12px;font-size:12px}
+  .kv div:nth-child(odd){color:var(--muted)}
+  #nbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+  #nbs .n{background:#fff;border-radius:6px;cursor:pointer;position:relative;aspect-ratio:1}
+  #nbs .n canvas{width:100%;height:100%;display:block;border-radius:6px}
+  #nbs .n span{position:absolute;right:3px;bottom:1px;font-size:10px;color:#666;font-family:var(--mono)}
+  #nbs .n.diff{outline:2px solid #ff6b6b}
+  h3{font-size:12px;color:var(--muted);font-weight:500;margin:16px 0 4px;letter-spacing:.05em}
+  #loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+  @media (max-width:760px){
+    .topnav{flex-wrap:wrap;gap:4px 8px}
+    .topnav .sp{display:none}
+    #q{width:100%}
+    #main{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+    #legend{width:auto;max-height:72px;border-right:0;border-bottom:1px solid var(--line)}
+    #mini{display:none}
+    #zoomhint{left:10px;right:10px}
+    #results{right:10px;min-width:0}
+    #info{display:none;width:auto;max-height:30vh;border-left:0;border-top:1px solid var(--line)}
+    #info:has(#big){display:block}
+  }
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <span class="brand">字形地图</span>
+  <a href="../index.html">← 返回输入法展示页</a>
+  <span class="sp"></span><span id="src" class="muted mono" style="font-size:12px"></span>
+</nav>
+<div id="bar">
+  <input id="q" placeholder="搜索：字符 / U+27D0 / 编码前缀 AF、AFHA / 英文名 circle" autocomplete="off">
+  <label class="muted">着色
+    <select id="mode">
+      <option value="fam">v8 形状族</option>
+      <option value="agree">编码与视觉一致性</option>
+      <option value="blk">Unicode 区块</option>
+      <option value="layer">层 G / T / X</option>
+    </select>
+  </label>
+  <button class="btn on" id="tRegion">区域标签</button>
+  <button class="btn" id="tLow" title="只显示与 8 个视觉近邻编码前两位一致数 ≤ 2 的字">只看低一致</button>
+  <button class="btn" id="reset">全图</button>
+  <span id="stat" class="muted mono" style="font-size:12px;margin-left:auto"></span>
+</div>
+<div id="main">
+  <aside id="legend"></aside>
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <canvas id="mini"></canvas>
+    <div id="zoomhint"></div>
+    <div id="results"></div>
+    <div id="loading">载入 35,718 字的数据…</div>
+  </div>
+  <aside id="info"><div class="muted">把鼠标移到点上查看；单击固定；双击放大；滚轮缩放；拖动平移。</div></aside>
+</div>
+
+<script src="data/glyphmap/glyphmap-data.js"></script>
+<script>
+(() => {
+const D = window.GLYPHMAP;
+if (!D) { document.getElementById('loading').textContent = '字形地图数据载入失败，请刷新页面。'; return; }
+const P = D.pts, N = D.n, T = D.tile, COLS = D.cols;
+document.getElementById('src').textContent = `${D.source} · 构建 ${D.built}`;
+
+// ---------- derived
+const X = Float32Array.from(P.x), Y = Float32Array.from(P.y);
+const cpIndex = new Map(P.cp.map((c, i) => [c, i]));
+const chIndex = new Map(); P.ch.forEach((c, i) => { if (!chIndex.has(c)) chIndex.set(c, i); });
+// agreement: neighbors sharing first 2 code letters
+const agree = new Uint8Array(N);
+const cellKey = i => P.layer[i] + P.code[i].slice(0, 2);
+for (let i = 0; i < N; i++) { const c = cellKey(i); let k = 0; for (let j = 0; j < 8; j++) if (cellKey(P.nb[i * 8 + j]) === c) k++; agree[i] = k; }
+
+// ---------- colors
+const hsl = (h, s, l) => `hsl(${h},${s}%,${l}%)`;
+const famColors = D.families.map((_, i) => hsl((i * 137.508) % 360, 70, 62));
+const blkColors = D.blocks.map((_, i) => hsl((i * 137.508 + 20) % 360, 60, 60));
+const layerColors = { G: '#5fc3ff', T: '#ffb547', X: '#c08cff' };
+const agreeColors = [...Array(9)].map((_, k) => hsl(k * 15, 75, 55)); // 0 red → 8 green
+let mode = 'fam';
+const colorOf = i => mode === 'fam' ? famColors[P.fam[i]] : mode === 'blk' ? blkColors[P.blk[i]] : mode === 'layer' ? layerColors[P.layer[i]] : agreeColors[agree[i]];
+let off = new Set(); // legend keys hidden
+const keyOf = i => mode === 'fam' ? P.fam[i] : mode === 'blk' ? P.blk[i] : mode === 'layer' ? P.layer[i] : agree[i];
+let lowOnly = false, showRegion = true;
+let match = null; // Set of indices from search
+const visible = i => !off.has(keyOf(i)) && (!lowOnly || agree[i] <= 2);
+
+// ---------- sprites
+const sheets = D.sheets.map(f => { const im = new Image(); im.src = 'data/glyphmap/sprites/' + f; im.onload = () => draw(); return im; });
+function drawTile(ctx, i, x, y, s) { const im = sheets[P.sheet[i]]; if (!im.naturalWidth) return false; const k = P.idx[i]; ctx.drawImage(im, (k % COLS) * T, Math.floor(k / COLS) * T, T, T, x, y, s, s); return true; }
+
+// ---------- spatial grid
+const G = 200, grid = Array.from({ length: G * G }, () => []);
+for (let i = 0; i < N; i++) grid[Math.min(G - 1, X[i] * G | 0) + Math.min(G - 1, Y[i] * G | 0) * G].push(i);
+
+// ---------- view
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const mini = document.getElementById('mini'), mctx = mini.getContext('2d');
+let W = 0, H = 0, dpr = 1, S = 1, OX = 0, OY = 0; // screen = world*S + O
+function fit() { const pad = 30; S = Math.max(1, Math.min(W - pad * 2, H - pad * 2)); OX = (W - S) / 2; OY = (H - S) / 2; }
+function resize() { const r = cv.getBoundingClientRect(); dpr = devicePixelRatio || 1; W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; mini.width = 180 * dpr; mini.height = 180 * dpr; if (!S || S === 1) fit(); draw(); }
+const sx = i => X[i] * S + OX, sy = i => Y[i] * S + OY;
+
+let hover = -1, pinned = -1, raf = 0;
+function draw() { if (!raf) raf = requestAnimationFrame(render); }
+function render() {
+  raf = 0; if (!W) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#0f1115'; ctx.fillRect(0, 0, W, H);
+  const x0 = -OX / S, y0 = -OY / S, x1 = (W - OX) / S, y1 = (H - OY) / S;
+  const tile = S * 0.0042; // glyph size in px
+  const showGlyph = tile >= 9;
+  let shown = 0;
+  const vis = [];
+  const gx0 = Math.max(0, x0 * G | 0), gx1 = Math.min(G - 1, x1 * G | 0), gy0 = Math.max(0, y0 * G | 0), gy1 = Math.min(G - 1, y1 * G | 0);
+  for (let gy = gy0; gy <= gy1; gy++) for (let gx = gx0; gx <= gx1; gx++) for (const i of grid[gx + gy * G]) if (visible(i)) vis.push(i);
+  if (!showGlyph) {
+    const r = Math.max(1.2, Math.min(3, S / 700));
+    for (const i of vis) {
+      const dim = match && !match.has(i);
+      ctx.globalAlpha = dim ? 0.08 : 0.85; ctx.fillStyle = colorOf(i);
+      ctx.fillRect(sx(i) - r / 2, sy(i) - r / 2, r, r); shown++;
+    }
+    ctx.globalAlpha = 1;
+  } else {
+    const s = Math.min(tile, 64);
+    // pass 1: tinted backing
+    for (const i of vis) { const dim = match && !match.has(i); ctx.globalAlpha = dim ? 0.04 : 0.22; ctx.fillStyle = colorOf(i); ctx.fillRect(sx(i) - s / 2, sy(i) - s / 2, s, s); }
+    ctx.globalAlpha = 1;
+    // pass 2: glyph (white on dark)
+    ctx.filter = 'invert(1)'; ctx.globalCompositeOperation = 'lighten';
+    for (const i of vis) { if (match && !match.has(i)) continue; drawTile(ctx, i, sx(i) - s / 2, sy(i) - s / 2, s); shown++; }
+    ctx.filter = 'none';
+    // pass 3: tint glyph by color
+    ctx.globalCompositeOperation = 'multiply';
+    for (const i of vis) { if (match && !match.has(i)) continue; ctx.fillStyle = colorOf(i); ctx.fillRect(sx(i) - s / 2, sy(i) - s / 2, s, s); }
+    ctx.globalCompositeOperation = 'source-over';
+    if (match) { ctx.globalAlpha = .35; ctx.filter = 'invert(1)'; ctx.globalCompositeOperation = 'lighten'; for (const i of vis) if (!match.has(i)) drawTile(ctx, i, sx(i) - s / 2, sy(i) - s / 2, s); ctx.filter = 'none'; ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; }
+  }
+  // region labels
+  if (showRegion && mode === 'fam' && !match) {
+    const a = Math.max(0, Math.min(1, 1.6 - tile / 8));
+    if (a > 0.02) {
+      ctx.textAlign = 'center'; ctx.font = '12px "Microsoft YaHei UI",sans-serif';
+      for (const r of D.regions) {
+        const x = r.x * S + OX, y = r.y * S + OY; if (x < -50 || y < -20 || x > W + 50 || y > H + 20) continue;
+        const t = r.fam[0] + (r.famShare < 0.5 && r.fam[1] ? ' / ' + r.fam[1] : '');
+        ctx.globalAlpha = a; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(15,17,21,.9)'; ctx.strokeText(t, x, y); ctx.fillStyle = '#f1f3f7'; ctx.fillText(t, x, y);
+        ctx.font = '10px ' + 'Consolas,monospace'; ctx.fillStyle = '#8b93a3'; ctx.strokeText(r.n + ' 字', x, y + 13); ctx.fillText(r.n + ' 字', x, y + 13); ctx.font = '12px "Microsoft YaHei UI",sans-serif';
+      }
+      ctx.globalAlpha = 1;
+    }
+  }
+  // search matches ring when zoomed out
+  if (match && !showGlyph) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; for (const i of match) if (visible(i)) { ctx.beginPath(); ctx.arc(sx(i), sy(i), 3, 0, 6.283); ctx.stroke(); } }
+  // hover / pinned
+  for (const [i, c] of [[pinned, '#ffffff'], [hover, '#5fc3ff']]) if (i >= 0) {
+    const s = Math.max(10, Math.min(tile, 64) + 4); ctx.strokeStyle = c; ctx.lineWidth = 2; ctx.strokeRect(sx(i) - s / 2, sy(i) - s / 2, s, s);
+    if (i === pinned) { ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1; for (let j = 0; j < 8; j++) { const k = P.nb[i * 8 + j]; ctx.beginPath(); ctx.moveTo(sx(i), sy(i)); ctx.lineTo(sx(k), sy(k)); ctx.stroke(); } }
+  }
+  document.getElementById('zoomhint').textContent = showGlyph ? `字形视图 · 缩放 ×${(S / Math.min(W, H)).toFixed(1)}` : `点视图 · 缩放 ×${(S / Math.min(W, H)).toFixed(1)} · 继续放大显示字形`;
+  document.getElementById('stat').textContent = `视野内 ${vis.length.toLocaleString()} / 总 ${N.toLocaleString()}` + (match ? ` · 匹配 ${match.size.toLocaleString()}` : '');
+  renderMini(x0, y0, x1, y1);
+}
+let miniBase = null;
+function renderMini(x0, y0, x1, y1) {
+  const m = 180; mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (!miniBase || miniBase.mode !== mode + lowOnly + off.size) {
+    mctx.clearRect(0, 0, m, m);
+    for (let i = 0; i < N; i++) if (visible(i)) { mctx.fillStyle = colorOf(i); mctx.globalAlpha = .5; mctx.fillRect(X[i] * (m - 10) + 5, Y[i] * (m - 10) + 5, 1, 1); }
+    mctx.globalAlpha = 1; miniBase = { mode: mode + lowOnly + off.size, img: mctx.getImageData(0, 0, m * dpr, m * dpr) };
+  } else mctx.putImageData(miniBase.img, 0, 0);
+  mctx.strokeStyle = '#fff'; mctx.lineWidth = 1;
+  mctx.strokeRect(x0 * (m - 10) + 5, y0 * (m - 10) + 5, (x1 - x0) * (m - 10), (y1 - y0) * (m - 10));
+}
+
+// ---------- picking
+function pick(mx, my) {
+  const wx = (mx - OX) / S, wy = (my - OY) / S, rad = Math.max(8, Math.min(S * 0.0042, 64) * .6) / S;
+  let best = -1, bd = rad * rad;
+  const g0 = Math.max(0, (wx - rad) * G | 0), g1 = Math.min(G - 1, (wx + rad) * G | 0), h0 = Math.max(0, (wy - rad) * G | 0), h1 = Math.min(G - 1, (wy + rad) * G | 0);
+  for (let gy = h0; gy <= h1; gy++) for (let gx = g0; gx <= g1; gx++) for (const i of grid[gx + gy * G]) {
+    if (!visible(i) || (match && !match.has(i) && S * 0.0042 < 9)) continue;
+    const d = (X[i] - wx) ** 2 + (Y[i] - wy) ** 2; if (d < bd) { bd = d; best = i; }
+  }
+  return best;
+}
+
+// ---------- info panel
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function tileCanvas(i, px) { const c = document.createElement('canvas'); c.width = c.height = px; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; drawTile(x, i, 0, 0, px); return c; }
+function showInfo(i) {
+  const el = document.getElementById('info'); if (i < 0) return;
+  const code = P.code[i], isG = P.layer[i] === 'G', cell = isG ? (D.cells[code.slice(0, 2)] || '') : '', dk = isG ? (D.dKeys[code[2]] || '') : '';
+  el.innerHTML = `
+    <div id="big"><div id="bigc"></div><div style="flex:1;min-width:0"><div id="bigt" class="glyph">${esc(P.ch[i])}</div><div class="note" style="text-align:center">系统字体渲染</div></div></div>
+    <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
+      <button class="btn" id="copy">复制字符</button>
+      <button class="btn" id="copycp">复制码位</button>
+    </div>
+    <div class="kv">
+      <div>码位</div><div class="mono">${P.cp[i]}</div>
+      <div>名称</div><div class="mono" style="font-size:11px">${esc(P.name[i] || '—')}</div>
+      <div>区块</div><div>${esc(D.blocks[P.blk[i]])}</div>
+      <div>v8 编码</div><div class="mono">${code}</div>
+      <div>形状族</div><div><span class="sw" style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${famColors[P.fam[i]]}"></span> ${esc(D.families[P.fam[i]])}</div>
+      <div>格</div><div>${esc(cell || '—')}</div>
+      <div>第三位</div><div>${esc(dk || '—')}</div>
+      <div>层</div><div>${P.layer[i]}</div>
+      <div>一致性</div><div><span style="color:${agreeColors[agree[i]]}">${agree[i]}/8</span> <span class="muted">近邻编码前两位相同</span></div>
+    </div>
+    <h3>DINOv2 最近 8 邻 <span class="muted">（红框 = 编码前两位不同）</span></h3>
+    <div id="nbs"></div>`;
+  document.getElementById('bigc').appendChild(Object.assign(tileCanvas(i, 224), { style: 'width:112px;height:112px;border-radius:10px' }));
+  const nbs = document.getElementById('nbs');
+  for (let j = 0; j < 8; j++) {
+    const k = P.nb[i * 8 + j], d = document.createElement('div');
+    d.className = 'n' + (cellKey(k) !== cellKey(i) ? ' diff' : '');
+    d.title = `${P.ch[k]} ${P.cp[k]} ${P.code[k]} · ${P.name[k]}`;
+    d.appendChild(tileCanvas(k, 96)); d.insertAdjacentHTML('beforeend', `<span>${P.nbSim[i * 8 + j].toFixed(2)}</span>`);
+    d.onclick = () => focusOn(k); nbs.appendChild(d);
+  }
+  document.getElementById('copy').onclick = () => navigator.clipboard.writeText(P.ch[i]);
+  document.getElementById('copycp').onclick = () => navigator.clipboard.writeText(P.cp[i]);
+}
+
+// ---------- navigation
+function animateTo(tS, tOX, tOY, ms = 600) {
+  const s0 = S, ox0 = OX, oy0 = OY, t0 = performance.now();
+  const step = t => { let k = Math.min(1, (t - t0) / ms); k = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+    S = s0 * Math.pow(tS / s0, k); OX = ox0 + (tOX - ox0) * k; OY = oy0 + (tOY - oy0) * k; render(); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function focusOn(i, zoom = true) {
+  pinned = i; showInfo(i);
+  const tS = zoom ? Math.max(S, 4000) : S;
+  animateTo(tS, W / 2 - X[i] * tS, H / 2 - Y[i] * tS);
+  history.replaceState(null, '', '#' + P.cp[i]);
+}
+function fitSet(set) {
+  let a = 1, b = 1, c = 0, d = 0; for (const i of set) { a = Math.min(a, X[i]); b = Math.min(b, Y[i]); c = Math.max(c, X[i]); d = Math.max(d, Y[i]); }
+  const tS = Math.min(20000, Math.min((W - 80) / Math.max(c - a, 1e-3), (H - 80) / Math.max(d - b, 1e-3)));
+  animateTo(tS, W / 2 - (a + c) / 2 * tS, H / 2 - (b + d) / 2 * tS);
+}
+
+// ---------- events
+let dragging = null, moved = false;
+cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top; const f = Math.exp(-e.deltaY * 0.0015);
+  const nS = Math.min(Math.max(S * f, 150), 60000); OX = mx - (mx - OX) * nS / S; OY = my - (my - OY) * nS / S; S = nS; draw(); }, { passive: false });
+cv.addEventListener('mousedown', e => { dragging = [e.clientX - OX, e.clientY - OY]; moved = false; });
+window.addEventListener('mouseup', e => { if (dragging && !moved && e.target === cv) { const r = cv.getBoundingClientRect(); const i = pick(e.clientX - r.left, e.clientY - r.top); pinned = i; if (i >= 0) { showInfo(i); history.replaceState(null, '', '#' + P.cp[i]); } draw(); } dragging = null; cv.classList.remove('drag'); });
+window.addEventListener('mousemove', e => {
+  if (dragging) { if (Math.abs(e.clientX - OX - dragging[0]) + Math.abs(e.clientY - OY - dragging[1]) > 3) moved = true; if (moved) { cv.classList.add('drag'); OX = e.clientX - dragging[0]; OY = e.clientY - dragging[1]; draw(); } return; }
+  if (e.target !== cv) return;
+  const r = cv.getBoundingClientRect(); const i = pick(e.clientX - r.left, e.clientY - r.top);
+  if (i !== hover) { hover = i; if (pinned < 0 && i >= 0) showInfo(i); draw(); }
+});
+cv.addEventListener('dblclick', e => { const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top; const nS = Math.min(S * 2.5, 60000); animateTo(nS, mx - (mx - OX) * nS / S, my - (my - OY) * nS / S, 350); });
+mini.addEventListener('click', e => { const r = mini.getBoundingClientRect(); const wx = (e.clientX - r.left - 5) / 170, wy = (e.clientY - r.top - 5) / 170; animateTo(S, W / 2 - wx * S, H / 2 - wy * S, 400); });
+window.addEventListener('keydown', e => { if (e.key === 'Escape') { pinned = -1; clearSearch(); draw(); } });
+
+// toolbar
+const tog = (id, fn) => { const b = document.getElementById(id); b.onclick = () => { b.classList.toggle('on'); fn(b.classList.contains('on')); miniBase = null; draw(); }; };
+tog('tRegion', v => showRegion = v); tog('tLow', v => lowOnly = v);
+document.getElementById('reset').onclick = () => { const s0 = S; fit(); const t = [S, OX, OY]; S = s0; animateTo(...t); };
+document.getElementById('mode').onchange = e => { mode = e.target.value; off = new Set(); miniBase = null; buildLegend(); draw(); if (pinned >= 0) showInfo(pinned); };
+
+// legend
+function buildLegend() {
+  const el = document.getElementById('legend'); const counts = new Map();
+  for (let i = 0; i < N; i++) { const k = keyOf(i); counts.set(k, (counts.get(k) || 0) + 1); }
+  let items;
+  if (mode === 'fam') items = D.families.map((f, i) => [i, f, famColors[i]]);
+  else if (mode === 'blk') items = D.blocks.map((b, i) => [i, b, blkColors[i]]);
+  else if (mode === 'layer') items = [['G', 'G 几何层', layerColors.G], ['T', 'T 象形层', layerColors.T], ['X', 'X 附标层', layerColors.X]];
+  else items = [...Array(9)].map((_, k) => [8 - k, `${8 - k}/8 近邻同格`, agreeColors[8 - k]]);
+  items = items.filter(it => counts.get(it[0])).sort((a, b) => mode === 'agree' || mode === 'layer' ? 0 : counts.get(b[0]) - counts.get(a[0]));
+  const head = { fam: 'v8 形状族（点击隐藏/显示，Alt+点击只看此项）', blk: 'Unicode 区块', layer: '层', agree: '一致性：一个字的 8 个视觉近邻里，v8 编码前两位与它相同的个数。低值 = 编码分配和视觉相似度不一致，适合优先审校。' }[mode];
+  el.innerHTML = `<div class="note" style="margin-bottom:6px">${head}</div>` + items.map(([k, name, c]) => `<div class="it ${off.has(k) ? 'off' : ''}" data-k="${k}"><span class="sw" style="background:${c}"></span><span style="overflow:hidden;text-overflow:ellipsis">${esc(name)}</span><span class="ct">${counts.get(k)}</span></div>`).join('');
+  el.querySelectorAll('.it').forEach(d => d.onclick = e => {
+    const raw = d.dataset.k, k = (mode === 'layer') ? raw : +raw;
+    if (e.altKey) { const all = items.map(it => it[0]); off = new Set(all.filter(x => x !== k)); }
+    else off.has(k) ? off.delete(k) : off.add(k);
+    miniBase = null; buildLegend(); draw();
+  });
+}
+
+// search
+const q = document.getElementById('q'), res = document.getElementById('results');
+function clearSearch() { match = null; res.style.display = 'none'; }
+function runSearch(v) {
+  v = v.trim(); if (!v) { clearSearch(); draw(); return; }
+  let hits = [];
+  const m = v.match(/^(?:U\+)?([0-9A-Fa-f]{4,6})$/);
+  if (/^U\+/i.test(v) && m) { const i = cpIndex.get('U+' + m[1].toUpperCase().padStart(4, '0')); if (i !== undefined) hits = [i]; }
+  else if (/^[A-Z]{1,4}$/.test(v)) { for (let i = 0; i < N; i++) if (P.code[i].startsWith(v)) hits.push(i); }
+  else if (/^[\x20-\x7e]{3,}$/.test(v)) { const u = v.toUpperCase(); for (let i = 0; i < N; i++) if (P.name[i].includes(u)) hits.push(i); }
+  else { for (const ch of v) { const i = chIndex.get(ch); if (i !== undefined) hits.push(i); } }
+  match = new Set(hits);
+  res.innerHTML = `<div class="r muted" style="cursor:default">匹配 ${hits.length} 个${hits.length ? ' · 回车适配视野 · Esc 清除' : ''}</div>` +
+    hits.slice(0, 60).map(i => `<div class="r" data-i="${i}"><span class="glyph" style="font-size:18px;width:24px;text-align:center">${esc(P.ch[i])}</span><span class="mono">${P.cp[i]}</span><span class="mono muted">${P.code[i]}</span><span class="muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px">${esc(P.name[i])}</span></div>`).join('');
+  res.style.display = 'block';
+  res.querySelectorAll('.r[data-i]').forEach(r => r.onclick = () => { res.style.display = 'none'; focusOn(+r.dataset.i); });
+  if (hits.length === 1) focusOn(hits[0]);
+  draw();
+}
+let qt; q.addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(() => runSearch(q.value), 200); });
+q.addEventListener('keydown', e => { if (e.key === 'Enter' && match && match.size) { res.style.display = 'none'; fitSet(match); } if (e.key === 'Escape') { q.value = ''; clearSearch(); draw(); } });
+
+// boot
+document.getElementById('loading').remove();
+buildLegend();
+new ResizeObserver(resize).observe(document.getElementById('stage'));
+resize();
+const h = decodeURIComponent(location.hash.slice(1));
+if (h) setTimeout(() => { const i = cpIndex.get(h.toUpperCase()) ?? chIndex.get(h); if (i !== undefined) focusOn(i); }, 100);
+})();
+</script>
+</body>
+</html>
