@@ -11,19 +11,21 @@
 
 ## 下载与安装
 
-- **Android**：[Unicode形符输入法-0.2.2-release.apk](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/Unicode%E5%BD%A2%E7%AC%A6%E8%BE%93%E5%85%A5%E6%B3%95-0.2.2-release.apk)，Android 8.0 起；正式签名，包名 `org.personalunicode.ime`，versionCode 8。安装后打开应用，同意隐私政策，在系统设置启用并切换输入法。
-- **Windows x64**：[Unicode形符输入法-0.2.2-win-x64.zip](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/Unicode%E5%BD%A2%E7%AC%A6%E8%BE%93%E5%85%A5%E6%B3%95-0.2.2-win-x64.zip)，完整解压后运行 `UniShapeIME.exe`，按 **Ctrl+Shift+U** 呼出/隐藏。本包自带 .NET 10，仍需系统已有 WebView2 Evergreen Runtime；缺少时从[微软官方](https://developer.microsoft.com/microsoft-edge/webview2/#download-section)安装。详细说明见包内 README。
+- **Android**：[UniShapeIME-0.2.2-release.apk](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.2-release.apk)，Android 8.0 起；正式签名，包名 `org.personalunicode.ime`，versionCode 8。安装后打开应用，同意隐私政策，在系统设置启用并切换输入法。
+- **Windows x64**：[UniShapeIME-0.2.2-win-x64.zip](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.2-win-x64.zip)，完整解压后运行 `UniShapeIME.exe`，按 **Ctrl+Shift+U** 呼出/隐藏。本包自带 .NET 10，仍需系统已有 WebView2 Evergreen Runtime；缺少时从[微软官方](https://developer.microsoft.com/microsoft-edge/webview2/#download-section)安装。详细说明见包内 README。
 
 **Android 从旧 Debug 版升级：先导出收藏，再卸载旧 Debug 版，安装正式版后导入。两者签名不同，不能覆盖安装。卸载会清除沙盒数据，请先确认备份可用。**
 
 Windows 便携包未购买商业代码签名证书。首次下载可能出现 SmartScreen 提示，先核对来源与 SHA-256；确认可信后按系统提供的选项决定是否放行，无需关闭系统保护。
 
+发行附件使用兼容 GitHub 的 ASCII 文件名；APK / ZIP 内容与本地已验收文件逐字节相同。
+
 ## SHA-256
 
 | 文件 | SHA-256 |
 | --- | --- |
-| `Unicode形符输入法-0.2.2-release.apk` | `5010f91a311d86796b7eaaebb67462ca23ea95e2caadfbb532b8da5443b48105` |
-| `Unicode形符输入法-0.2.2-win-x64.zip` | `a3957f09dea7bf20461543114c2d1cdd1479185a7089cd3046e04485df02e5cb` |
+| `UniShapeIME-0.2.2-release.apk` | `5010f91a311d86796b7eaaebb67462ca23ea95e2caadfbb532b8da5443b48105` |
+| `UniShapeIME-0.2.2-win-x64.zip` | `a3957f09dea7bf20461543114c2d1cdd1479185a7089cd3046e04485df02e5cb` |
 
 两份文件各附同名 `.sha256`；本次仅上传上述两个发行文件及两个摘要文件，不上传密钥、配置、收藏、构建日志或商店占位包。
 
