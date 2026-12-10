@@ -119,56 +119,135 @@ let match = null; // Set of indices from search
 const visible = i => !off.has(keyOf(i)) && (!lowOnly || agree[i] <= 2);
 
 // ---------- sprites
-const sheets = D.sheets.map(f => { const im = new Image(); im.src = 'data/glyphmap/sprites/' + f; im.onload = () => draw(); return im; });
-function drawTile(ctx, i, x, y, s) { const im = sheets[P.sheet[i]]; if (!im.naturalWidth) return false; const k = P.idx[i]; ctx.drawImage(im, (k % COLS) * T, Math.floor(k / COLS) * T, T, T, x, y, s, s); return true; }
+const glyphSheets = [], pendingSheets = [];
+let preparingSheet = false;
+const idle = window.requestIdleCallback ? fn => window.requestIdleCallback(fn) : fn => setTimeout(fn, 0);
+function prepareGlyphSheet() {
+  if (preparingSheet || !pendingSheets.length) return;
+  preparingSheet = true;
+  idle(() => {
+    const [index, image] = pendingSheets.shift();
+    const sheet = document.createElement('canvas');
+    sheet.width = image.naturalWidth; sheet.height = image.naturalHeight;
+    const ctx = sheet.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(image, 0, 0);
+    const pixels = ctx.getImageData(0, 0, sheet.width, sheet.height);
+    const data = pixels.data;
+    // The source sheets are opaque grayscale. Keep only the ink as white with alpha.
+    for (let i = 0; i < data.length; i += 4) {
+      data[i + 3] = 255 - data[i];
+      data[i] = data[i + 1] = data[i + 2] = 255;
+    }
+    ctx.putImageData(pixels, 0, 0);
+    glyphSheets[index] = sheet;
+    preparingSheet = false;
+    if (S * 0.0042 >= 9) draw();
+    prepareGlyphSheet();
+  });
+}
+const sheets = D.sheets.map((file, index) => {
+  const image = new Image();
+  image.onload = () => { pendingSheets.push([index, image]); prepareGlyphSheet(); };
+  image.src = 'data/glyphmap/sprites/' + file;
+  return image;
+});
+function drawTile(ctx, i, x, y, s, atlas = sheets) {
+  const image = atlas[P.sheet[i]];
+  if (!image || (atlas === sheets && !image.naturalWidth)) return false;
+  const k = P.idx[i];
+  ctx.drawImage(image, (k % COLS) * T, Math.floor(k / COLS) * T, T, T, x, y, s, s);
+  return true;
+}
 
 // ---------- spatial grid
 const G = 200, grid = Array.from({ length: G * G }, () => []);
 for (let i = 0; i < N; i++) grid[Math.min(G - 1, X[i] * G | 0) + Math.min(G - 1, Y[i] * G | 0) * G].push(i);
 
 // ---------- view
-const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d', { alpha: false });
 const mini = document.getElementById('mini'), mctx = mini.getContext('2d');
+const zoomHint = document.getElementById('zoomhint'), stat = document.getElementById('stat');
+const overview = document.createElement('canvas'), miniBase = document.createElement('canvas');
+const overviewSize = 1536, pointMargin = 4, miniSize = 180;
+overview.width = overview.height = overviewSize + pointMargin * 2;
+const overviewCtx = overview.getContext('2d'), miniBaseCtx = miniBase.getContext('2d');
+const cellCounts = new Uint16Array(grid.length);
 let W = 0, H = 0, dpr = 1, S = 1, OX = 0, OY = 0; // screen = world*S + O
-function fit() { const pad = 30; S = Math.max(1, Math.min(W - pad * 2, H - pad * 2)); OX = (W - S) / 2; OY = (H - S) / 2; }
-function resize() { const r = cv.getBoundingClientRect(); dpr = devicePixelRatio || 1; W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; mini.width = 180 * dpr; mini.height = 180 * dpr; if (!S || S === 1) fit(); draw(); }
+let overviewDirty = true, miniDirty = true, miniVisible = false;
+function invalidateLayers() { overviewDirty = miniDirty = true; }
+function fitView() { const pad = 30; const scale = Math.max(1, Math.min(W - pad * 2, H - pad * 2)); return [scale, (W - scale) / 2, (H - scale) / 2]; }
+function resize() {
+  const r = cv.getBoundingClientRect(), ratio = devicePixelRatio || 1;
+  if (W === r.width && H === r.height && dpr === ratio) return;
+  W = r.width; H = r.height; dpr = ratio;
+  cv.width = W * dpr; cv.height = H * dpr;
+  miniVisible = mini.getClientRects().length !== 0;
+  mini.width = mini.height = miniBase.width = miniBase.height = miniSize * dpr;
+  if (S === 1) [S, OX, OY] = fitView();
+  invalidateLayers(); draw();
+}
 const sx = i => X[i] * S + OX, sy = i => Y[i] * S + OY;
 
-let hover = -1, pinned = -1, raf = 0;
+function buildOverview() {
+  overviewCtx.clearRect(0, 0, overview.width, overview.height);
+  const side = Math.min(6, Math.max(overviewSize / 700, 1.2 * overviewSize / fitView()[0]));
+  const offset = pointMargin - side / 2;
+  overviewCtx.globalAlpha = .85;
+  for (let cell = 0; cell < grid.length; cell++) {
+    let count = 0;
+    for (const i of grid[cell]) {
+      if (!visible(i)) continue;
+      overviewCtx.fillStyle = colorOf(i);
+      overviewCtx.fillRect(X[i] * overviewSize + offset, Y[i] * overviewSize + offset, side, side);
+      count++;
+    }
+    cellCounts[cell] = count;
+  }
+  overviewDirty = false;
+}
+
+let hover = -1, pinned = -1, raf = 0, animation = null;
 function draw() { if (!raf) raf = requestAnimationFrame(render); }
-function render() {
-  raf = 0; if (!W) return;
+function render(time) {
+  raf = 0;
+  if (!W || !H) return;
+  if (animation) {
+    const { start, duration, fromS, fromX, fromY, toS, toX, toY } = animation;
+    const t = Math.max(0, Math.min(1, (time - start) / duration));
+    const k = t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+    S = fromS * Math.pow(toS / fromS, k);
+    OX = fromX + (toX - fromX) * k; OY = fromY + (toY - fromY) * k;
+    if (t === 1) animation = null;
+    else draw();
+  }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.fillStyle = '#0f1115'; ctx.fillRect(0, 0, W, H);
   const x0 = -OX / S, y0 = -OY / S, x1 = (W - OX) / S, y1 = (H - OY) / S;
-  const tile = S * 0.0042; // glyph size in px
-  const showGlyph = tile >= 9;
-  let shown = 0;
-  const vis = [];
-  const gx0 = Math.max(0, x0 * G | 0), gx1 = Math.min(G - 1, x1 * G | 0), gy0 = Math.max(0, y0 * G | 0), gy1 = Math.min(G - 1, y1 * G | 0);
-  for (let gy = gy0; gy <= gy1; gy++) for (let gx = gx0; gx <= gx1; gx++) for (const i of grid[gx + gy * G]) if (visible(i)) vis.push(i);
+  const tile = S * 0.0042;
+  const showGlyph = tile >= 9, side = Math.min(tile, 64), halo = showGlyph ? side / (2 * S) : 0;
+  const gx0 = Math.max(0, Math.floor((x0 - halo) * G)), gx1 = Math.min(G - 1, Math.floor((x1 + halo) * G));
+  const gy0 = Math.max(0, Math.floor((y0 - halo) * G)), gy1 = Math.min(G - 1, Math.floor((y1 + halo) * G));
+  let count = 0;
   if (!showGlyph) {
-    const r = Math.max(1.2, Math.min(3, S / 700));
-    for (const i of vis) {
+    if (overviewDirty) buildOverview();
+    const pad = pointMargin * S / overviewSize;
+    ctx.globalAlpha = match ? .10 : 1;
+    ctx.drawImage(overview, OX - pad, OY - pad, S + pad * 2, S + pad * 2);
+    ctx.globalAlpha = 1;
+    for (let gy = gy0; gy <= gy1; gy++) for (let gx = gx0; gx <= gx1; gx++) count += cellCounts[gx + gy * G];
+  } else {
+    for (let gy = gy0; gy <= gy1; gy++) for (let gx = gx0; gx <= gx1; gx++) for (const i of grid[gx + gy * G]) {
+      if (!visible(i)) continue;
+      const x = sx(i) - side / 2, y = sy(i) - side / 2;
+      if (x >= W || y >= H || x + side <= 0 || y + side <= 0) continue;
       const dim = match && !match.has(i);
-      ctx.globalAlpha = dim ? 0.08 : 0.85; ctx.fillStyle = colorOf(i);
-      ctx.fillRect(sx(i) - r / 2, sy(i) - r / 2, r, r); shown++;
+      ctx.globalAlpha = dim ? .04 : .32;
+      ctx.fillStyle = colorOf(i); ctx.fillRect(x, y, side, side);
+      ctx.globalAlpha = dim ? .25 : .88;
+      drawTile(ctx, i, x, y, side, glyphSheets);
+      count++;
     }
     ctx.globalAlpha = 1;
-  } else {
-    const s = Math.min(tile, 64);
-    // pass 1: tinted backing
-    for (const i of vis) { const dim = match && !match.has(i); ctx.globalAlpha = dim ? 0.04 : 0.22; ctx.fillStyle = colorOf(i); ctx.fillRect(sx(i) - s / 2, sy(i) - s / 2, s, s); }
-    ctx.globalAlpha = 1;
-    // pass 2: glyph (white on dark)
-    ctx.filter = 'invert(1)'; ctx.globalCompositeOperation = 'lighten';
-    for (const i of vis) { if (match && !match.has(i)) continue; drawTile(ctx, i, sx(i) - s / 2, sy(i) - s / 2, s); shown++; }
-    ctx.filter = 'none';
-    // pass 3: tint glyph by color
-    ctx.globalCompositeOperation = 'multiply';
-    for (const i of vis) { if (match && !match.has(i)) continue; ctx.fillStyle = colorOf(i); ctx.fillRect(sx(i) - s / 2, sy(i) - s / 2, s, s); }
-    ctx.globalCompositeOperation = 'source-over';
-    if (match) { ctx.globalAlpha = .35; ctx.filter = 'invert(1)'; ctx.globalCompositeOperation = 'lighten'; for (const i of vis) if (!match.has(i)) drawTile(ctx, i, sx(i) - s / 2, sy(i) - s / 2, s); ctx.filter = 'none'; ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; }
   }
   // region labels
   if (showRegion && mode === 'fam' && !match) {
@@ -185,26 +264,46 @@ function render() {
     }
   }
   // search matches ring when zoomed out
-  if (match && !showGlyph) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; for (const i of match) if (visible(i)) { ctx.beginPath(); ctx.arc(sx(i), sy(i), 3, 0, 6.283); ctx.stroke(); } }
+  if (match && !showGlyph) {
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.beginPath();
+    for (const i of match) {
+      if (!visible(i)) continue;
+      const x = sx(i), y = sy(i);
+      if (x < -3 || y < -3 || x > W + 3 || y > H + 3) continue;
+      ctx.moveTo(x + 3, y); ctx.arc(x, y, 3, 0, 2 * Math.PI);
+    }
+    ctx.stroke();
+  }
   // hover / pinned
   for (const [i, c] of [[pinned, '#ffffff'], [hover, '#5fc3ff']]) if (i >= 0) {
     const s = Math.max(10, Math.min(tile, 64) + 4); ctx.strokeStyle = c; ctx.lineWidth = 2; ctx.strokeRect(sx(i) - s / 2, sy(i) - s / 2, s, s);
     if (i === pinned) { ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1; for (let j = 0; j < 8; j++) { const k = P.nb[i * 8 + j]; ctx.beginPath(); ctx.moveTo(sx(i), sy(i)); ctx.lineTo(sx(k), sy(k)); ctx.stroke(); } }
   }
-  document.getElementById('zoomhint').textContent = showGlyph ? `字形视图 · 缩放 ×${(S / Math.min(W, H)).toFixed(1)}` : `点视图 · 缩放 ×${(S / Math.min(W, H)).toFixed(1)} · 继续放大显示字形`;
-  document.getElementById('stat').textContent = `视野内 ${vis.length.toLocaleString()} / 总 ${N.toLocaleString()}` + (match ? ` · 匹配 ${match.size.toLocaleString()}` : '');
+  const zoom = (S / Math.min(W, H)).toFixed(1);
+  const hint = showGlyph ? `字形视图 · 缩放 ×${zoom}` : `点视图 · 缩放 ×${zoom} · 继续放大显示字形`;
+  if (zoomHint.textContent !== hint) zoomHint.textContent = hint;
+  const status = `视野内 ${count.toLocaleString()} / 总 ${N.toLocaleString()}` + (match ? ` · 匹配 ${match.size.toLocaleString()}` : '');
+  if (stat.textContent !== status) stat.textContent = status;
   renderMini(x0, y0, x1, y1);
 }
-let miniBase = null;
 function renderMini(x0, y0, x1, y1) {
-  const m = 180; mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  if (!miniBase || miniBase.mode !== mode + lowOnly + off.size) {
-    mctx.clearRect(0, 0, m, m);
-    for (let i = 0; i < N; i++) if (visible(i)) { mctx.fillStyle = colorOf(i); mctx.globalAlpha = .5; mctx.fillRect(X[i] * (m - 10) + 5, Y[i] * (m - 10) + 5, 1, 1); }
-    mctx.globalAlpha = 1; miniBase = { mode: mode + lowOnly + off.size, img: mctx.getImageData(0, 0, m * dpr, m * dpr) };
-  } else mctx.putImageData(miniBase.img, 0, 0);
+  if (!miniVisible) return;
+  const span = miniSize - 10;
+  if (miniDirty) {
+    miniBaseCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    miniBaseCtx.clearRect(0, 0, miniSize, miniSize);
+    miniBaseCtx.globalAlpha = .5;
+    for (let i = 0; i < N; i++) if (visible(i)) {
+      miniBaseCtx.fillStyle = colorOf(i);
+      miniBaseCtx.fillRect(X[i] * span + 5, Y[i] * span + 5, 1, 1);
+    }
+    miniDirty = false;
+  }
+  mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  mctx.clearRect(0, 0, miniSize, miniSize);
+  mctx.drawImage(miniBase, 0, 0, miniSize, miniSize);
   mctx.strokeStyle = '#fff'; mctx.lineWidth = 1;
-  mctx.strokeRect(x0 * (m - 10) + 5, y0 * (m - 10) + 5, (x1 - x0) * (m - 10), (y1 - y0) * (m - 10));
+  mctx.strokeRect(x0 * span + 5, y0 * span + 5, (x1 - x0) * span, (y1 - y0) * span);
 }
 
 // ---------- picking
@@ -258,11 +357,9 @@ function showInfo(i) {
 }
 
 // ---------- navigation
-function animateTo(tS, tOX, tOY, ms = 600) {
-  const s0 = S, ox0 = OX, oy0 = OY, t0 = performance.now();
-  const step = t => { let k = Math.min(1, (t - t0) / ms); k = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
-    S = s0 * Math.pow(tS / s0, k); OX = ox0 + (tOX - ox0) * k; OY = oy0 + (tOY - oy0) * k; render(); if (k < 1) requestAnimationFrame(step); };
-  requestAnimationFrame(step);
+function animateTo(toS, toX, toY, duration = 600) {
+  animation = { start: performance.now(), duration, fromS: S, fromX: OX, fromY: OY, toS, toX, toY };
+  draw();
 }
 function focusOn(i, zoom = true) {
   pinned = i; showInfo(i);
@@ -272,15 +369,15 @@ function focusOn(i, zoom = true) {
 }
 function fitSet(set) {
   let a = 1, b = 1, c = 0, d = 0; for (const i of set) { a = Math.min(a, X[i]); b = Math.min(b, Y[i]); c = Math.max(c, X[i]); d = Math.max(d, Y[i]); }
-  const tS = Math.min(20000, Math.min((W - 80) / Math.max(c - a, 1e-3), (H - 80) / Math.max(d - b, 1e-3)));
+  const tS = Math.max(1, Math.min(20000, (W - 80) / Math.max(c - a, 1e-3), (H - 80) / Math.max(d - b, 1e-3)));
   animateTo(tS, W / 2 - (a + c) / 2 * tS, H / 2 - (b + d) / 2 * tS);
 }
 
 // ---------- events
 let dragging = null, moved = false;
-cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top; const f = Math.exp(-e.deltaY * 0.0015);
+cv.addEventListener('wheel', e => { e.preventDefault(); animation = null; const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top; const f = Math.exp(-e.deltaY * 0.0015);
   const nS = Math.min(Math.max(S * f, 150), 60000); OX = mx - (mx - OX) * nS / S; OY = my - (my - OY) * nS / S; S = nS; draw(); }, { passive: false });
-cv.addEventListener('mousedown', e => { dragging = [e.clientX - OX, e.clientY - OY]; moved = false; });
+cv.addEventListener('mousedown', e => { animation = null; dragging = [e.clientX - OX, e.clientY - OY]; moved = false; });
 window.addEventListener('mouseup', e => { if (dragging && !moved && e.target === cv) { const r = cv.getBoundingClientRect(); const i = pick(e.clientX - r.left, e.clientY - r.top); pinned = i; if (i >= 0) { showInfo(i); history.replaceState(null, '', '#' + P.cp[i]); } draw(); } dragging = null; cv.classList.remove('drag'); });
 window.addEventListener('mousemove', e => {
   if (dragging) { if (Math.abs(e.clientX - OX - dragging[0]) + Math.abs(e.clientY - OY - dragging[1]) > 3) moved = true; if (moved) { cv.classList.add('drag'); OX = e.clientX - dragging[0]; OY = e.clientY - dragging[1]; draw(); } return; }
@@ -293,10 +390,11 @@ mini.addEventListener('click', e => { const r = mini.getBoundingClientRect(); co
 window.addEventListener('keydown', e => { if (e.key === 'Escape') { pinned = -1; clearSearch(); draw(); } });
 
 // toolbar
-const tog = (id, fn) => { const b = document.getElementById(id); b.onclick = () => { b.classList.toggle('on'); fn(b.classList.contains('on')); miniBase = null; draw(); }; };
-tog('tRegion', v => showRegion = v); tog('tLow', v => lowOnly = v);
-document.getElementById('reset').onclick = () => { const s0 = S; fit(); const t = [S, OX, OY]; S = s0; animateTo(...t); };
-document.getElementById('mode').onchange = e => { mode = e.target.value; off = new Set(); miniBase = null; buildLegend(); draw(); if (pinned >= 0) showInfo(pinned); };
+const tog = (id, fn) => { const b = document.getElementById(id); b.onclick = () => { b.classList.toggle('on'); fn(b.classList.contains('on')); draw(); }; };
+tog('tRegion', v => showRegion = v);
+tog('tLow', v => { lowOnly = v; invalidateLayers(); });
+document.getElementById('reset').onclick = () => animateTo(...fitView());
+document.getElementById('mode').onchange = e => { mode = e.target.value; off = new Set(); invalidateLayers(); buildLegend(); draw(); if (pinned >= 0) showInfo(pinned); };
 
 // legend
 function buildLegend() {
@@ -314,7 +412,7 @@ function buildLegend() {
     const raw = d.dataset.k, k = (mode === 'layer') ? raw : +raw;
     if (e.altKey) { const all = items.map(it => it[0]); off = new Set(all.filter(x => x !== k)); }
     else off.has(k) ? off.delete(k) : off.add(k);
-    miniBase = null; buildLegend(); draw();
+    invalidateLayers(); buildLegend(); draw();
   });
 }
 
