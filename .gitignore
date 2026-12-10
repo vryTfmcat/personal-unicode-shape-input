@@ -66,3 +66,7 @@ vault-location.json
 原型/键位编辑器/测试输出/
 原型/备份/
 原型/键位编辑器/structure-count-review.html
+
+# Isolated release tooling and generated public artifacts
+/.tooling/
+/release/
