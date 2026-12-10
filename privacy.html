@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Unicode 形符输入法（UniShape IME）隐私政策：离线处理、本地数据与剪贴板使用说明。">
+  <title>隐私政策 | Unicode 形符输入法（UniShape IME）</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; line-height: 1.8; color: #202c29; background: #f5f7f6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px 16px; }
+    main { max-width: 800px; margin: auto; padding: clamp(20px, 5vw, 48px); background: #fff; border: 1px solid #d7e1dc; border-radius: 16px; }
+    h1 { font-size: clamp(1.7rem, 5vw, 2.2rem); line-height: 1.3; margin-top: 0; }
+    h2 { font-size: 1.2rem; margin-top: 1.8em; }
+    p, li { overflow-wrap: anywhere; }
+    ul { padding-left: 1.4em; }
+    a { color: #075e49; text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid #d58b00; outline-offset: 4px; }
+    .meta { color: #4f625b; font-size: .95rem; }
+    footer { border-top: 1px solid #d7e1dc; margin-top: 2em; padding-top: 1em; }
+    @media (prefers-color-scheme: dark) {
+      :root { color: #e2ebe6; background: #101916; }
+      main { background: #19241f; border-color: #3f5549; }
+      a { color: #9be2c6; }
+      .meta { color: #baccc1; }
+      footer { border-color: #3f5549; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>隐私政策</h1>
+    <p><strong>Unicode 形符输入法（UniShape IME）</strong></p>
+    <p class="meta">适用平台：HarmonyOS / Android / Windows<br>生效日期：<time datetime="2026-12-10">2026 年 12 月 10 日</time><br>更新日期：<time datetime="2026-12-10">2026 年 12 月 10 日</time></p>
+
+    <h2>一、适用范围</h2>
+    <p>本政策说明 Unicode 形符输入法（UniShape IME，以下简称“本应用”）在上述平台处理数据的方式，包括输入、字符反查、收藏和偏好设置等功能。各平台提供的具体功能可能不同。</p>
+
+    <h2>二、离线运行与信息处理</h2>
+    <p>本应用的输入与反查功能纯离线运行，不连接后台服务器。HarmonyOS 和 Android 应用不申请网络权限；Windows 本地输入功能不需要网络连接。本应用不采集或上传用户输入内容、按键记录、设备标识符或位置信息，也不建立用户账号，不使用广告或统计分析 SDK。</p>
+    <p>输入内容仅在本机完成必要处理，并按用户操作提交给当前使用的应用。本应用不会记录完整输入文本或按键日志；“最近使用”仅在本机保存所选字符，用于再次选择，不向开发者发送。</p>
+
+    <h2>三、本地存储、保留与删除</h2>
+    <ul>
+      <li>收藏、最近使用、主题与偏好设置仅保存在本机，不自动同步或上传。</li>
+      <li>HarmonyOS / Android：上述数据保存在本机应用沙盒内，卸载应用即清除应用沙盒中的数据；也可通过系统提供的清除应用数据功能删除。</li>
+      <li>Windows：存储位置和清理方式取决于安装形式。当前桌面便携版在程序目录保存本地数据和设置，并非移动端式沙盒；移除快捷方式或程序文件未必清除这些数据，需一并删除保留的数据与设置文件。</li>
+      <li>用户主动导出的收藏或备份文件保存在用户选择的位置，可能包含收藏、备注或最近使用字符。它们不因卸载应用而自动删除，请自行保管和删除；如使用系统云盘或其他工具处理这些文件，适用相应服务的隐私政策。</li>
+    </ul>
+
+    <h2>四、剪贴板</h2>
+    <p>本应用不会在后台监控剪贴板。仅在用户主动触发“剪贴板反查”“粘贴”等操作时，在本地读取剪贴板内容，用于当前反查或编辑，不上传，不将读取的剪贴板原文持久化为历史记录。若用户随后主动保存为收藏或备注，该内容按第三节作为用户选择保存的数据保留。</p>
+    <p>Windows 桌面版在用户主动提交文字时，部分目标程序或批量输入可能需要借助剪贴板完成粘贴：本应用会临时保存原剪贴板内容，在完成后尝试恢复；若期间用户或其他程序更改了剪贴板，不覆盖新的内容。这些处理均在本机进行，不上传、不将原剪贴板内容写入本应用的数据文件。</p>
+
+    <h2>五、系统权限与第三方服务</h2>
+    <p>系统输入法启用与输入提交由操作系统管理。HarmonyOS 版本可使用振动权限提供按键反馈，剪贴板读取遵循系统授权。应用不因这些权限而采集或上传个人信息。</p>
+    <p>本隐私政策页面是公开静态网页，无表单、无统计脚本、无第三方字体或其他外部资源加载。主动打开本页面或下方 GitHub Issues 链接时，会由浏览器访问 GitHub 提供的服务，适用 GitHub 的隐私政策；这不表示输入法会联网或上传输入内容。请勿在公开 Issues 中提交密码或其他敏感信息。</p>
+
+    <h2>六、政策更新与联系渠道</h2>
+    <p>若本应用的数据处理方式发生变化，将更新本政策并调整更新日期。如对隐私或本地数据处理有疑问，请通过开发者维护的项目问题区联系：</p>
+    <p><a href="https://github.com/vryTfmcat/personal-unicode-shape-input/issues">GitHub Issues · UniShape IME 开发者联系渠道</a></p>
+
+    <section lang="en" aria-labelledby="english-summary">
+      <h2 id="english-summary">English summary</h2>
+      <p>UniShape IME processes input offline on HarmonyOS, Android and Windows. It does not collect or upload input text, keystroke logs, device identifiers or location. Favorites, recent characters and preferences stay on the device. Clipboard access is triggered by user actions and is not uploaded or logged. Mobile sandbox data is removed on uninstall; Windows portable data and user-exported backups may require manual deletion. Opening this page or GitHub Issues uses your browser and GitHub services.</p>
+    </section>
+    <footer><a href="index.html">返回输入法展示页</a></footer>
+  </main>
+</body>
+</html>
