@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "Unicode 形符输入法",
+  "short_name": "UniShape",
+  "description": "离线 Unicode 形符查码与试打工具 · v8 七层 84,403 字",
+  "lang": "zh-CN",
+  "start_url": "./keyboard-text.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c1614",
+  "theme_color": "#0c1614",
+  "icons": [
+    {
+      "src": "pwa-icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "pwa-icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "pwa-icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
