@@ -1,0 +1,24 @@
+:root{
+  --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --line:#2a2f3a; --fg:#e6e9ef; --muted:#8b93a3;
+  --accent:#e0b45a; --accent2:#5fc3ff;
+  --sym:"Segoe UI Symbol","Segoe UI Historic","Segoe UI Emoji","Noto Sans Symbols","Noto Sans Symbols 2","Noto Sans","Cambria Math",serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+a{color:var(--accent2);text-decoration:none}
+button,select,input{font:inherit;color:inherit}
+.glyph{font-family:var(--sym)}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+.topnav{display:flex;align-items:center;gap:14px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel);font-size:13px}
+.topnav .brand{font-weight:600;letter-spacing:.06em}
+.topnav a{color:var(--muted);padding:3px 8px;border-radius:6px}
+.topnav a.on,.topnav a:hover{color:var(--fg);background:var(--panel2)}
+.topnav .sp{flex:1}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:4px 10px;cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+.btn.on{background:var(--accent);color:#1b1407;border-color:var(--accent)}
+.chip{display:inline-block;font-size:12px;padding:1px 8px;border:1px solid var(--line);border-radius:99px}
+.note{font-size:12px;color:var(--muted)}
