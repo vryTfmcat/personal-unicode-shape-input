@@ -1,77 +1,49 @@
-# Personal Unicode Shape-Phonetic Input
+# Unicode 形符输入法（UniShape IME）
 
-## v0.8.0 · 全形 v8 · 84,403 字七层封版
+以字形规则输入 Unicode 字符，提供全形、区块、收藏三种模式。全形 v8 七层共 **84,403 字**，支持 BCDA / ABCD 两种编码顺序。
 
-G 几何 29,372 / T 拟像 4,975 / X 附标 2,269 / Z 汉字 28,056 / Y 谚文 11,620 / W 西夏 6,959 / V 契丹与余项 1,152。A = S / U 留空，BCDA ↔ ABCD 双向可逆。
+## 下载与安装
 
-- **小狼毫分层方案**。默认符号 BCDA 主方案收 37,768 个非汉字符号、0 汉字。F4 可选七层全集 ABCD、独立汉字 Z、谚文与西夏 YW。Ctrl+Shift+E 展开或收起候选面板。
-- **Windows 桌面悬浮输入器**。全形模式支持七层和两种码序，随包提供西夏与契丹字体。
-- **线上试打**。 [文字与纯符号动态键盘](https://vrytfmcat.github.io/personal-unicode-shape-input/index.html)。
-- **下载**。 [GitHub Release v0.8.0](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/tag/v0.8.0)提供 Rime／小狼毫、Windows x64 悬浮器、离线浏览器三个压缩包及 SHA-256 校验文件。
+当前 Android 原生输入法与 Windows 悬浮输入器发行版本为 **v0.2.2**。[全部文件与校验值](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/tag/v0.2.2)。
 
-Local four-round shape-overview work uses the version and privacy boundaries in
-[DEVELOPMENT.md](DEVELOPMENT.md). The current local combination is t/b v17,
-structure counts v5, subject attachments v1 and bucket-order queries. It includes
-uncommitted tools and private inputs that cannot be reconstructed from main alone.
-The complete local restore checkpoint is `../archive/2026-10-25-双顺序版固化/`;
-the public-source and older Android instructions below have their own scope.
+| 平台或入口 | 下载与使用 |
+| --- | --- |
+| HarmonyOS | [华为应用市场（已上架）](https://appgallery.huawei.com/)：在华为应用市场搜索“Unicode 形符输入法”。商店版本以市场页面为准。 |
+| Android | [下载正式签名 APK](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/Unicode%E5%BD%A2%E7%AC%A6%E8%BE%93%E5%85%A5%E6%B3%95-0.2.2-release.apk) · [SHA-256](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/Unicode%E5%BD%A2%E7%AC%A6%E8%BE%93%E5%85%A5%E6%B3%95-0.2.2-release.apk.sha256)。安装后打开应用，同意隐私政策，在系统设置启用并切换到本输入法。Android 8.0 及以上。 |
+| Windows x64 | [下载便携 ZIP](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/Unicode%E5%BD%A2%E7%AC%A6%E8%BE%93%E5%85%A5%E6%B3%95-0.2.2-win-x64.zip) · [SHA-256](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/Unicode%E5%BD%A2%E7%AC%A6%E8%BE%93%E5%85%A5%E6%B3%95-0.2.2-win-x64.zip.sha256)。完整解压后运行 `UniShapeIME.exe`，按 **Ctrl+Shift+U** 呼出或隐藏。 |
+| 在线体验 | [文字与纯符号动态键盘](https://vrytfmcat.github.io/personal-unicode-shape-input/)；网页体验需要浏览器联网加载，区别于已安装应用的离线输入功能。 |
+| 隐私政策 | [查看隐私政策](https://vrytfmcat.github.io/personal-unicode-shape-input/privacy.html)。 |
 
-## Android 初步版本 0.2.4
+**Android 旧 Debug 版升级：先导出收藏，再卸载旧版，然后安装正式版并导入。** 正式签名与 Debug 证书不同，不能直接覆盖安装；请勿在备份前卸载。
 
-触屏 Unicode 编辑器现可配合同文 Trime 使用，包含区块／全形／收藏、自由拼排、手机键位配置、草稿与发布管理。
+Windows 包自带 .NET 10 运行库，无需另装 .NET；需系统已有 **Microsoft Edge WebView2 Evergreen Runtime**。缺少时可从[微软官方](https://developer.microsoft.com/microsoft-edge/webview2/#download-section)安装。程序驻留托盘，操作和配置说明见 ZIP 内 `README.md`。它是桌面悬浮输入器，并非 Windows TSF 系统输入法。
 
-安装包、同文部署包与重建输入见 [android-v0.2.4 发布页](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/tag/android-v0.2.4)；[安装和源码构建说明](原型/安卓app/GitHub发布.md)。这是已完成本轮手机验收的初步版本，完整改码和编码格位等功能仍待后续开发。
+Windows 便携版未购买商业代码签名证书，首次下载可能出现 SmartScreen 或未知发布者提示。先核对发布来源和 SHA-256；确认可信后，可按系统提供的“更多信息 / 仍要运行”选项决定是否放行。无需关闭系统保护。
 
+## 核心特性
 
-A Rime/Weasel and web-editor research project for assigning memorable
-two-letter associations and visual shape codes to Unicode characters.
+- **全形 v8 七层**：G 几何 29,372 / T 拟像 4,975 / X 附标 2,269 / Z 汉字 28,056 / Y 谚文 11,620 / W 西夏 6,959 / V 契丹与余项 1,152。
+- **全形 / 区块 / 收藏**三模式，支持字符与码点反查、最近使用和本地偏好设置；各平台具体功能可能不同。
+- **纯离线输入、零后台联网**：已安装应用的输入与反查无需网络，不向开发者上传输入内容、按键记录、设备标识符或位置。Android 不申请网络权限。
+- **本地数据**：Android 收藏与偏好保存在应用沙盒，卸载清除；用户导出的备份除外。Windows 便携版在自身目录保存数据，删除时自行处理所需备份。
+- **剪贴板**仅在用户主动反查、粘贴或提交文字所需的本地处理时使用，不后台监控、不上传。打开政策链接和安装/更新 WebView2 属于浏览器或微软运行时的联网行为，详见[隐私政策](https://vrytfmcat.github.io/personal-unicode-shape-input/privacy.html)。
 
-The local editor now uses three independent codebooks: block, coarse shape,
-and personal aliases, with an optional pinned Flypy Chinese layer.
-See [the current editor guide](原型/键位编辑器/使用说明.md).
-Reviewed four-letter shape paths from batches 01/02/03/05/06 are now enabled. Two-letter families, three-letter prefixes and four-letter paths share exact character identity; trial batches remain excluded.
+## 文件校验
 
-## What is included
+| 文件 | SHA-256 |
+| --- | --- |
+| `Unicode形符输入法-0.2.2-release.apk` | `5010f91a311d86796b7eaaebb67462ca23ea95e2caadfbb532b8da5443b48105` |
+| `Unicode形符输入法-0.2.2-win-x64.zip` | `a3957f09dea7bf20461543114c2d1cdd1479185a7089cd3046e04485df02e5cb` |
 
-- Python builders and regression tests for Unicode 17 data;
-- a dependency-free local keymap and association-graph editor;
-- Rime schemas and reproducible dictionary generators;
-- small reviewed samples, project theory, and Unicode source metadata.
+Windows 可用 `Get-FileHash -Algorithm SHA256 文件名` 核对下载文件，或查看 Release 随附的 `.sha256`。
 
-Large generated tables, editor payloads, Rime dictionaries, local backups,
-and release archives are intentionally excluded from Git. They can be rebuilt
-from the tracked tools and source data.
+## 历史版本与开发资料
 
-## Verify the project
+- [全形 v8 / Rime 与小狼毫 v0.8.0](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/tag/v0.8.0)：码表与 Rime 方案发布系列，与原生客户端 v0.2.2 的版本编号分别维护。
+- [旧触屏 Unicode 编辑器 android-v0.2.4](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/tag/android-v0.2.4)：早期编辑器预发布，与本次 Android 原生输入法不是同一客户端版本线。
+- [公开开发说明](DEVELOPMENT.md) · [项目测试入口](工具/project_tasks.py)。仓库源码与发行附件分别维护，本次未将本地其他开发改动一并提交，也不承诺仅用该标签即可复现所有发行二进制。
+- [问题反馈与联系](https://github.com/vryTfmcat/personal-unicode-shape-input/issues)。请勿在公开问题中提交密码、私钥、私人收藏或其他敏感内容。
 
-From the repository root:
+## 许可
 
-```powershell
-python 工具/project_tasks.py test
-```
-
-To rebuild generated data and then run the full test suite:
-
-```powershell
-python 工具/project_tasks.py check
-```
-
-The current three-mode builder does not depend on legacy cold-archive links.
-
-## Local editor
-
-On Windows, run:
-
-```text
-原型/键位编辑器/启动键位编辑器.cmd
-```
-
-The service binds to `127.0.0.1:8765`, saves revisioned codebooks and graph
-snapshots to project files, and publishes the new Weasel schema after isolated
-native Rime verification. Python dependencies are NumPy, Pillow and PyYAML.
-
-## Privacy and licensing
-
-This repository contains a personal semantic association graph. The GitHub
-repository remains private while the model and data boundaries are still
-evolving. No open-source license has been granted at this stage.
+公开下载不等于授予开源许可；项目未新增开源授权。所带字体、.NET 与 WebView2 等依赖按各自许可证使用，相关许可保留在发行包中。
