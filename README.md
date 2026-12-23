@@ -1,3 +1,40 @@
+# UniShape IME — Shape-Based Unicode Input Method
+
+Type Unicode symbols by **how they look**, without memorizing hex code points or scrolling through giant character tables.
+
+UniShape IME maps **84,403 characters** (Unicode 17 data, v8 7-layer layout) into short **4-letter visual-shape codes (`BCDA`)**, alongside Unicode block lookup and built-in reverse lookup. Input and lookup run **completely offline** with zero background network requests or telemetry.
+
+### How it works (real v8 examples)
+
+- `PASA` → **`↓`** (`U+2193`): `P` arrow · `PA` straight orthogonal · `S` down (`W/A/S/D` = `↑/←/↓/→`) · `A` group (31 downward arrow variants)
+- `OEGA` → **`🞽`** (`U+1F7BD`): `O` radial/cross · `OE` dense 8+ spokes · `G` biaxially symmetric · `A` group (14 variants)
+- `AIHA` → **`∞`** (`U+221E`): `A` circle · `AI` two touching circles · `H` hollow · `A` group (19 variants)
+- `FZAT` → **`𓆟`** (`U+1319F`): `F` fish (pictographic layer `T`) · `Z` general · `A` facing left · `T` pictographic layer (27 fish glyphs across scripts on one keyboard)
+
+### Screenshots (Windows overlay, `0.2.4`)
+
+![Pictographic layer FZAT showing 27 fish glyphs on QWERTY keys](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/demo-fzat-fish.jpg)
+*Pictographic layer (`FZAT` = Fish, facing left): 27 fish glyphs from Egyptian Hieroglyphs and other Unicode blocks mapped directly onto QWERTY keys.*
+
+![Directional arrows PASA showing 31 downward arrow variants](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/demo-pasa-arrows.jpg)
+*Directional arrows (`PASA` = Arrow → Straight → Down): 31 downward arrow variants selectable directly by keycap; `W/A/S/D` controls Up/Left/Down/Right.*
+
+![Reverse lookup card for infinity symbol U+221E showing AIHA breakdown](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/demo-aiha-infinity-lookup.jpg)
+*Built-in reverse lookup for `∞` (`U+221E`): shows its visual-shape breakdown (`A` Circle → `I` Two touching circles → `H` Hollow → `A` Bucket), block code (`MTRA`), and cross-platform compatibility.*
+
+### Download & Try
+
+- **Windows x64 (0.2.4 Portable ZIP):** [UniShapeIME-0.2.4-win-x64.zip](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.4-win-x64.zip) (requires WebView2 Runtime)
+- **Windows (Microsoft Store):** [Microsoft Store Page](https://apps.microsoft.com/detail/9PKNGSTWDNQF)
+- **Android (0.2.7 APK):** [UniShapeIME-0.2.7-release.apk](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.7-release.apk) (Android 8.0+)
+- **Rime (v8 public schemas):** [UniShapeIME-v8-rime-public.zip](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-v8-rime-public.zip)
+- **Online Web Demo:** [vrytfmcat.github.io/personal-unicode-shape-input](https://vrytfmcat.github.io/personal-unicode-shape-input/)
+- **All release files & SHA-256 checksums:** [v0.2.2 Release Page](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/tag/v0.2.2)
+
+*Status & license: Free prebuilt packages are provided for evaluation and feedback. No open-source license has been granted at this stage. The app UI is currently in Chinese; English examples and screenshot captions are provided above.*
+
+---
+
 # Unicode 形符输入法（UniShape IME）
 
 以字形规则输入 Unicode 字符，提供全形、区块、收藏三种模式。全形 v8 七层共 **84,403 字**，支持 BCDA / ABCD 两种编码顺序。
