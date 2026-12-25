@@ -11,7 +11,24 @@ UniShape IME maps **84,403 characters** (Unicode 17 data, v8 7-layer layout) int
 - `AIHA` → **`∞`** (`U+221E`): `A` circle · `AI` two touching circles · `H` hollow · `A` group (19 variants)
 - `FZAT` → **`𓆟`** (`U+1319F`): `F` fish (pictographic layer `T`) · `Z` general · `A` facing left · `T` pictographic layer (27 fish glyphs across scripts on one keyboard)
 
-### Screenshots (Windows overlay, `0.2.4`)
+### Screenshots (English-translated UI preview)
+
+> *Note: The current app build has a Chinese UI. Below are English-translated previews of the actual Windows overlay screenshots to make the workflow easy to follow; an in-app English UI is in progress.*
+
+![Step 1: Geometric layer AAHA showing 9 circle variants](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/en-01-aaha-geometric.png)
+*1. Geometric layer (`AAHA`): `A` Circle → `A` Pure circle → `H` Hollow → `A` Group — 9 circle variants ready to pick directly.*
+
+![Step 2: Pictographic layer Key 1 category icons on QWERTY](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/en-02-pictorial-keyboard.png)
+*2. Pictographic layer (Key 1): pick visual categories (Birds, Fish, People, Sun, Tools, Vehicles, etc.) directly by icon on QWERTY.*
+
+![Step 3: Pictographic layer bird glyphs narrowed down by shape](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/en-03-pictorial-birds.png)
+*3. Narrow down by shape: `E` (Bird) → `C` filters **341 bird characters** across Unicode scripts into 19 visual groups.*
+
+![Step 4: Modes, font compatibility filter, and built-in reverse lookup](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/en-04-modes-reverse-lookup.png)
+*4. Modes & Reverse Lookup: switch Shape / Block / Favorites, filter out missing glyphs, or paste any symbol to inspect its code point and shape breakdown.*
+
+<details>
+<summary>More real v8 examples (original Windows 0.2.4 screenshots)</summary>
 
 ![Pictographic layer FZAT showing 27 fish glyphs on QWERTY keys](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/demo-fzat-fish.jpg)
 *Pictographic layer (`FZAT` = Fish, facing left): 27 fish glyphs from Egyptian Hieroglyphs and other Unicode blocks mapped directly onto QWERTY keys.*
@@ -22,6 +39,8 @@ UniShape IME maps **84,403 characters** (Unicode 17 data, v8 7-layer layout) int
 ![Reverse lookup card for infinity symbol U+221E showing AIHA breakdown](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/demo-aiha-infinity-lookup.jpg)
 *Built-in reverse lookup for `∞` (`U+221E`): shows its visual-shape breakdown (`A` Circle → `I` Two touching circles → `H` Hollow → `A` Bucket), block code (`MTRA`), and cross-platform compatibility.*
 
+</details>
+
 ### Download & Try
 
 - **Windows x64 (0.2.4 Portable ZIP):** [UniShapeIME-0.2.4-win-x64.zip](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.4-win-x64.zip) (requires WebView2 Runtime)
@@ -31,7 +50,7 @@ UniShape IME maps **84,403 characters** (Unicode 17 data, v8 7-layer layout) int
 - **Online Web Demo:** [vrytfmcat.github.io/personal-unicode-shape-input](https://vrytfmcat.github.io/personal-unicode-shape-input/)
 - **All release files & SHA-256 checksums:** [v0.2.2 Release Page](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/tag/v0.2.2)
 
-*Status & license: Free prebuilt packages are provided for evaluation and feedback. No open-source license has been granted at this stage. The app UI is currently in Chinese; English examples and screenshot captions are provided above.*
+*Status & license: Free prebuilt packages are provided for evaluation and feedback. No open-source license has been granted at this stage. The app UI is currently in Chinese; English-translated preview screenshots and examples are provided above while the in-app English UI is in progress.*
 
 ---
 
