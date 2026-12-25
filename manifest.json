@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Unicode 形符输入法",
+  "name": "UniShape IME · Unicode 型符输入法",
   "short_name": "UniShape",
-  "description": "离线 Unicode 形符查码与试打工具 · v8 七层 84,403 字",
+  "description": "Offline visual-shape Unicode 17 input method & lookup (v8, 84,403 chars) · 离线 Unicode 型符查码与试打工具",
   "lang": "zh-CN",
   "start_url": "./keyboard-text.html",
   "scope": "./",
