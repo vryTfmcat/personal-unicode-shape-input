@@ -1,60 +1,59 @@
-# UniShape IME — Shape-Based Unicode Input Method
+# UniShape IME — Offline Visual-Shape Unicode Input Method
 
-Type Unicode symbols by **how they look**, without memorizing hex code points or scrolling through giant character tables.
+**How do you type a rare Unicode symbol when you can picture it, but don't know its name or hex code point?**
 
-UniShape IME maps **84,403 characters** (Unicode 17 data, v8 7-layer layout) into short **4-letter visual-shape codes (`BCDA`)**, alongside Unicode block lookup and built-in reverse lookup. Input and lookup run **completely offline** with zero background network requests or telemetry.
+**UniShape IME** (`Unicode 型符输入法`) lets you type **84,403 Unicode 17 characters** by **how they look**, using short **4-letter visual-shape codes (`BCDA` / `ABCD`)** on a dynamic QWERTY keyboard that previews live shapes, descriptions, and counts on every keycap. It also includes Unicode block lookup, personal favorites, font compatibility filtering, and built-in reverse lookup.
 
-### How it works (real v8 examples)
+Everything runs **100% offline** with zero background network requests, accounts, or telemetry.
 
-- `PASA` → **`↓`** (`U+2193`): `P` arrow · `PA` straight orthogonal · `S` down (`W/A/S/D` = `↑/←/↓/→`) · `A` group (31 downward arrow variants)
-- `OEGA` → **`🞽`** (`U+1F7BD`): `O` radial/cross · `OE` dense 8+ spokes · `G` biaxially symmetric · `A` group (14 variants)
-- `AIHA` → **`∞`** (`U+221E`): `A` circle · `AI` two touching circles · `H` hollow · `A` group (19 variants)
-- `FZAT` → **`𓆟`** (`U+1319F`): `F` fish (pictographic layer `T`) · `Z` general · `A` facing left · `T` pictographic layer (27 fish glyphs across scripts on one keyboard)
+> **English UI is now live in Windows 0.2.5 (Portable ZIP)!** Defaults to your Windows display language (`Auto / EN / 中文` switchable anytime in Settings or the tray menu).
 
-### Screenshots (English-translated UI preview)
+### How UniShape IME compares to other ways to enter Unicode
 
-> *Note: The current app build has a Chinese UI. Below are English-translated previews of the actual Windows overlay screenshots to make the workflow easy to follow; an in-app English UI is in progress.*
+| Approach | Strength | Trade-off |
+| --- | --- | --- |
+| **UniShape IME** | Works offline; 4-letter codes narrow 84,403 glyphs by shape with live keycaps, directional `W/A/S/D` arrows, font filter, and reverse lookup | Learning the 4-key structure takes a couple of minutes |
+| **Hand-drawn lookup** (e.g. Shapecatcher) | Intuitive for one-off unknown glyphs | Usually requires a web browser/network and mouse drawing rather than fast repeatable typing |
+| **Hex code point entry** (`Alt+X`, `Ctrl+Shift+U`) | Exact and instant if you already know `U+XXXX` | You must memorize or look up the hex code first |
+| **OS Character Map / Emoji picker** | Preinstalled, easy for common emoji | Slow scrolling through tens of thousands of symbols with limited visual grouping |
 
-![Step 1: Geometric layer AAHA showing 9 circle variants](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/en-01-aaha-geometric.png)
+**Best fit:** researchers, writers, linguists, mathematicians, designers, and developers who regularly type geometric symbols, directional arrows, diacritics, rare scripts (Tangut, Khitan, Egyptian Hieroglyphs, CJK, Hangul), or custom personal symbol sets offline.
+
+### How it works (verified v8 examples)
+
+- `PASA` → **`↓`** (`U+2193`): `P` Arrow · `PA` Straight orthogonal · `S` Down (`W/A/S/D` = `↑/←/↓/→`) · `A` Group (31 downward arrow variants)
+- `OEGA` → **`🞽`** (`U+1F7BD`): `O` Cross/radial · `OE` Dense 8+ spokes · `G` Biaxially symmetric · `A` Group (14 variants)
+- `AIHA` → **`∞`** (`U+221E`): `A` Circle · `AI` Two touching circles · `H` Hollow · `A` Group (19 variants)
+- `FZAT` → **`𓆟`** (`U+1319F`): `F` Fish (`T` pictographic layer) · `Z` General · `A` Facing left · `T` Layer (27 fish glyphs across scripts on one keyboard)
+
+### Screenshots (real Windows 0.2.5 English UI)
+
+![Windows 0.2.5 English UI — Geometric layer AAHA showing 9 circle variants](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/en-ui-01-aaha-geometric.png)
 *1. Geometric layer (`AAHA`): `A` Circle → `A` Pure circle → `H` Hollow → `A` Group — 9 circle variants ready to pick directly.*
 
-![Step 2: Pictographic layer Key 1 category icons on QWERTY](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/en-02-pictorial-keyboard.png)
-*2. Pictographic layer (Key 1): pick visual categories (Birds, Fish, People, Sun, Tools, Vehicles, etc.) directly by icon on QWERTY.*
+![Windows 0.2.5 English UI — Pictographic layer Key 1 categories](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/en-ui-02-pictorial-keyboard.png)
+*2. Pictographic layer (Key 1): pick visual categories (Birds, Fish, People, Nature, Tools, Vehicles, etc.) directly on QWERTY with live counts.*
 
-![Step 3: Pictographic layer bird glyphs narrowed down by shape](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/en-03-pictorial-birds.png)
-*3. Narrow down by shape: `E` (Bird) → `C` filters **341 bird characters** across Unicode scripts into 19 visual groups.*
+![Windows 0.2.5 English UI — Pictographic layer narrowing 341 bird glyphs](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/en-ui-03-pictorial-birds.png)
+*3. Narrow down by shape: `E` (Bird) filters **341 bird characters** across Unicode scripts into 19 visual groups.*
 
-![Step 4: Modes, font compatibility filter, and built-in reverse lookup](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/en-04-modes-reverse-lookup.png)
-*4. Modes & Reverse Lookup: switch Shape / Block / Favorites, filter out missing glyphs, or paste any symbol to inspect its code point and shape breakdown.*
-
-<details>
-<summary>More real v8 examples (original Windows 0.2.4 screenshots)</summary>
-
-![Pictographic layer FZAT showing 27 fish glyphs on QWERTY keys](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/demo-fzat-fish.jpg)
-*Pictographic layer (`FZAT` = Fish, facing left): 27 fish glyphs from Egyptian Hieroglyphs and other Unicode blocks mapped directly onto QWERTY keys.*
-
-![Directional arrows PASA showing 31 downward arrow variants](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/demo-pasa-arrows.jpg)
-*Directional arrows (`PASA` = Arrow → Straight → Down): 31 downward arrow variants selectable directly by keycap; `W/A/S/D` controls Up/Left/Down/Right.*
-
-![Reverse lookup card for infinity symbol U+221E showing AIHA breakdown](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/demo-aiha-infinity-lookup.jpg)
-*Built-in reverse lookup for `∞` (`U+221E`): shows its visual-shape breakdown (`A` Circle → `I` Two touching circles → `H` Hollow → `A` Bucket), block code (`MTRA`), and cross-platform compatibility.*
-
-</details>
+![Windows 0.2.5 English UI — Settings menu with Auto/EN/中文 switch and Character Details for ∞](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/en-ui-04-modes-reverse-lookup.png)
+*4. Settings & Character Details: switch `Auto / EN / 中文`, filter missing glyphs (`All / Local Font / Common T1`), pick across 7 shape layers, and inspect `∞` (`U+221E` → `AIHA`) with full English breakdown.*
 
 ### Download & Try
 
-- **Windows x64 (0.2.4 Portable ZIP):** [UniShapeIME-0.2.4-win-x64.zip](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.4-win-x64.zip) (requires WebView2 Runtime)
-- **Windows (Microsoft Store):** [Microsoft Store Page](https://apps.microsoft.com/detail/9PKNGSTWDNQF)
-- **Android (0.2.7 APK):** [UniShapeIME-0.2.7-release.apk](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.7-release.apk) (Android 8.0+)
+- **Windows x64 — 0.2.5 Portable ZIP (EN / 中文 UI):** [UniShapeIME-0.2.5-win-x64.zip](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.5-win-x64.zip) · [SHA-256](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.5-win-x64.zip.sha256) (self-contained .NET 10; requires WebView2 Runtime)
+- **Windows (Microsoft Store):** [Microsoft Store Page (`9PKNGSTWDNQF`)](https://apps.microsoft.com/detail/9PKNGSTWDNQF) — *Note: the Store listing currently serves **v0.2.4 (Chinese UI)**; the **v0.2.5 MSIX** with native English UI is packaged and pending Store update. Use the 0.2.5 Portable ZIP above for English UI right now.*
+- **Android (0.2.7 APK, currently Chinese UI):** [UniShapeIME-0.2.7-release.apk](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.7-release.apk) (Android 8.0+)
 - **Rime (v8 public schemas):** [UniShapeIME-v8-rime-public.zip](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-v8-rime-public.zip)
-- **Online Web Demo:** [vrytfmcat.github.io/personal-unicode-shape-input](https://vrytfmcat.github.io/personal-unicode-shape-input/)
+- **Online Web Demo (currently Chinese UI):** [vrytfmcat.github.io/personal-unicode-shape-input](https://vrytfmcat.github.io/personal-unicode-shape-input/)
 - **All release files & SHA-256 checksums:** [v0.2.2 Release Page](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/tag/v0.2.2)
 
-*Status & license: Free prebuilt packages are provided for evaluation and feedback. No open-source license has been granted at this stage. The app UI is currently in Chinese; English-translated preview screenshots and examples are provided above while the in-app English UI is in progress.*
+*Status & license: Free prebuilt packages are provided for evaluation and feedback. No open-source license has been granted at this stage.*
 
 ---
 
-# Unicode 形符输入法（UniShape IME）
+# Unicode 型符输入法（UniShape IME）
 
 以字形规则输入 Unicode 字符，提供全形、区块、收藏三种模式。全形 v8 七层共 **84,403 字**，支持 BCDA / ABCD 两种编码顺序。
 
@@ -64,9 +63,9 @@ UniShape IME maps **84,403 characters** (Unicode 17 data, v8 7-layer layout) int
 
 | 平台或入口 | 下载与使用 |
 | --- | --- |
-| HarmonyOS | [华为应用市场（已上架）](https://appgallery.huawei.com/)：在华为应用市场搜索“Unicode 形符输入法”。商店版本以市场页面为准。 |
+| HarmonyOS | [华为应用市场（已上架）](https://appgallery.huawei.com/)：在华为应用市场搜索“Unicode 型符输入法”。商店版本以市场页面为准。 |
 | Android | [下载正式签名 APK](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.2-release.apk) · [SHA-256](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.2-release.apk.sha256)。安装后打开应用，同意隐私政策，在系统设置启用并切换到本输入法。Android 8.0 及以上。 |
-| Windows x64 | [下载便携 ZIP](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.2-win-x64.zip) · [SHA-256](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.2-win-x64.zip.sha256)。完整解压后运行 `UniShapeIME.exe`，按 **Ctrl+Shift+U** 呼出或隐藏。 |
+| Windows x64 | **0.2.5（内置中英切换 `Auto / EN / 中文`）**：[下载便携 ZIP](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.5-win-x64.zip) · [SHA-256](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.5-win-x64.zip.sha256)。完整解压后运行 `UniShapeIME.exe`，按 **Ctrl+Shift+U** 呼出或隐藏。Microsoft Store（`9PKNGSTWDNQF`）线上当前为 0.2.4 中文 UI，含英文 UI 的 0.2.5 MSIX 已打包待提交更新。 |
 | Rime | [下载全形 v8 公开方案包](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-v8-rime-public.zip) · [SHA-256 校验文件](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-v8-rime-public.zip.sha256)。解压后按包内 README 导入所需方案并重新部署。 |
 | 在线体验 | [文字与纯符号动态键盘](https://vrytfmcat.github.io/personal-unicode-shape-input/)；首次联网加载并完成离线资源准备后，可离线查码与试打。 |
 | 隐私政策 | [查看隐私政策](https://vrytfmcat.github.io/personal-unicode-shape-input/privacy.html)。 |
@@ -89,6 +88,7 @@ Windows 便携版未购买商业代码签名证书，首次下载可能出现 Sm
 
 | 文件 | SHA-256 |
 | --- | --- |
+| `UniShapeIME-0.2.5-win-x64.zip` | `6857a43141e7530e8ecf8cfca3d41fe69fb40dc398e1d9c996b648be42d00663` |
 | `UniShapeIME-0.2.2-release.apk` | `5010f91a311d86796b7eaaebb67462ca23ea95e2caadfbb532b8da5443b48105` |
 | `UniShapeIME-0.2.2-win-x64.zip` | `a3957f09dea7bf20461543114c2d1cdd1479185a7089cd3046e04485df02e5cb` |
 | `UniShapeIME-v8-rime-public.zip` | `411bd133ce0b236a2dad41f42233242df429fa7d9b45f6f452c0aaa5f9e7a3c4` |
