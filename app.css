@@ -505,10 +505,10 @@ button.primary:hover:not(:disabled) { filter: brightness(1.06); }
 }
 .vk-count {
   position: absolute;
-  bottom: 2px;
+  top: 2px;
   right: 3px;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 8.5px;
   color: var(--text-muted);
   line-height: 1;
 }
@@ -695,4 +695,19 @@ kbd {
   .vk-key .vk-txt { padding-inline: 0; }
   body[data-keyboard-mode="text"] .vk-key .vk-txt { font-size: 9px; }
   .vk-alpha { left: 3px; }
+}
+
+/* 语言切换按钮 */
+.lang-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+.lang-btn:hover:not(:disabled) {
+  background: var(--bg-key-hover);
+  border-color: var(--accent);
 }

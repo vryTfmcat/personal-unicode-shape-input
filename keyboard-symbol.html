@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>v8 · 84,403 纯符号动态键盘 · 个人 Unicode 输入法原型</title>
+  <title>UniShape IME · Symbol-Only Dynamic Keyboard (v8 · 84,403)</title>
+  <meta name="description" content="Try UniShape IME symbol-only mode online: keycaps show only visual Unicode shapes and morph live through B → C → D → A.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="app.css?v=20261207.1">
+  <link rel="stylesheet" href="app.css?v=20261226.1">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0c1614">
   <meta name="mobile-web-app-capable" content="yes">
@@ -13,54 +14,57 @@
   <meta name="apple-mobile-web-app-title" content="UniShape">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="apple-touch-icon" sizes="180x180" href="pwa-icons/apple-touch-icon.png">
-  <script defer src="pwa-register.js"></script>
+  <script defer src="i18n.js?v=20261226.1"></script>
+  <script defer src="web-i18n.js?v=20261226.1"></script>
+  <script defer src="pwa-register.js?v=20261226.1"></script>
 </head>
 <body data-keyboard-mode="symbol">
   <header class="topbar">
     <div class="brand">
-      <span class="brand-badge">版本 2 · 纯 Unicode 符号版</span>
-      <h1>v8 · 84,403 符号动态键盘（逐级跳变验收页）</h1>
+      <span class="brand-badge" data-i18n="kbSymBadge">版本 2 · 纯 Unicode 符号版</span>
+      <h1 data-i18n="kbSymH1">v8 · 84,403 符号动态键盘（逐级跳变验收页）</h1>
     </div>
     <nav class="nav-links">
-      <a class="nav-pill" href="index.html">总览与设计</a>
-      <a class="nav-pill" href="keyboard-text.html">文字说明键盘</a>
-      <a class="nav-pill active" href="keyboard-symbol.html">纯符号动态键盘</a>
-      <a class="nav-pill" href="viewer/index.html">交互浏览器</a>
-      <a class="nav-pill" href="viewer/map.html">全域地图</a>
-      <a class="nav-pill" href="audit/visual-buckets.html">视觉归桶审图</a>
-      <a class="nav-pill" href="./glyph-rank/">字形特征评分</a>
+      <a class="nav-pill" href="index.html" data-i18n="navOverview">总览与设计</a>
+      <a class="nav-pill" href="keyboard-text.html" data-i18n="navTextKbdShort">文字说明键盘</a>
+      <a class="nav-pill active" href="keyboard-symbol.html" data-i18n="navSymbolKbdShort">纯符号动态键盘</a>
+      <a class="nav-pill" href="viewer/index.html" data-i18n="navViewer">交互浏览器</a>
+      <a class="nav-pill" href="viewer/map.html" data-i18n="navMap">全域地图</a>
+      <a class="nav-pill" href="audit/visual-buckets.html" data-i18n="navAudit">视觉归桶审图</a>
+      <a class="nav-pill" href="./glyph-rank/" data-i18n="navGlyphRankShort">字形特征评分</a>
       <button type="button" id="themeBtn">☀ 浅色主题</button>
+      <button type="button" id="langBtn" class="lang-btn">🌐 EN</button>
     </nav>
   </header>
 
   <section class="keyboard-startup" id="keyboardStartup" aria-live="polite">
-    <p id="keyboardStartupMessage">正在载入七层码表和键盘…</p>
-    <a id="keyboardRetry" href="keyboard-symbol.html" hidden>重新加载键盘</a>
+    <p id="keyboardStartupMessage" data-i18n="kbLoading">正在载入七层码表和键盘…</p>
+    <a id="keyboardRetry" href="keyboard-symbol.html" hidden data-i18n="kbRetry">重新加载键盘</a>
   </section>
   <noscript>
     <style>#keyboardStartup { display: none; }</style>
-    <p class="keyboard-startup">此键盘需要 JavaScript。请启用后重新打开网页。</p>
+    <p class="keyboard-startup">This keyboard requires JavaScript / 此键盘需要 JavaScript。</p>
   </noscript>
   <main class="studio" id="keyboardStudio" hidden>
-    <section class="phone-shell" aria-label="纯符号动态手机键盘调试框">
+    <section class="phone-shell" data-i18n-aria="kbSymShellAria" aria-label="纯符号动态手机键盘调试框">
       <div class="phone-status">
         <span class="mode-chip" id="modeChip"></span>
         <div class="toggle-bar">
           <span class="brand-badge" id="orderChip">BCDA</span>
-          <label class="toggle-label"><input type="checkbox" id="toggleAlpha">显示字母对照</label>
-          <label class="toggle-label"><input type="checkbox" id="toggleHoverHint" checked>悬停提示</label>
+          <label class="toggle-label"><input type="checkbox" id="toggleAlpha"><span data-i18n="kbToggleAlphaSym">显示字母对照</span></label>
+          <label class="toggle-label"><input type="checkbox" id="toggleHoverHint" checked><span data-i18n="kbToggleHintSym">悬停提示</span></label>
         </div>
       </div>
 
       <div class="target-box">
         <div class="target-head">
-          <span>模拟目标应用输入框（键帽仅显示代表符号，按每位自动跳变）</span>
+          <span data-i18n="kbTargetHeadSym">模拟目标应用输入框（键帽仅显示代表符号，按每位自动跳变）</span>
           <div class="target-actions">
-            <button type="button" id="copyTextBtn">复制</button>
-            <button type="button" id="clearTextBtn">清空</button>
+            <button type="button" id="copyTextBtn" data-i18n="kbCopy">复制</button>
+            <button type="button" id="clearTextBtn" data-i18n="kbClear">清空</button>
           </div>
         </div>
-        <textarea id="editorArea" aria-label="试打输出" placeholder="直接看键盘上的符号选形输入…"></textarea>
+        <textarea id="editorArea" data-i18n-aria="kbEditorAria" data-i18n-placeholder="kbEditorPhSym" aria-label="试打输出" placeholder="直接看键盘上的符号选形输入…"></textarea>
         <div class="caret-info">
           <span id="caretCode">U+—</span>
           <span id="caretCount">总字符 0</span>
@@ -70,7 +74,7 @@
       <div class="comp-bar">
         <div class="comp-top">
           <div class="slots" id="slots"></div>
-          <button type="button" id="resetSeqBtn" style="font-size:11px;padding:3px 8px">重置 Esc</button>
+          <button type="button" id="resetSeqBtn" style="font-size:11px;padding:3px 8px" data-i18n="kbResetEsc">重置 Esc</button>
         </div>
         <div class="stage-desc">
           <span id="stageDesc"></span>
@@ -93,42 +97,42 @@
       <div class="vk-board" id="vkBoard"></div>
 
       <div class="mode-menu" id="modeMenu" hidden>
-        <h4><span>模式菜单（Ctrl + `）</span><button type="button" id="closeMenuBtn" style="padding:2px 7px;font-size:11px">Esc 关闭</button></h4>
+        <h4><span data-i18n="kbMenuHeader">模式菜单（Ctrl + `）</span><button type="button" id="closeMenuBtn" style="padding:2px 7px;font-size:11px" data-i18n="kbCloseMenu">Esc 关闭</button></h4>
         <div class="menu-grid">
-          <button type="button" data-layer="G"><strong>1 · G 几何</strong><br><span class="muted">29,372 字</span></button>
-          <button type="button" data-layer="T"><strong>2 · T 拟像</strong><br><span class="muted">4,975 字</span></button>
-          <button type="button" data-layer="X"><strong>3 · X 附标</strong><br><span class="muted">2,269 字</span></button>
-          <button type="button" data-layer="Z"><strong>4 · Z 汉字</strong><br><span class="muted">28,056 字</span></button>
-          <button type="button" data-layer="Y"><strong>5 · Y 谚文</strong><br><span class="muted">11,620 字</span></button>
-          <button type="button" data-layer="W"><strong>6 · W 西夏</strong><br><span class="muted">6,959 字</span></button>
-          <button type="button" data-layer="V"><strong>7 · V 契丹与余项</strong><br><span class="muted">1,152 字</span></button>
-          <button type="button" data-order="BCDA"><strong>BCDA 顺序</strong><br><span class="muted">先规则后视觉</span></button>
-          <button type="button" data-order="ABCD"><strong>ABCD 顺序</strong><br><span class="muted">先视觉/大类后规则</span></button>
-          <button type="button" data-group="grouped"><strong>G8 聚合代表字</strong><br><span class="muted">半码每桶一代表</span></button>
-          <button type="button" data-group="flat"><strong>平铺全部候选</strong><br><span class="muted">半码直接平铺字符</span></button>
-          <button type="button" data-compat="all"><strong>全库 84,403</strong><br><span class="muted">显示全部字符</span></button>
-          <button type="button" data-compat="local"><strong>本机可显</strong><br><span class="muted">当前系统字库支持</span></button>
-          <button type="button" data-compat="universal"><strong>通用 T1 · 64,698</strong><br><span class="muted">Win/安卓/鸿蒙通用</span></button>
+          <button type="button" data-layer="G"><strong data-i18n="kbLayerGTitle">1 · G 几何</strong><br><span class="muted" data-i18n="kbLayerGSub">29,372 字</span></button>
+          <button type="button" data-layer="T"><strong data-i18n="kbLayerTTitle">2 · T 拟像</strong><br><span class="muted" data-i18n="kbLayerTSub">4,975 字</span></button>
+          <button type="button" data-layer="X"><strong data-i18n="kbLayerXTitle">3 · X 附标</strong><br><span class="muted" data-i18n="kbLayerXSub">2,269 字</span></button>
+          <button type="button" data-layer="Z"><strong data-i18n="kbLayerZTitle">4 · Z 汉字</strong><br><span class="muted" data-i18n="kbLayerZSub">28,056 字</span></button>
+          <button type="button" data-layer="Y"><strong data-i18n="kbLayerYTitle">5 · Y 谚文</strong><br><span class="muted" data-i18n="kbLayerYSub">11,620 字</span></button>
+          <button type="button" data-layer="W"><strong data-i18n="kbLayerWTitle">6 · W 西夏</strong><br><span class="muted" data-i18n="kbLayerWSub">6,959 字</span></button>
+          <button type="button" data-layer="V"><strong data-i18n="kbLayerVTitle">7 · V 契丹与余项</strong><br><span class="muted" data-i18n="kbLayerVSub">1,152 字</span></button>
+          <button type="button" data-order="BCDA"><strong data-i18n="kbOrderBCDATitle">BCDA 顺序</strong><br><span class="muted" data-i18n="kbOrderBCDASub">先规则后视觉</span></button>
+          <button type="button" data-order="ABCD"><strong data-i18n="kbOrderABCDTitle">ABCD 顺序</strong><br><span class="muted" data-i18n="kbOrderABCDSub">先视觉/大类后规则</span></button>
+          <button type="button" data-group="grouped"><strong data-i18n="kbGroupGroupedTitle">G8 聚合代表字</strong><br><span class="muted" data-i18n="kbGroupGroupedSub">半码每桶一代表</span></button>
+          <button type="button" data-group="flat"><strong data-i18n="kbGroupFlatTitle">平铺全部候选</strong><br><span class="muted" data-i18n="kbGroupFlatSub">半码直接平铺字符</span></button>
+          <button type="button" data-compat="all"><strong data-i18n="kbCompatAllTitle">全库 84,403</strong><br><span class="muted" data-i18n="kbCompatAllSub">显示全部字符</span></button>
+          <button type="button" data-compat="local"><strong data-i18n="kbCompatLocalTitle">本机可显</strong><br><span class="muted" data-i18n="kbCompatLocalSub">当前系统字库支持</span></button>
+          <button type="button" data-compat="universal"><strong data-i18n="kbCompatUniTitle">通用 T1 · 64,698</strong><br><span class="muted" data-i18n="kbCompatUniSub">Win/安卓/鸿蒙通用</span></button>
         </div>
       </div>
     </section>
 
     <aside class="side-stack">
       <section class="panel">
-        <h2><span>四步纯符号跳变演示</span></h2>
-        <p class="muted" style="margin:0 0 8px;font-size:12px">点击示例后只看键盘上的代表符号与高亮提示，依次完成 B → C → D → A 四级切换（如需完全零文字体验，可取消上方「悬停提示」）。</p>
+        <h2><span data-i18n="kbGuideH2Sym">四步纯符号跳变演示</span></h2>
+        <p class="muted" style="margin:0 0 8px;font-size:12px" data-i18n="kbGuideDescSym">点击示例后只看键盘上的代表符号与高亮提示，依次完成 B → C → D → A 四级切换（如需完全零文字体验，可取消上方「悬停提示」）。</p>
         <div class="guide-list" id="guideList"></div>
       </section>
 
       <section class="panel">
-        <h2><span>当前字符拆解（反查与规则验证）</span></h2>
+        <h2><span data-i18n="kbInspectH2Sym">当前字符拆解（反查与规则验证）</span></h2>
         <div class="inspect-box" id="inspectBox"></div>
       </section>
 
       <section class="panel">
-        <h2><span>反查与一键演示</span></h2>
+        <h2><span data-i18n="kbSearchH2Sym">反查与一键演示</span></h2>
         <div class="search-row">
-          <input type="search" id="searchInput" placeholder="例如：○、U+2197、PBKA、箭头、双孔、明">
+          <input type="search" id="searchInput" data-i18n-placeholder="kbSearchPh" placeholder="例如：○、U+2197、PBKA、箭头、arrow、明">
         </div>
         <div class="search-results" id="searchOut"></div>
       </section>
@@ -140,23 +144,24 @@
       var studio = document.getElementById('keyboardStudio');
       var message = document.getElementById('keyboardStartupMessage');
       var retry = document.getElementById('keyboardRetry');
+      function msg(k, fb) { return window.UNISHAPE_WEB_I18N ? window.UNISHAPE_WEB_I18N.t(k) : fb; }
       function showStatus(text) {
         if (!studio.hidden) return;
         message.textContent = text;
         retry.hidden = false;
       }
       var slow = setTimeout(function () {
-        showStatus('码表仍在下载，可以继续等待或重新加载。');
+        showStatus(msg('kbSlow', '码表仍在下载，可以继续等待或重新加载。'));
       }, 8000);
       document.addEventListener('DOMContentLoaded', function () {
         clearTimeout(slow);
-        showStatus('键盘未能载入。请重新加载，或在浏览器中打开此页。');
+        showStatus(msg('kbLoadFail', '键盘未能载入。请重新加载，或在浏览器中打开此页。'));
       });
     })();
   </script>
   <script defer src="data/v8-batch3.js?v=20261207.1"></script>
   <script defer src="v7-symbol-map.js?v=20261207.1"></script>
-  <script defer src="v7-engine.js?v=20261207.1"></script>
-  <script defer src="app.js?v=20261207.1"></script>
+  <script defer src="v7-engine.js?v=20261226.1"></script>
+  <script defer src="app.js?v=20261226.1"></script>
 </body>
 </html>

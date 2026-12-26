@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vrytfmcat.github.io/personal-unicode-shape-input/">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="app.css?v=20261203.2">
+  <link rel="stylesheet" href="app.css?v=20261226.1">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0c1614">
   <meta name="mobile-web-app-capable" content="yes">
@@ -18,64 +18,67 @@
   <meta name="apple-mobile-web-app-title" content="UniShape">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="apple-touch-icon" sizes="180x180" href="pwa-icons/apple-touch-icon.png">
-  <script defer src="pwa-register.js"></script>
+  <script defer src="i18n.js?v=20261226.1"></script>
+  <script defer src="web-i18n.js?v=20261226.1"></script>
+  <script defer src="pwa-register.js?v=20261226.1"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="brand-badge">v8 · 84,403 七层全域四键</span>
-      <h1>UniShape IME · Unicode 型符输入法（原型与设计台）</h1>
+      <span class="brand-badge" data-i18n="idxBadge">v8 · 84,403 七层全域四键</span>
+      <h1 data-i18n="idxH1">UniShape IME · Unicode 型符输入法（原型与设计台）</h1>
     </div>
     <nav class="nav-links">
-      <a class="nav-pill active" href="index.html">总览与设计</a>
-      <a class="nav-pill" href="keyboard-text.html">版本 1：文字说明键盘</a>
-      <a class="nav-pill" href="keyboard-symbol.html">版本 2：纯符号动态键盘</a>
-      <a class="nav-pill" href="viewer/index.html">交互浏览器</a>
-      <a class="nav-pill" href="viewer/map.html">全域地图</a>
-      <a class="nav-pill" href="audit/visual-buckets.html">视觉归桶审图</a>
+      <a class="nav-pill active" href="index.html" data-i18n="navOverview">总览与设计</a>
+      <a class="nav-pill" href="keyboard-text.html" data-i18n="navTextKbd">版本 1：文字说明键盘</a>
+      <a class="nav-pill" href="keyboard-symbol.html" data-i18n="navSymbolKbd">版本 2：纯符号动态键盘</a>
+      <a class="nav-pill" href="viewer/index.html" data-i18n="navViewer">交互浏览器</a>
+      <a class="nav-pill" href="viewer/map.html" data-i18n="navMap">全域地图</a>
+      <a class="nav-pill" href="audit/visual-buckets.html" data-i18n="navAudit">视觉归桶审图</a>
       <button type="button" id="homeThemeBtn">☀ 浅色主题</button>
-      <a class="nav-pill" href="./glyph-map/">字形地图（35,718 字 2D 地图）</a>
-      <a class="nav-pill" href="./glyph-rank/">字形特征评分（84,393 字）</a>
-      <a class="nav-pill" href="https://unicode-visual-showcase.netlify.app/" target="_blank" rel="noopener">全域视觉展厅（万字星海 / 四键解剖台）↗</a>
+      <button type="button" id="langBtn" class="lang-btn">🌐 EN</button>
+      <a class="nav-pill" href="./glyph-map/" data-i18n="navGlyphMap">字形地图（35,718 字 2D 地图）</a>
+      <a class="nav-pill" href="./glyph-rank/" data-i18n="navGlyphRank">字形特征评分（84,393 字）</a>
+      <a class="nav-pill" href="https://unicode-visual-showcase.netlify.app/" target="_blank" rel="noopener" data-i18n="navShowcase">全域视觉展厅（万字星海 / 四键解剖台）↗</a>
     </nav>
   </header>
 
   <main class="page-wrap">
     <section class="hero">
-      <h2>从规则浏览器到系统输入法：两个可交互体验版本</h2>
-      <p class="muted">
+      <h2 data-i18n="idxHeroH2">从规则浏览器到系统输入法：两个可交互体验版本</h2>
+      <p class="muted" data-i18n-html="idxHeroBody">
         全形 v8 收录 G 几何 29,372、T 拟像 4,975、X 附标 2,269、Z 汉字 28,056、Y 谚文 11,620、W 西夏 6,959、V 契丹与余项 1,152。<code>A = S / U</code> 留空，<code>BCDA ↔ ABCD</code> 双向可逆。
       </p>
-      <p><a class="nav-pill" href="https://github.com/vryTfmcat/personal-unicode-shape-input/releases/tag/v0.8.0">下载 GitHub Release v0.8.0</a></p>
+      <p><a class="nav-pill" href="https://github.com/vryTfmcat/personal-unicode-shape-input/releases/tag/v0.2.2" data-i18n="idxDownloadBtn">下载客户端与方案包（Windows 0.2.5 EN/中文 · Release）</a></p>
     </section>
 
     <section class="cards-2">
       <article class="card-box version-card">
         <div>
-          <span class="brand-badge">版本 1 · 规则调试与学习</span>
-          <h3 style="margin-top:8px">文字说明动态键盘</h3>
-          <p class="muted">
-            采用手机 26 键 QWERTY 布局。每个键帽清晰显示字母、中文键义简述与剩余字数；第 4 位视觉桶直接显示雪碧图代表字形。
+          <span class="brand-badge" data-i18n="idxCard1Badge">版本 1 · 规则调试与学习</span>
+          <h3 style="margin-top:8px" data-i18n="idxCard1H3">文字说明动态键盘</h3>
+          <p class="muted" data-i18n="idxCard1Body">
+            采用手机 26 键 QWERTY 布局。每个键帽清晰显示字母、键义简述与剩余字数；第 4 位视觉桶直接显示雪碧图代表字形。
           </p>
           <div class="mini-kbd-preview">
-            <div class="mini-cap"><strong>○</strong>圆椭圆</div>
-            <div class="mini-cap"><strong>∟</strong>折角</div>
-            <div class="mini-cap"><strong>⊂</strong>开弧</div>
-            <div class="mini-cap"><strong>△</strong>多边形</div>
-            <div class="mini-cap"><strong>→</strong>箭头</div>
+            <div class="mini-cap"><strong>○</strong><span data-i18n="idxCard1CapA">圆椭圆</span></div>
+            <div class="mini-cap"><strong>∟</strong><span data-i18n="idxCard1CapB">折角</span></div>
+            <div class="mini-cap"><strong>⊂</strong><span data-i18n="idxCard1CapC">开弧</span></div>
+            <div class="mini-cap"><strong>△</strong><span data-i18n="idxCard1CapL">多边形</span></div>
+            <div class="mini-cap"><strong>→</strong><span data-i18n="idxCard1CapP">箭头</span></div>
           </div>
         </div>
         <div>
-          <a class="nav-pill active" href="keyboard-text.html" style="display:inline-block;padding:9px 16px">进入文字说明键盘 →</a>
+          <a class="nav-pill active" href="keyboard-text.html" style="display:inline-block;padding:9px 16px" data-i18n="idxCard1Cta">进入文字说明键盘 →</a>
         </div>
       </article>
 
       <article class="card-box version-card">
         <div>
-          <span class="brand-badge">版本 2 · 零文字直觉验收</span>
-          <h3 style="margin-top:8px">纯 Unicode 符号动态键盘</h3>
-          <p class="muted">
-            键帽上<strong>只显示代表该规则含义的 Unicode 符号</strong>（默认隐藏字母与中文），按下 B → C → D → A 的每一位，整块键盘即时跳变为下一级对应符号或中心代表字形雪碧图。适合发给他人直接上手体验、验收符号直觉性。
+          <span class="brand-badge" data-i18n="idxCard2Badge">版本 2 · 零文字直觉验收</span>
+          <h3 style="margin-top:8px" data-i18n="idxCard2H3">纯 Unicode 符号动态键盘</h3>
+          <p class="muted" data-i18n-html="idxCard2Body">
+            键帽上<strong>只显示代表该规则含义的 Unicode 符号</strong>（默认隐藏字母与文字），按下 B → C → D → A 的每一位，整块键盘即时跳变为下一级对应符号或中心代表字形雪碧图。适合发给他人直接上手体验、验收符号直觉性。
           </p>
           <div class="mini-kbd-preview">
             <div class="mini-cap"><strong>○</strong></div>
@@ -86,7 +89,7 @@
           </div>
         </div>
         <div>
-          <a class="nav-pill active" href="keyboard-symbol.html" style="display:inline-block;padding:9px 16px">进入纯符号动态键盘 →</a>
+          <a class="nav-pill active" href="keyboard-symbol.html" style="display:inline-block;padding:9px 16px" data-i18n="idxCard2Cta">进入纯符号动态键盘 →</a>
         </div>
       </article>
     </section>
@@ -94,72 +97,72 @@
     <section class="cards-2">
       <article class="card-box version-card">
         <div>
-          <span class="brand-badge">v8 · 84,403 全量检索</span>
-          <h3 style="margin-top:8px">全键位交互浏览器</h3>
-          <p class="muted">
+          <span class="brand-badge" data-i18n="idxCard3Badge">v8 · 84,403 全量检索</span>
+          <h3 style="margin-top:8px" data-i18n="idxCard3H3">全键位交互浏览器</h3>
+          <p class="muted" data-i18n-html="idxCard3Body">
             支持 G / T / X / Z / Y / W / V 七层逐键浏览，可按码位、字符、主码或 D3 次路径检索，并支持 <code>BCDA ↔ ABCD</code> 切换与雪碧图字形查看。
           </p>
         </div>
         <div>
-          <a class="nav-pill active" href="viewer/index.html" style="display:inline-block;padding:9px 16px">进入交互浏览器 →</a>
+          <a class="nav-pill active" href="viewer/index.html" style="display:inline-block;padding:9px 16px" data-i18n="idxCard3Cta">进入交互浏览器 →</a>
         </div>
       </article>
 
       <article class="card-box version-card">
         <div>
-          <span class="brand-badge">16 项形态 · 高维向量评分</span>
-          <h3 style="margin-top:8px">字形特征组合评分与检索</h3>
-          <p class="muted">
+          <span class="brand-badge" data-i18n="idxCard4Badge">16 项形态 · 高维向量评分</span>
+          <h3 style="margin-top:8px" data-i18n="idxCard4H3">字形特征组合评分与检索</h3>
+          <p class="muted" data-i18n="idxCard4Body">
             用 16 项可解释形态滑杆（忽略/正向/反向/权重）与自定义正反例方向向量对全库 84,393 字（轮廓 128 维）或 DINOv2 35,710 子集实时评分排序，支持配方 JSON 存取与全量 CSV 导出。
           </p>
         </div>
         <div>
-          <a class="nav-pill active" href="./glyph-rank/" style="display:inline-block;padding:9px 16px">进入字形特征评分 →</a>
+          <a class="nav-pill active" href="./glyph-rank/" style="display:inline-block;padding:9px 16px" data-i18n="idxCard4Cta">进入字形特征评分 →</a>
         </div>
       </article>
 
       <article class="card-box version-card">
         <div>
-          <span class="brand-badge">26×26 BC 平面热力矩阵</span>
-          <h3 style="margin-top:8px">全域键位地图</h3>
-          <p class="muted">
+          <span class="brand-badge" data-i18n="idxCard5Badge">26×26 BC 平面热力矩阵</span>
+          <h3 style="margin-top:8px" data-i18n="idxCard5H3">全域键位地图</h3>
+          <p class="muted" data-i18n="idxCard5Body">
             按码层展示 26×26 BC 平面分布与字数热力，点击任意有字格即可按 D 键下钻查看候选与代表字形。
           </p>
         </div>
         <div>
-          <a class="nav-pill active" href="viewer/map.html" style="display:inline-block;padding:9px 16px">进入全域地图 →</a>
+          <a class="nav-pill active" href="viewer/map.html" style="display:inline-block;padding:9px 16px" data-i18n="idxCard5Cta">进入全域地图 →</a>
         </div>
       </article>
 
       <article class="card-box version-card">
         <div>
-          <span class="brand-badge">v8-P2 视觉归桶抽样</span>
-          <h3 style="margin-top:8px">视觉归桶审图卡片</h3>
-          <p class="muted">
+          <span class="brand-badge" data-i18n="idxCard6Badge">v8-P2 视觉归桶抽样</span>
+          <h3 style="margin-top:8px" data-i18n="idxCard6H3">视觉归桶审图卡片</h3>
+          <p class="muted" data-i18n="idxCard6Body">
             单页抽样展示扩容后六大非 Z 几何 BCD 格、T1 拟像两大行（人物与动物）及 X 附标 7 个有图分支的代表字形与桶内样本。
           </p>
         </div>
         <div>
-          <a class="nav-pill active" href="audit/visual-buckets.html" style="display:inline-block;padding:9px 16px">查看审图卡片 →</a>
+          <a class="nav-pill active" href="audit/visual-buckets.html" style="display:inline-block;padding:9px 16px" data-i18n="idxCard6Cta">查看审图卡片 →</a>
         </div>
       </article>
     </section>
 
     <section class="cards-3">
       <article class="card-box">
-        <h3>1. 功能设计重点</h3>
-        <ul class="muted" style="padding-left:18px;margin:0">
+        <h3 data-i18n="idxFeatH3">1. 功能设计重点</h3>
+        <ul class="muted" style="padding-left:18px;margin:0" data-i18n-html="idxFeatList">
           <li><strong>七层切换</strong>：从模式菜单直接选层，也可按「切层」循环。右 Shift 切换英文直通。</li>
           <li><strong>双顺序无缝投影</strong>：<code>BCDA</code>（先规则后视觉）与 <code>ABCD</code>（先视觉/大类后规则）同源切换。</li>
           <li><strong>半码 G8 聚合与平铺</strong>：1–3 位支持按全码桶聚合代表字（降序排列、显示补全后缀与字数），也支持平铺全部。</li>
           <li><strong>双态候选窗</strong>：收起态 ≤9 项数字直选；<code>Ctrl+Shift+E</code> 切换全铺网格，保持高亮焦点。</li>
-          <li><strong>反查与引导演示</strong>：支持字符、码点、四码前缀与中文关键词反查，并一键在虚拟键盘亮灯引导按键。</li>
+          <li><strong>反查与引导演示</strong>：支持字符、码点、四码前缀与中英文关键词反查，并一键在虚拟键盘亮灯引导按键。</li>
         </ul>
       </article>
 
       <article class="card-box">
-        <h3>2. UI 与视觉风格</h3>
-        <ul class="muted" style="padding-left:18px;margin:0">
+        <h3 data-i18n="idxStyleH3">2. UI 与视觉风格</h3>
+        <ul class="muted" style="padding-left:18px;margin:0" data-i18n-html="idxStyleList">
           <li><strong>字形标本盒气质</strong>：固定卡片外框与低饱和角标，字形永远是视觉核心。</li>
           <li><strong>深色墨绿 / 浅纸色双主题</strong>：白底黑字雪碧图在深色下自动反色增透，保证细笔画锐利可见。</li>
           <li><strong>不可见与附标显形</strong>：附标自动加虚线圆底座 <code>◌</code> 预览，上屏提交原始码点。</li>
@@ -168,9 +171,9 @@
       </article>
 
       <article class="card-box">
-        <h3>3. 默认快捷键（可在实体键盘试按）</h3>
+        <h3 data-i18n="idxKeysH3">3. 默认快捷键（可在实体键盘试按）</h3>
         <table class="kbd-table">
-          <tbody>
+          <tbody data-i18n-html="idxKeysRows">
             <tr><td><kbd>A–Z</kbd></td><td>输入编码（同步高亮虚拟键帽）</td></tr>
             <tr><td><kbd>1–9</kbd></td><td>收起态直选候选 / 进入聚合桶</td></tr>
             <tr><td><kbd>Space</kbd> / <kbd>Enter</kbd></td><td>确认高亮候选或自动补全桶</td></tr>
@@ -184,9 +187,9 @@
     </section>
 
     <section class="card-box">
-      <h3>试打编码</h3>
+      <h3 data-i18n="idxTryH3">试打编码</h3>
       <table class="kbd-table">
-        <thead><tr><th>字符</th><th>层</th><th>BCDA</th><th>ABCD</th></tr></thead>
+        <thead><tr><th data-i18n="idxTryThChar">字符</th><th data-i18n="idxTryThLayer">层</th><th>BCDA</th><th>ABCD</th></tr></thead>
         <tbody>
             <tr><td>○</td><td>G</td><td><kbd>AAHA</kbd></td><td><kbd>AAAH</kbd></td></tr>
             <tr><td>↗</td><td>G</td><td><kbd>PBKA</kbd></td><td><kbd>APBK</kbd></td></tr>
@@ -198,7 +201,7 @@
             <tr><td>𘬀</td><td>V</td><td><kbd>DIAV</kbd></td><td><kbd>VDIA</kbd></td></tr>
         </tbody>
       </table>
-      <p class="muted">⊛ 的 D3 次路径为 <kbd>SFV</kbd> / <kbd>WBL</kbd> / <kbd>ODL</kbd>。</p>
+      <p class="muted" data-i18n-html="idxTryD3">⊛ 的 D3 次路径为 <kbd>SFV</kbd> / <kbd>WBL</kbd> / <kbd>ODL</kbd>。</p>
     </section>
   </main>
 
@@ -211,16 +214,23 @@
       } catch {}
       function sync() {
         document.documentElement.setAttribute('data-theme', theme);
-        btn.textContent = theme === 'dark' ? '☀ 浅色主题' : '🌙 深色主题';
+        const i18n = window.UNISHAPE_WEB_I18N;
+        if (i18n) {
+          btn.textContent = i18n.t(theme === 'dark' ? 'themeLight' : 'themeDark');
+        } else {
+          btn.textContent = theme === 'dark' ? '☀ 浅色主题' : '🌙 深色主题';
+        }
       }
       btn.onclick = () => {
         theme = theme === 'dark' ? 'light' : 'dark';
         sync();
         try { localStorage.setItem('v7_proto_theme', theme); } catch {}
       };
+      window.addEventListener('unishape-lang-change', sync);
+      document.addEventListener('DOMContentLoaded', sync);
       sync();
     })();
   </script>
-  <footer style="max-width:1200px;margin:24px auto;padding:16px;text-align:center"><a href="privacy.html">隐私政策</a></footer>
+  <footer style="max-width:1200px;margin:24px auto;padding:16px;text-align:center"><a href="privacy.html" data-i18n="privacyLink">隐私政策</a></footer>
 </body>
 </html>

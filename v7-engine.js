@@ -94,7 +94,9 @@
       return [-1, -1];
     }
 
-    function describeStage(layer, order, stepIdx) {
+    function describeStage(layer, order, stepIdx, lang) {
+      const enTitle = root.UNISHAPE_I18N?.translateStage(lang, layer, order, stepIdx, v8);
+      if (enTitle) return enTitle;
       if (layer === 'Z') {
         if (!v8) return 'Z 层 · 远期汉字与谚文保留位';
         const slot = order[stepIdx];
@@ -138,7 +140,14 @@
       return names[stepIdx] || names[3];
     }
 
-    function getStepMeta(layer, order, seqArr, key) {
+    function getStepMeta(layer, order, seqArr, key, lang = 'zh') {
+      const meta = getStepMetaZh(layer, order, seqArr, key);
+      return lang === 'en' && root.UNISHAPE_I18N
+        ? root.UNISHAPE_I18N.translateStepMeta(lang, layer, order, seqArr, key, meta)
+        : meta;
+    }
+
+    function getStepMetaZh(layer, order, seqArr, key) {
       const idx = seqArr.length;
       if (layer === 'Z') {
         if (!v8) return { sym: '汉', short: '远期汉字', full: 'Z 层远期汉字/谚文保留位', sprite: null };
@@ -247,9 +256,10 @@
     }
 
     function getStageKeys(state) {
-      const { order, layer, seq, compatFilter = 'all', platformBit = 1 } = state;
+      const { order, layer, seq, compatFilter = 'all', platformBit = 1, lang = 'zh' } = state;
+      const isEn = lang === 'en';
       const stepIdx = Math.min(seq.length, 3);
-      const stageTitle = describeStage(layer, order, stepIdx);
+      const stageTitle = describeStage(layer, order, stepIdx, lang);
 
       if (layer === 'Z' && !v8) {
         return {
@@ -263,8 +273,10 @@
               enabled: false,
               count: 0,
               sym: k === 'Z' ? '汉' : '·',
-              short: k === 'Z' ? '远期汉字' : '保留',
-              full: k === 'Z' ? '远期汉字/谚文 Z 桶（本版暂未并入）' : '保留位',
+              short: isEn ? (k === 'Z' ? 'Han Lyr' : 'Resvd') : (k === 'Z' ? '远期汉字' : '保留'),
+              full: isEn
+                ? (k === 'Z' ? 'Reserved CJK Han Z bucket (not included in this version)' : 'Reserved')
+                : (k === 'Z' ? '远期汉字/谚文 Z 桶（本版暂未并入）' : '保留位'),
               sprite: null,
               repChar: null,
               nextSeq: null,
@@ -301,8 +313,10 @@
             active: activeThis,
             count: activeThis ? currentPool.length : 0,
             sym: repRow ? repRow.ch : (bi ? bi.repChar : '·'),
-            short: repRow ? '代表' : '已满4位',
-            full: repRow ? `当前已选中四码 ${seqStr}（${currentPool.length} 字）` : '已输入 4 位编码，请选字或退格',
+            short: isEn ? (repRow ? 'Rep' : '4-Key') : (repRow ? '代表' : '已满4位'),
+            full: isEn
+              ? (repRow ? `Selected 4-key code ${seqStr} (${currentPool.length} chars)` : '4-key code entered; pick a char or backspace')
+              : (repRow ? `当前已选中四码 ${seqStr}（${currentPool.length} 字）` : '已输入 4 位编码，请选字或退格'),
             sprite: sp,
             repChar: repRow ? repRow.ch : (bi ? bi.repChar : null),
             nextSeq: null,
@@ -325,7 +339,7 @@
           }
         }
         const count = list.length + secondaryCount;
-        const meta = getStepMeta(layer, order, seq, k);
+        const meta = getStepMeta(layer, order, seq, k, lang);
         let sym = meta.sym;
         let short = meta.short;
         let full = meta.full;
@@ -334,8 +348,8 @@
 
         if (!list.length && secondaryCount && firstSec) {
           sym = firstSec.ch;
-          short = 'D3 次路径';
-          full = prefix + ' · D3 次路径';
+          short = isEn ? 'D3 Alt' : 'D3 次路径';
+          full = isEn ? prefix + ' · D3 alt path' : prefix + ' · D3 次路径';
           if (firstSec.sheet >= 0) sprite = [firstSec.sheet, firstSec.slot];
         }
         if (list.length > 0) {
@@ -355,11 +369,15 @@
               }
               if (layer !== 'G' || order === 'BCDA') {
                 sym = repChar;
-                short = layer === 'G' ? '代表' : meta.short;
-                full = `${nextSeqStr}（代表字形「${repChar}」，共 ${list.length} 字）`;
+                short = layer === 'G' ? (isEn ? 'Rep' : '代表') : meta.short;
+                full = isEn
+                  ? `${nextSeqStr} (rep "${repChar}", ${list.length} chars)`
+                  : `${nextSeqStr}（代表字形「${repChar}」，共 ${list.length} 字）`;
               } else {
                 // ABCD 顺序第 4 位为 D 属性，保留清晰属性符号与语义，同时在详情提示代表字形
-                full = `${meta.full} → ${nextSeqStr}（代表「${repChar}」，${list.length} 字）`;
+                full = isEn
+                  ? `${meta.full} → ${nextSeqStr} (rep "${repChar}", ${list.length} chars)`
+                  : `${meta.full} → ${nextSeqStr}（代表「${repChar}」，${list.length} 字）`;
               }
             }
           } else if ((layer === 'T' || layer === 'X' || layer === 'W' || layer === 'V' || (layer === 'Y' && seq[order === 'ABCD' ? 1 : 0] > 'S')) && (order === 'BCDA' ? (seq.length === 1 || seq.length === 2) : seq.length === 2)) {
@@ -373,8 +391,14 @@
             sym = rep;
             if (sp[0] >= 0) sprite = sp;
             const isSecondStep = order === 'BCDA' ? seq.length === 1 : seq.length === 2;
-            short = rep === ' ' ? '无图' : (layer === 'W' ? (isSecondStep ? '次构件' : '末区') : '子簇');
-            full = `${layer} 层子簇（代表「${rep}」，含 ${count} 字）`;
+            short = rep === ' '
+              ? (isEn ? 'Blank' : '无图')
+              : (layer === 'W'
+                ? (isSecondStep ? (isEn ? 'Part' : '次构件') : (isEn ? 'End' : '末区'))
+                : (isEn ? 'Grp' : '子簇'));
+            full = isEn
+              ? `Layer ${layer} group (rep "${rep}", ${count} chars)`
+              : `${layer} 层子簇（代表「${rep}」，含 ${count} 字）`;
           } else if ((layer === 'W' || (layer === 'V' && k <= 'P')) && (order === 'BCDA' ? seq.length === 0 : seq.length === 1)) {
             const mr = byChar[meta.sym]?.[0];
             if (mr && mr.sheet >= 0) {
@@ -512,7 +536,15 @@
       };
     }
 
-    function explainCode(row) {
+    function explainCode(row, lang = 'zh') {
+      const zhParts = explainCodeZh(row);
+      if (lang === 'en' && root.UNISHAPE_I18N) {
+        return root.UNISHAPE_I18N.translateExplainParts(lang, row, zhParts, getBucketInfo(row.bcda));
+      }
+      return zhParts;
+    }
+
+    function explainCodeZh(row) {
       const parts = [];
       const b = row.bcda[0], c = row.bcda[1], d = row.bcda[2], a = row.bcda[3];
       if (row.layer === 'G') {
@@ -611,7 +643,7 @@
         }
       }
 
-      // 3. 中文键义关键词匹配（匹配 bNames / cells / dKeys / tLines / xLines 后取代表或前若干）
+      // 3. 中英文键义关键词匹配（匹配 bNames / cells / dKeys / tLines / xLines 及 EN_B / EN_C / EN_T）
       if (hits.length === 0 && q.length >= 1) {
         const matchedBc = new Set();
         for (const [k, m] of Object.entries(symbolMap.C)) {
@@ -624,6 +656,12 @@
         const matchedT = new Set();
         for (const [k, m] of Object.entries(symbolMap.T)) {
           if (m.short.includes(q) || m.full.includes(q)) matchedT.add(k);
+        }
+        if (root.UNISHAPE_I18N && /^[a-z0-9 -]{3,}$/i.test(q)) {
+          const enMatches = root.UNISHAPE_I18N.matchEnglishRuleKeys(q);
+          for (const k of enMatches.matchedB) matchedB.add(k);
+          for (const k of enMatches.matchedBc) matchedBc.add(k);
+          for (const k of enMatches.matchedT) matchedT.add(k);
         }
         if (matchedBc.size || matchedB.size || matchedT.size) {
           for (let i = 0; i < rows.length; i++) {

@@ -4,6 +4,9 @@
   const MODE = document.body.dataset.keyboardMode || 'text'; // 'text' | 'symbol'
   const data = window.V8_SHAPE_DATA;
   if (!data || !window.V7_SYMBOL_MAP || !window.V7Engine) return;
+  const webI18n = window.UNISHAPE_WEB_I18N;
+  const wt = (k, vars) => (webI18n ? webI18n.t(k, vars) : k);
+  const getLang = () => (webI18n ? webI18n.getLang() : 'zh');
   const symbolMap = { ...window.V7_SYMBOL_MAP };
   for (const [name, meanings] of Object.entries({ B: data.bNames, C: data.cells, D: data.dKeys })) {
     symbolMap[name] = Object.fromEntries(Object.entries(meanings).map(([key, full]) => {
@@ -12,11 +15,9 @@
     }));
   }
   const engine = window.V7Engine.createEngine(data, symbolMap);
-  const layerNames = { G: '形', T: '拟', X: '附', Z: '汉', Y: '谚', W: '夏', V: '契' };
-  const layers = Object.keys(layerNames);
-  const layerLabels = Object.fromEntries(Array.from(document.querySelectorAll('[data-layer]'), (button) => [
-    button.dataset.layer, button.querySelector('strong').textContent.replace(/^\d · /, ''),
-  ]));
+  const layerNames = () => (window.UNISHAPE_I18N?.LAYER_SHORT[getLang()] || { G: '形', T: '拟', X: '附', Z: '汉', Y: '谚', W: '夏', V: '契' });
+  const layers = ['G', 'T', 'X', 'Z', 'Y', 'W', 'V'];
+  const layerLabel = (l) => wt('layerLabel' + l);
 
   const ROWS = [
     ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
@@ -72,19 +73,19 @@
   function formatCompatLine(row) {
     const mask = row.compat ?? 7;
     const tier = row.tier ?? (mask === 7 ? 1 : mask === 0 ? 3 : 2);
-    if (tier === 1) return '兼容 T1 · 全平台通用（Win / 安卓 / 鸿蒙原生可显）';
-    if (tier === 3) return '兼容 T3 · 需额外字体（目标应用未装专有字体时可能显示方框）';
+    if (tier === 1) return wt('compatLineT1');
+    if (tier === 3) return wt('compatLineT3');
     const plats = [];
-    if (mask & 1) plats.push('Win');
-    if (mask & 2) plats.push('安卓');
-    if (mask & 4) plats.push('鸿蒙');
-    return `兼容 T2 · 部分平台原生可显（${plats.join(' / ')}）`;
+    if (mask & 1) plats.push(wt('platWin'));
+    if (mask & 2) plats.push(wt('platAndroid'));
+    if (mask & 4) plats.push(wt('platHarmony'));
+    return wt('compatLineT2', { plats: plats.join(' / ') });
   }
 
   function applyTheme() {
     document.documentElement.setAttribute('data-theme', state.theme);
     const btn = $('#themeBtn');
-    if (btn) btn.textContent = state.theme === 'dark' ? '☀ 浅色主题' : '🌙 深色主题';
+    if (btn) btn.textContent = wt(state.theme === 'dark' ? 'themeLight' : 'themeDark');
   }
 
   function applyDisplayFlags() {
@@ -132,8 +133,8 @@
     const last = cps[cps.length - 1];
     const cp = last.codePointAt(0);
     const hex = 'U+' + cp.toString(16).toUpperCase().padStart(4, '0');
-    const utf16 = cp > 0xffff ? `UTF-16 代理对 (2 units)` : `BMP (1 unit)`;
-    return `末字「${formatDisplayChar(last)}」 ${hex} · ${utf16}`;
+    const units = cp > 0xffff ? 'UTF-16 surrogate pair (2 units)' : 'BMP (1 unit)';
+    return wt('caretLast', { ch: formatDisplayChar(last), hex, units });
   }
 
   function insertTextAtCaret(text) {
@@ -171,12 +172,12 @@
     const prefix = ta.value.slice(0, pos);
     const totalChars = Array.from(ta.value).length;
     $('#caretCode').textContent = formatCodepoints(prefix || ta.value);
-    $('#caretCount').textContent = `总字符 ${totalChars}`;
+    $('#caretCount').textContent = wt('caretCount', { count: totalChars });
   }
 
   function layerBadgeInfo() {
-    if (state.english) return { cls: 'dot-en', text: 'EN · 英文直通' };
-    return { cls: 'dot-' + state.layer.toLowerCase(), text: layerLabels[state.layer] };
+    if (state.english) return { cls: 'dot-en', text: wt('enPassthroughBadge') };
+    return { cls: 'dot-' + state.layer.toLowerCase(), text: layerLabel(state.layer) };
   }
 
   function guideTargetCode() {
@@ -194,7 +195,7 @@
 
   function renderStatusAndSlots(stageData) {
     const info = layerBadgeInfo();
-    const compatSuffix = state.compatFilter === 'local' ? ' · 本机' : state.compatFilter === 'universal' ? ' · T1' : '';
+    const compatSuffix = state.compatFilter === 'local' ? wt('compatSuffixLocal') : state.compatFilter === 'universal' ? wt('compatSuffixUni') : '';
     $('#modeChip').innerHTML = `<span class="dot ${info.cls}"></span><span>${info.text}${compatSuffix}</span>`;
     $('#orderChip').textContent = state.order;
 
@@ -209,7 +210,7 @@
 
       const k = state.seq[i];
       if (k) {
-        const meta = engine.getStepMeta(state.layer, state.order, state.seq.slice(0, i), k);
+        const meta = engine.getStepMeta(state.layer, state.order, state.seq.slice(0, i), k, getLang());
         let symDisp = meta.sym;
         if (i === 3) {
           const seq4 = state.seq.join('');
@@ -218,7 +219,7 @@
           if (bi) symDisp = formatDisplayChar(bi.repChar);
         }
         div.innerHTML = `<span class="slot-k">${k}</span><span class="slot-sym">${symDisp}</span>${MODE === 'text' ? `<span class="slot-txt">${meta.short}</span>` : ''}`;
-        div.title = `点击退回到第 ${i + 1} 位之前`;
+        div.title = wt('slotBackTitle', { n: i + 1 });
         div.onclick = () => {
           state.seq = state.seq.slice(0, i);
           state.selectedIdx = 0;
@@ -227,14 +228,14 @@
         };
       } else {
         const posLabel = state.order[i];
-        div.innerHTML = `<span class="slot-k" style="opacity:.45">${posLabel}</span><span class="slot-txt">待选</span>`;
+        div.innerHTML = `<span class="slot-k" style="opacity:.45">${posLabel}</span><span class="slot-txt">${wt('slotWait')}</span>`;
         div.disabled = true;
       }
       slotsEl.appendChild(div);
     }
 
-    $('#stageDesc').textContent = state.english ? '英文直通中（按 右Shift 或底部 [EN/Uni] 切回 Unicode）' : stageData.stageTitle;
-    $('#matchTotal').textContent = state.english ? '' : `当前候选 ${stageData.totalMatches.toLocaleString()} 字`;
+    $('#stageDesc').textContent = state.english ? wt('stageEn') : stageData.stageTitle;
+    $('#matchTotal').textContent = state.english ? '' : wt('matchTotal', { count: stageData.totalMatches.toLocaleString() });
   }
 
   function renderCandidates(candData) {
@@ -245,21 +246,21 @@
     const groupBtn = $('#toggleGroupBtn');
     const expandBtn = $('#expandBtn');
     groupBtn.classList.toggle('active', state.groupMode === 'grouped');
-    groupBtn.textContent = state.groupMode === 'grouped' ? 'G8 代表字聚合' : '平铺全部字符';
-    expandBtn.textContent = state.expanded ? '收起 (Ctrl+Shift+E)' : '全铺 (Ctrl+Shift+E)';
+    groupBtn.textContent = wt(state.groupMode === 'grouped' ? 'groupBtnGrouped' : 'groupBtnFlat');
+    expandBtn.textContent = wt(state.expanded ? 'expandBtnClose' : 'expandBtnOpen');
 
     if (state.english) {
-      $('#candSummary').textContent = '英文直通模式：按键直接输入字母';
+      $('#candSummary').textContent = wt('candEnSummary');
       return;
     }
     if (!state.seq.length) {
       $('#candSummary').textContent = state.guide
-        ? `引导中：按提示键输入「${state.guide.char}」(${guideTargetCode()})`
-        : '请按下键盘第 1 位开始查码，或从右侧选一个体验引导';
+        ? wt('candGuideSummary', { ch: state.guide.char, code: guideTargetCode() })
+        : wt('candIdleSummary');
       return;
     }
     if (!candData.items.length) {
-      $('#candSummary').textContent = `空结果：${state.seq.join('')} 无匹配，按 Backspace 退格`;
+      $('#candSummary').textContent = wt('candEmptySummary', { seq: state.seq.join('') });
       return;
     }
 
@@ -271,11 +272,11 @@
     if (state.selectedIdx >= maxCount) state.selectedIdx = Math.max(0, maxCount - 1);
 
     if (candData.mode === 'grouped') {
-      $('#candSummary').textContent = `命中 ${candData.total} 字 → 聚合为 ${candData.bucketCount} 个全码代表位`;
+      $('#candSummary').textContent = wt('candGroupedSummary', { total: candData.total, buckets: candData.bucketCount });
     } else if (candData.mode === 'exact') {
-      $('#candSummary').textContent = `四码 ${state.seq.join('')} · 共 ${candData.total} 字（回车上屏高亮字）`;
+      $('#candSummary').textContent = wt('candExactSummary', { seq: state.seq.join(''), total: candData.total });
     } else {
-      $('#candSummary').textContent = `平铺共 ${candData.total} 字${items.length > maxCount ? `（已显示 ${maxCount}）` : ''}`;
+      $('#candSummary').textContent = wt('candFlatSummary', { total: candData.total, shown: items.length > maxCount ? wt('candFlatShown', { n: maxCount }) : '' });
     }
 
     for (let i = 0; i < maxCount; i++) {
@@ -295,7 +296,7 @@
       if (item.type === 'bucket') {
         const badge = document.createElement('span');
         badge.className = 'cand-badge';
-        badge.textContent = `${item.count}字`;
+        badge.textContent = wt('badgeChars', { n: item.count });
         btn.appendChild(badge);
 
         const gw = document.createElement('div');
@@ -312,7 +313,7 @@
         sub.textContent = `+${item.remainingCode} (${item.displayCode})`;
         btn.appendChild(sub);
 
-        btn.title = `代表字「${item.repChar}」· 点击展开全码桶 ${item.displayCode}（${item.count} 字）`;
+        btn.title = wt('bucketTitle', { ch: item.repChar, code: item.displayCode, n: item.count });
         btn.onclick = () => {
           state.selectedIdx = i;
           commitSelectedCandidate();
@@ -345,9 +346,9 @@
       if (itemTier === 3 || (itemCompat & state.platformBit) === 0) {
         const warn = document.createElement('span');
         warn.className = 'compat-warn';
-        warn.title = itemTier === 3 ? 'T3：需额外字体，目标应用可能显示方框' : '本机系统字库缺字，目标应用可能显示方框';
+        warn.title = wt(itemTier === 3 ? 'warnT3' : 'warnLocal');
         btn.appendChild(warn);
-        btn.title += '（可能缺字）';
+        btn.title += wt('warnSuffix');
       }
       btn.addEventListener('mouseenter', () => {
         const row = item.row;
@@ -364,7 +365,7 @@
       more.type = 'button';
       more.className = 'cand-item';
       more.style.justifyContent = 'center';
-      more.innerHTML = `<strong>+180</strong><span class="cand-sub">还有 ${items.length - maxCount} 项</span>`;
+      more.innerHTML = `<strong>+180</strong><span class="cand-sub">${wt('moreRemaining', { n: items.length - maxCount })}</span>`;
       more.onclick = () => {
         state.flatLimit += 180;
         renderCandidates(lastCandData);
@@ -380,10 +381,10 @@
     const el = $('#hoverReadout');
     if (!el || !state.showHoverHint) return;
     if (!keyInfo) {
-      el.innerHTML = '<span>悬停或按下按键查看当前层含义</span><span>v8 · 84,403</span>';
+      el.innerHTML = `<span>${wt('hoverIdle')}</span><span>v8 · 84,403</span>`;
       return;
     }
-    el.innerHTML = `<span><strong>${keyInfo.key}</strong> · ${keyInfo.sym} · ${keyInfo.full}</span><span>${keyInfo.count} 字</span>`;
+    el.innerHTML = `<span><strong>${keyInfo.key}</strong> · ${keyInfo.sym} · ${keyInfo.full}</span><span>${wt('hoverKeyCount', { n: keyInfo.count })}</span>`;
   }
 
   function createLetterKey(letter, stageData, guideKey) {
@@ -430,7 +431,7 @@
       btn.appendChild(cnt);
     }
 
-    btn.title = `${letter} · ${info.full} (${info.count} 字)`;
+    btn.title = wt('vkKeyTitle', { k: letter, full: info.full, n: info.count });
     btn.addEventListener('mouseenter', () => updateHoverReadout(info));
     btn.addEventListener('click', () => {
       if (info.enabled) {
@@ -473,23 +474,23 @@
     const r2 = document.createElement('div');
     r2.className = 'vk-row vk-row-2';
     r2.appendChild(createFnKey(
-      layerNames[state.layer],
-      '切层',
+      layerNames()[state.layer],
+      wt('fnLayerSub'),
       '',
       cycleLayer
     ));
     for (const l of ROWS[2]) r2.appendChild(createLetterKey(l, stageData, guideKey));
-    r2.appendChild(createFnKey('⌫', '退格', '', handleBackspace));
+    r2.appendChild(createFnKey('⌫', wt('fnBackSub'), '', handleBackspace));
     board.appendChild(r2);
 
-    // Row 3: 菜单 / EN / 空格选字 / 顺序 / 回车上屏
+    // Row 3: Menu / EN / Space / Order / Enter
     const r3 = document.createElement('div');
     r3.className = 'vk-row vk-row-3';
-    r3.appendChild(createFnKey('菜单', 'Ctrl+`', state.menuOpen ? 'active-fn' : '', toggleMenu));
-    r3.appendChild(createFnKey(state.english ? '中/Uni' : 'EN', '右Shift', state.english ? 'active-fn' : '', toggleEnglish));
-    r3.appendChild(createFnKey('空格 · 确认高亮', state.seq.length ? 'Space' : '输入空格', '', handleSpaceOrCommit));
-    r3.appendChild(createFnKey(state.order, '切序', '', toggleOrder));
-    r3.appendChild(createFnKey('↵', '上屏', '', handleEnterOrNewline));
+    r3.appendChild(createFnKey(wt('fnMenu'), 'Ctrl+`', state.menuOpen ? 'active-fn' : '', toggleMenu));
+    r3.appendChild(createFnKey(state.english ? wt('fnEnBack') : 'EN', wt('fnEnSub'), state.english ? 'active-fn' : '', toggleEnglish));
+    r3.appendChild(createFnKey(wt('fnSpace'), state.seq.length ? wt('fnSpaceSubOn') : wt('fnSpaceSubOff'), '', handleSpaceOrCommit));
+    r3.appendChild(createFnKey(state.order, wt('fnOrderSub'), '', toggleOrder));
+    r3.appendChild(createFnKey('↵', wt('fnEnterSub'), '', handleEnterOrNewline));
     board.appendChild(r3);
   }
 
@@ -500,10 +501,10 @@
       row = lastCandData.items[state.selectedIdx]?.row || lastCandData.items[0]?.row;
     }
     if (!row) {
-      box.innerHTML = '<div class="muted" style="grid-column:1/-1">输入编码或点击任意候选后，在这里查看码点、结构拆解与 D3 次路径。</div>';
+      box.innerHTML = `<div class="muted" style="grid-column:1/-1">${wt('inspectEmpty')}</div>`;
       return;
     }
-    const parts = engine.explainCode(row);
+    const parts = engine.explainCode(row, getLang());
     const preview = document.createElement('div');
     preview.className = 'inspect-preview';
     if (row.sheet >= 0) preview.appendChild(spriteNode(row.sheet, row.slot, false));
@@ -515,10 +516,10 @@
     const detail = document.createElement('div');
     detail.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-        <strong>${row.cp} · 层 ${row.layer}</strong>
+        <strong>${wt('inspectLayer', { cp: row.cp, layer: row.layer })}</strong>
         <span style="font-family:var(--font-mono);color:var(--accent)">BCDA: ${row.bcda} / ABCD: ${row.abcd}</span>
       </div>
-      ${row.d3?.length ? `<div class="muted" style="font-size:12px;margin-top:3px">D3 次路径：${row.d3.join(' 、 ')}</div>` : ''}
+      ${row.d3?.length ? `<div class="muted" style="font-size:12px;margin-top:3px">${wt('inspectD3', { paths: row.d3.join(', ') })}</div>` : ''}
       <div class="muted" style="font-size:12px;margin-top:3px">${formatCompatLine(row)}</div>
       <div class="parts-row">
         ${parts.map((p) => `
@@ -529,8 +530,8 @@
         `).join('')}
       </div>
       <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-        <button type="button" id="inspectCommitBtn" class="primary">上屏此字符</button>
-        <button type="button" id="inspectReplayBtn">用虚拟键盘演示打法</button>
+        <button type="button" id="inspectCommitBtn" class="primary">${wt('inspectCommit')}</button>
+        <button type="button" id="inspectReplayBtn">${wt('inspectReplay')}</button>
       </div>
     `;
     box.innerHTML = '';
@@ -542,7 +543,7 @@
       cp: row.cp,
       bcda: row.bcda,
       abcd: row.abcd,
-      desc: `演示「${formatDisplayChar(row.ch)}」(${row.bcda})`,
+      desc: wt('demoDesc', { ch: formatDisplayChar(row.ch), code: row.bcda }),
     });
   }
 
@@ -558,7 +559,7 @@
         <span class="guide-ch">${formatDisplayChar(g.char)}</span>
         <span class="guide-meta">
           <strong>${g.bcda} / ${g.abcd}</strong> · ${g.cp}<br>
-          <span class="muted">${g.desc}</span>
+          <span class="muted">${webI18n ? webI18n.guideDesc(g) : g.desc}</span>
         </span>
       `;
       btn.onclick = () => {
@@ -575,12 +576,12 @@
     const q = $('#searchInput').value.trim();
     const out = $('#searchOut');
     if (!q) {
-      out.innerHTML = '<div class="muted">支持输入字符（如 ○、↗、明）、码点（U+25CB）、四码或前缀（如 PBKA）或中文关键词（如 箭头、双孔）。</div>';
+      out.innerHTML = `<div class="muted">${wt('searchHint')}</div>`;
       return;
     }
-    const hits = engine.reverseSearch(q);
+    const hits = engine.reverseSearch(q, getLang());
     if (!hits.length) {
-      out.innerHTML = '<div class="muted">未找到匹配结果。</div>';
+      out.innerHTML = `<div class="muted">${wt('searchEmpty')}</div>`;
       return;
     }
     out.innerHTML = '';
@@ -601,7 +602,7 @@
           cp: r.cp,
           bcda: r.bcda,
           abcd: r.abcd,
-          desc: `反查引导「${formatDisplayChar(r.ch)}」(${r.bcda})`,
+          desc: wt('lookupDemoDesc', { ch: formatDisplayChar(r.ch), code: r.bcda }),
         });
       };
       out.appendChild(btn);
@@ -619,7 +620,7 @@
   }
 
   function renderAll() {
-    lastStageData = engine.getStageKeys(state);
+    lastStageData = engine.getStageKeys({ ...state, lang: getLang() });
     lastCandData = engine.getCandidates(state);
     renderStatusAndSlots(lastStageData);
     renderCandidates(lastCandData);
@@ -953,11 +954,21 @@
     }
   });
 
+  window.addEventListener('unishape-lang-change', () => {
+    applyTheme();
+    renderGuides();
+    runReverseSearch();
+    updateCaretInfo();
+    updateHoverReadout(null);
+    renderAll();
+  });
+
   applyTheme();
   applyDisplayFlags();
   renderGuides();
   runReverseSearch();
   updateCaretInfo();
+  updateHoverReadout(null);
   renderAll();
   $('#keyboardStudio').hidden = false;
   $('#keyboardStartup').hidden = true;

@@ -1,7 +1,7 @@
 /* UniShape PWA: static, same-origin assets only. */
 'use strict';
 importScripts('./precache-manifest.js');
-const VERSION = '0.2.3-glyph-rank-1';
+const VERSION = '0.2.2-i18n-20261226';
 const PREFIX = 'unishape-pwa:' + self.registration.scope + ':';
 const CACHE = PREFIX + VERSION;
 const scope = new URL('./', self.location.href);
