@@ -43,10 +43,10 @@ Everything runs **100% offline** with zero background network requests, accounts
 ### Download & Try
 
 - **Windows x64 — 0.2.5 Portable ZIP (EN / 中文 UI):** [UniShapeIME-0.2.5-win-x64.zip](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.5-win-x64.zip) · [SHA-256](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.5-win-x64.zip.sha256) (self-contained .NET 10; requires WebView2 Runtime)
-- **Windows (Microsoft Store):** [Microsoft Store Page (`9PKNGSTWDNQF`)](https://apps.microsoft.com/detail/9PKNGSTWDNQF) — *Note: the Store listing currently serves **v0.2.4 (Chinese UI)**; the **v0.2.5 MSIX** with native English UI is packaged and pending Store update. Use the 0.2.5 Portable ZIP above for English UI right now.*
+- **Windows (Microsoft Store):** [Microsoft Store Page (`9PKNGSTWDNQF`)](https://apps.microsoft.com/detail/9PKNGSTWDNQF) — *Note: the Store listing currently serves **v0.2.4 (Chinese UI)**; the **v0.2.5 MSIX** with native English UI has been submitted for Store certification. Use the 0.2.5 Portable ZIP above for English UI right now.*
 - **Android (0.2.7 APK, currently Chinese UI):** [UniShapeIME-0.2.7-release.apk](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.7-release.apk) (Android 8.0+)
 - **Rime (v8 public schemas):** [UniShapeIME-v8-rime-public.zip](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-v8-rime-public.zip)
-- **Online Web Demo (currently Chinese UI):** [vrytfmcat.github.io/personal-unicode-shape-input](https://vrytfmcat.github.io/personal-unicode-shape-input/)
+- **Online Web Demo (EN / 中文 UI):** [vrytfmcat.github.io/personal-unicode-shape-input](https://vrytfmcat.github.io/personal-unicode-shape-input/)
 - **All release files & SHA-256 checksums:** [v0.2.2 Release Page](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/tag/v0.2.2)
 
 *Status & license: Free prebuilt packages are provided for evaluation and feedback. No open-source license has been granted at this stage.*
@@ -65,7 +65,7 @@ Everything runs **100% offline** with zero background network requests, accounts
 | --- | --- |
 | HarmonyOS | [华为应用市场（已上架）](https://appgallery.huawei.com/)：在华为应用市场搜索“Unicode 型符输入法”。商店版本以市场页面为准。 |
 | Android | [下载正式签名 APK](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.2-release.apk) · [SHA-256](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.2-release.apk.sha256)。安装后打开应用，同意隐私政策，在系统设置启用并切换到本输入法。Android 8.0 及以上。 |
-| Windows x64 | **0.2.5（内置中英切换 `Auto / EN / 中文`）**：[下载便携 ZIP](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.5-win-x64.zip) · [SHA-256](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.5-win-x64.zip.sha256)。完整解压后运行 `UniShapeIME.exe`，按 **Ctrl+Shift+U** 呼出或隐藏。Microsoft Store（`9PKNGSTWDNQF`）线上当前为 0.2.4 中文 UI，含英文 UI 的 0.2.5 MSIX 已打包待提交更新。 |
+| Windows x64 | **0.2.5（内置中英切换 `Auto / EN / 中文`）**：[下载便携 ZIP](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.5-win-x64.zip) · [SHA-256](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-0.2.5-win-x64.zip.sha256)。完整解压后运行 `UniShapeIME.exe`，按 **Ctrl+Shift+U** 呼出或隐藏。Microsoft Store（`9PKNGSTWDNQF`）线上当前为 0.2.4 中文 UI，含英文 UI 的 0.2.5 MSIX 已提交商店审核。 |
 | Rime | [下载全形 v8 公开方案包](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-v8-rime-public.zip) · [SHA-256 校验文件](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/download/v0.2.2/UniShapeIME-v8-rime-public.zip.sha256)。解压后按包内 README 导入所需方案并重新部署。 |
 | 在线体验 | [文字与纯符号动态键盘](https://vrytfmcat.github.io/personal-unicode-shape-input/)；首次联网加载并完成离线资源准备后，可离线查码与试打。 |
 | 隐私政策 | [查看隐私政策](https://vrytfmcat.github.io/personal-unicode-shape-input/privacy.html)。 |
