@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>型符 · 字形特征组合评分与检索</title>
+<link rel="icon" href="data:,">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#126550">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="UniShape">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" sizes="180x180" href="../pwa-icons/apple-touch-icon.png">
+<script defer src="../pwa-register.js"></script>
+<style>
+:root{--ink:#202e2d;--paper:#f4f4ef;--line:#d8ded8;--sub:#60726d;--accent:#126550;--soft:#e3f2e9;--ochre:#a5532e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:14px/1.5 "Microsoft YaHei UI",system-ui,sans-serif;color:var(--ink)}
+main{max-width:1580px;padding:24px clamp(12px,3vw,44px) 60px;margin:auto}
+header,.line,.between,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,.between{justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}h1,h2,h3,p{margin:0}h1{font-size:25px;letter-spacing:.06em}h2{font-size:17px}h3{font-size:14px}
+small,.sub{font-size:12px;color:var(--sub)}button,input,select{color:inherit;font:inherit;background:#fff;border:1px solid #d0d9d3;padding:7px 11px;border-radius:8px;max-width:100%}
+a.navlink{color:inherit;text-decoration:none;background:#fff;border:1px solid #d0d9d3;padding:6px 10px;border-radius:8px;font-size:13px}
+a.navlink:hover{border-color:var(--accent);color:var(--accent)}
+button,select{cursor:pointer}button:hover:enabled,button:focus-visible,input:focus,select:focus{outline:1px solid var(--accent);border-color:var(--accent)}
+button:disabled{opacity:.48;cursor:default}button.dark{color:white;background:var(--accent);border-color:var(--accent)}
+button.active{color:var(--accent);border-color:#5d927e;background:var(--soft);font-weight:bold}
+button.mini{padding:4px 8px;font-size:13px}.line input{min-width:0;flex:1}
+.eyebrow{font:600 12px Consolas,monospace;letter-spacing:.08em;color:var(--accent)}
+.layout{display:grid;grid-template-columns:345px minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:#fffefa;border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+nav{padding:14px 0}nav button{font-size:13px;background:transparent}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+aside{display:grid;gap:12px}.axis{display:grid;grid-template-columns:72px minmax(44px,1fr) 72px 36px;align-items:center;gap:6px;font-size:13px;min-height:33px}
+.axis label:last-of-type{text-align:right}.axis label{cursor:pointer}
+input[type=range]{cursor:pointer;accent-color:var(--accent);margin:0;padding:0;width:100%}
+output{font:600 13px Consolas;text-align:right;color:var(--accent)}output.off{color:#aab4ac}output.neg{color:var(--ochre)}
+.concept{border-top:1px solid var(--line);padding-top:11px;display:grid;gap:7px;margin-top:11px}
+.concept input{padding:5px 8px}.concept .name{font-weight:600}.concept.current .name{background:var(--soft)}
+.concept .sign{font:bold 16px Consolas;color:var(--accent)}.concept .minus{color:var(--ochre)}
+.concept small{line-height:1.4}#pool{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 12px}
+#pool button{padding:5px 10px;font-size:13px}
+#results{display:grid;grid-template-columns:repeat(auto-fill,minmax(93px,1fr));gap:8px}
+.tile{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 1px;padding:8px;background:#fff;position:relative;text-align:left;border-color:#e0e4dd}
+.tile .glyph{grid-column:1/-1;justify-self:center;margin:4px 0 5px}.tile code{font:12px Consolas;color:var(--sub)}.tile b{color:var(--accent);font:600 14px Consolas}
+.tile small{font:11px Consolas;grid-column:1/-1}.tile.chosen{background:var(--soft);border-color:var(--accent)}
+.glyph{display:inline-block;background-repeat:no-repeat;mix-blend-mode:multiply;flex:none}
+#detail{border:1px solid #cfdcd4;background:#f4f9f5;border-radius:10px;padding:12px;margin-bottom:14px}
+#detail .focus{display:flex;align-items:center;gap:13px;flex:1;min-width:220px}
+#detail h2{font:600 19px Consolas,monospace}#detail .line{gap:5px}
+#why{font-size:13px;margin-top:8px;color:#36564b;overflow-wrap:anywhere}#notice{color:#934920;margin-bottom:8px}#notice:empty{display:none}
+#stats{font:600 21px Consolas,monospace;color:var(--accent)}
+#jump{width:152px}#page{width:72px;padding:5px}#pager{margin-top:15px}
+summary{cursor:pointer;font-weight:600}details p{margin:8px 0;font-size:13px}
+#bars{padding:3px 0}#counts{font-size:13px}#flash{color:var(--accent);font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:960px){.layout{grid-template-columns:300px minmax(0,1fr);gap:10px}.panel{padding:12px}main{padding:15px 12px}.axis{grid-template-columns:62px 1fr 62px 26px}}
+@media(max-width:730px){.layout{grid-template-columns:1fr}#results{grid-template-columns:repeat(auto-fill,minmax(75px,1fr))}.tile{padding:6px 4px}#results .tile code{font-size:11px}nav{gap:5px}#jump{width:140px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="eyebrow">型符 &nbsp; / &nbsp; GLYPH LAB &nbsp; 01</div><h1>字形评分</h1></div>
+<div class="line">
+<a class="navlink" href="../index.html">← 返回总览</a>
+<a class="navlink" href="../viewer/index.html">交互浏览器</a>
+<a class="navlink" href="../glyph-map/">字形地图</a>
+<button id="save">保存配方</button><button id="load">载入配方</button><input type="file" id="file" accept=".json" hidden><button id="export" class="dark">导出排名</button>
+</div>
+</header>
+<nav id="presets"><span class="sub">试一组</span></nav>
+<div class="layout">
+<aside>
+<section class="panel">
+<div class="between"><h2>特征配方</h2><button class="mini" id="clear">全部归零</button></div>
+<p class="sub" style="margin:7px 0">中间为忽略。往两侧拖动，越远权重越大。</p>
+<div id="bars"></div>
+<details><summary>更多形态特征</summary><div id="extra"></div></details>
+</section>
+<section class="panel">
+<div class="between"><h2>自定义特征</h2><button class="mini" id="add">＋ 新特征</button></div>
+<p class="sub" style="margin-top:7px">用正例定义“像什么”，反例定义“避开什么”。可粘贴多个字符或 U+ 编号。</p>
+<div id="concepts"></div>
+</section>
+<section class="panel"><h3>例字使用的向量</h3>
+<select id="space" style="width:100%;margin:9px 0"><option value="shape">全库轮廓 · 128 维</option><option value="dino">DINOv2 · 128 维投影</option></select>
+<p class="sub" id="source"></p>
+<hr><details><summary>分数怎样算</summary><p>每项按偏好方向给出 0 到 100 的匹配分。总分按权重绝对值做加权平均，0 表示不参与。例字特征用正例平均向量减反例平均向量，按当前向量空间全集投影的平均值、标准差做对称 logistic 换算（<code>100/(1+e<sup>−0.85z</sup>)</code>），保证正反向严格对称。高分表示接近当前配方。不同配方的分数不能直接比较。</p><p>按原 32 像素字形测量，受字体、笔画粘连与分辨率影响。原库 84,403 字中有 10 个没有可测图形。边缘复杂度受原图块缩放尺寸影响（象形区均值偏高于几何区），图块占幅主要在象形区内有区分度。DINOv2 旧向量仅覆盖 35,710 字（几何/拟像/附标，8 字光栅变化已排除），启用例字特征时仅在覆盖子集内排名，无向量字不按低分混排。查询默认用 v8 主码，结果只影响本页。配方需手动保存为 JSON。</p></details></section>
+</aside>
+<section class="panel" id="ranking">
+<div class="between"><div><h2>全库排名</h2><div id="counts"><span id="stats">载入中</span> <span id="total"></span></div></div>
+<form id="seek" class="line"><input id="jump" placeholder="单字或 U+ 编号" aria-label="定位字符"><button>定位</button></form></div>
+<div id="pool"></div>
+<div id="notice" role="alert"></div>
+<div id="detail" hidden><div class="between"><div id="selected" class="focus"></div><div class="line"><button class="mini" id="plus">加为正例</button><button class="mini" id="minus">加为反例</button><button id="copy" class="mini dark">复制字符</button></div></div><p id="why"></p></div>
+<div class="between" style="margin-bottom:9px"><span class="sub" id="range"></span><span id="flash" role="status"></span></div>
+<div id="results"></div>
+<div id="pager" class="between"><button id="prev">← 上一页</button><div class="line"><input id="page" type="number" min="1" aria-label="页码"><span id="pages"></span></div><button id="next">下一页 →</button></div>
+</section>
+</div>
+</main>
+<script src="../viewer/keymap-data.js"></script>
+<script src="vectors.js"></script><script src="rank.js"></script>
+</body>
+</html>

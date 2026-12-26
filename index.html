@@ -35,6 +35,7 @@
       <a class="nav-pill" href="audit/visual-buckets.html">视觉归桶审图</a>
       <button type="button" id="homeThemeBtn">☀ 浅色主题</button>
       <a class="nav-pill" href="./glyph-map/">字形地图（35,718 字 2D 地图）</a>
+      <a class="nav-pill" href="./glyph-rank/">字形特征评分（84,393 字）</a>
       <a class="nav-pill" href="https://unicode-visual-showcase.netlify.app/" target="_blank" rel="noopener">全域视觉展厅（万字星海 / 四键解剖台）↗</a>
     </nav>
   </header>
@@ -90,7 +91,7 @@
       </article>
     </section>
 
-    <section class="cards-3">
+    <section class="cards-2">
       <article class="card-box version-card">
         <div>
           <span class="brand-badge">v8 · 84,403 全量检索</span>
@@ -101,6 +102,19 @@
         </div>
         <div>
           <a class="nav-pill active" href="viewer/index.html" style="display:inline-block;padding:9px 16px">进入交互浏览器 →</a>
+        </div>
+      </article>
+
+      <article class="card-box version-card">
+        <div>
+          <span class="brand-badge">16 项形态 · 高维向量评分</span>
+          <h3 style="margin-top:8px">字形特征组合评分与检索</h3>
+          <p class="muted">
+            用 16 项可解释形态滑杆（忽略/正向/反向/权重）与自定义正反例方向向量对全库 84,393 字（轮廓 128 维）或 DINOv2 35,710 子集实时评分排序，支持配方 JSON 存取与全量 CSV 导出。
+          </p>
+        </div>
+        <div>
+          <a class="nav-pill active" href="./glyph-rank/" style="display:inline-block;padding:9px 16px">进入字形特征评分 →</a>
         </div>
       </article>
 
