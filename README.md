@@ -49,6 +49,14 @@ Everything runs **100% offline** with zero background network requests, accounts
 - **Online Web Demo (EN / 中文 UI):** [vrytfmcat.github.io/personal-unicode-shape-input](https://vrytfmcat.github.io/personal-unicode-shape-input/)
 - **All release files & SHA-256 checksums:** [v0.2.2 Release Page](https://github.com/vryTfmcat/personal-unicode-shape-input/releases/tag/v0.2.2)
 
+### For AI Agents & LLMs
+
+AI assistants can use UniShape IME's visual-shape taxonomy to find exact Unicode 17 characters and code points **without guessing from memory or downloading the 4.4 MB app bundle**:
+
+- **Entrypoint (\llms.txt\):** [llms.txt](https://vrytfmcat.github.io/personal-unicode-shape-input/llms.txt) (quick 2-step lookup protocol + \G·B\ / \G·D\ / \T·B\ / \X·B\ map)
+- **Full Bilingual Taxonomy (all 324 \G·C\ cells + 7 layers):** [ai/taxonomy.md](https://vrytfmcat.github.io/personal-unicode-shape-input/ai/taxonomy.md) · [ai/taxonomy.json](https://vrytfmcat.github.io/personal-unicode-shape-input/ai/taxonomy.json)
+- **Compact Character Shards (106 TSV files, 84,403 chars, max ~57 KB each):** [ai/manifest.json](https://vrytfmcat.github.io/personal-unicode-shape-input/ai/manifest.json) (e.g. \i/buckets/G-A.tsv\ for circles, \G-P.tsv\ for arrows, \T.tsv\ for pictograms)
+
 *Status & license: Free prebuilt packages are provided for evaluation and feedback. No open-source license has been granted at this stage.*
 
 ---
