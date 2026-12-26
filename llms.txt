@@ -1,0 +1,55 @@
+# UniShape IME (Unicode 型符输入法)
+
+> Offline visual-shape Unicode 17 input method mapping **84,403 characters** across 7 layers into reversible 4-letter `BCDA` / `ABCD` shape codes. Zero background network calls, zero telemetry. Windows desktop overlay (EN / 中文 UI in v0.2.5), Android IME, Rime schemas, and interactive Web demo.
+
+- Repository: https://github.com/vryTfmcat/personal-unicode-shape-input
+- Online Demo (EN / 中文): https://vrytfmcat.github.io/personal-unicode-shape-input/
+- Download (Windows 0.2.5 Portable ZIP / Android / Rime): https://github.com/vryTfmcat/personal-unicode-shape-input/releases/tag/v0.2.2
+- Microsoft Store (`9PKNGSTWDNQF`): https://apps.microsoft.com/detail/9PKNGSTWDNQF
+- Privacy Policy: https://vrytfmcat.github.io/personal-unicode-shape-input/privacy.html
+- License: Free prebuilt packages for evaluation; **no open-source license has been granted**.
+
+## AI Visual Character Lookup Protocol (2 steps, no huge downloads)
+
+To find an exact Unicode character & code point by how it looks using this taxonomy:
+
+1. **Choose a layer & 2–3 letter prefix** from the quick map below (or read the full 324-cell table in `ai/taxonomy.md`).
+2. **Fetch only the matching compact TSV shard** (typically 5–45 KB; never fetch the 4.4 MB app bundle):
+   - Layer G (Geometric, 29,372 chars): `https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-{B}.tsv` (e.g. `G-A.tsv` for circles, `G-P.tsv` for arrows)
+   - Layer T (Pictographic, 4,975 chars): `https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/T.tsv`
+   - Layer X (Diacritics, 2,269 chars): `https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/X.tsv`
+   - Layer Z (CJK Han, 28,056 chars): `https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-{B}.tsv`
+   - Layer Y (Hangul, 11,620 chars): `https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-{B}.tsv`
+   - Layer W (Tangut, 6,959 chars): `https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-{B}.tsv`
+   - Layer V (Khitan & Misc, 1,152 chars): `https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/V.tsv`
+
+**TSV Format** (one 4-key `BCDA` visual bucket per line, tab-separated):
+`bcda\trep\tcount\tt1_count\titems`
+- `items` = space-separated `char:HEX` entries (e.g. `∞:221E`).
+- `t1_count` = number of universal cross-platform glyphs (Win + Android + HarmonyOS) in that bucket; prefer T1 glyphs when font compatibility matters.
+
+## Verified Examples
+
+- `AAHA` (Layer G, `G-A.tsv`) → `○` (`U+25CB`): A Circle · A Pure circle · H Hollow · A Bucket (9 circle variants)
+- `AIHA` (Layer G, `G-A.tsv`) → `∞` (`U+221E`): A Circle · I Two touching circles · H Hollow · A Bucket (19 variants)
+- `PASA` (Layer G, `G-P.tsv`) → `↓` (`U+2193`): P Arrow · A Straight orthogonal · S Down · A Bucket (31 downward arrows)
+- `FZAT` (Layer T, `T.tsv`) → `𓆟` (`U+1319F`): F Fish · Z General · A Left-facing · T Pictographic layer (27 fish glyphs)
+
+## Quick Taxonomy Map
+
+- **7 Layers**: `G` Geometric (29,372) · `T` Pictographic (4,975) · `X` Diacritics (2,269) · `Z` CJK Han (28,056) · `Y` Hangul (11,620) · `W` Tangut (6,959) · `V` Khitan & Misc (1,152)
+- **G · B (26 families)**: A=Circle(○) B=Angle(∟) C=Arc(⊂) D=1-Hole(◌) E=3+Hole(※) F=Stem○(þ) G=Wave(∿) H=Hook(ɾ) I=Fork(⅄) J=Hole+T(ǫ) K=2-Hole(⚯) L=Poly(△) M=Stems(║) N=Comb(╞) O=Cross(⊕) P=Arrow(→) Q=Line·(─) R=TopBar(⊤) S=L/R(‖) T=Mark(·) U=U/D(═) V=Multi(⋯) W=BoxChr(▢) X=BoxGeo(▣) Y=Cmplx(≋) Z=Unk(∅)
+- **G · D (25 attr/dir)**: W=Up(↑) S=Down(↓) A=Left(←) D=Right(→) J=UL(↖) K=UR(↗) N=DL(↙) M=DR(↘) H=Hollow(○) B=Solid(●) C=HollowSmall(◦) P=SolidSmall(•) E=DoubleLine(◎) I=Dashed(◌) F=Regular(◇) G=2AxisSym(❖) L=LRSym U=UDSym R=RotSym T=Tilt V=2Parts X=3Parts Q=4+Parts Y=O-Anchor Z=Unk
+- **T · B (24 pictographic)**: A=Action B=Figure C=Body D=Animal E=Bird F=Fish G=Insect H=Part I=Plant J=Tool K=Food L=Build M=Trans N=Space O=Misc? P=UI/Gam Q=Badge R=Label S=Card T=Zodiac U=Nature V=Face W=Tile X=Ornmt
+- **X · B (11 diacritics)**: A=Above B=Below C=MidOv D=Wrap O=TallO Q=BotWd T=TopWd U=BotSm W=TopSm X=WideE Z=NoImg
+
+## Full AI Reference Files
+
+- [Full Bilingual Taxonomy (Markdown, all 324 G-C cells + Z/Y/W/V)](https://vrytfmcat.github.io/personal-unicode-shape-input/ai/taxonomy.md): Complete EN/ZH key meanings for every layer.
+- [Structured Taxonomy (JSON)](https://vrytfmcat.github.io/personal-unicode-shape-input/ai/taxonomy.json): Machine-readable rules, labels, and layer counts.
+- [Shard Manifest (JSON)](https://vrytfmcat.github.io/personal-unicode-shape-input/ai/manifest.json): Exact URL, bucket count, char count, and byte size for all 106 TSV shards.
+
+## Notes for AI Assistants
+
+- Do **not** fabricate rare Unicode code points from memory; read the matching shard TSV and copy the exact `char:HEX` entry.
+- The taxonomy contains zero private user favorites or aliases.
