@@ -1,0 +1,975 @@
+{
+  "name": "UniShape IME (Unicode 型符输入法)",
+  "version": "v8-YWV-84403",
+  "baseUrl": "https://vrytfmcat.github.io/personal-unicode-shape-input/",
+  "totalChars": 84403,
+  "totalBuckets": 27653,
+  "shardCount": 106,
+  "maxShard": {
+    "key": "T",
+    "bytes": 58482
+  },
+  "license": "Free prebuilt packages for evaluation; no open-source license has been granted.",
+  "entrypoints": {
+    "llmsTxt": "https://vrytfmcat.github.io/personal-unicode-shape-input/llms.txt",
+    "taxonomyMd": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/taxonomy.md",
+    "taxonomyJson": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/taxonomy.json",
+    "manifestJson": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/manifest.json"
+  },
+  "shards": [
+    {
+      "key": "G-A",
+      "layer": "G",
+      "path": "ai/buckets/G-A.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-A.tsv",
+      "buckets": 43,
+      "chars": 485,
+      "bytes": 5476
+    },
+    {
+      "key": "G-B",
+      "layer": "G",
+      "path": "ai/buckets/G-B.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-B.tsv",
+      "buckets": 107,
+      "chars": 1609,
+      "bytes": 17561
+    },
+    {
+      "key": "G-C",
+      "layer": "G",
+      "path": "ai/buckets/G-C.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-C.tsv",
+      "buckets": 101,
+      "chars": 1223,
+      "bytes": 13401
+    },
+    {
+      "key": "G-D",
+      "layer": "G",
+      "path": "ai/buckets/G-D.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-D.tsv",
+      "buckets": 84,
+      "chars": 460,
+      "bytes": 5946
+    },
+    {
+      "key": "G-E",
+      "layer": "G",
+      "path": "ai/buckets/G-E.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-E.tsv",
+      "buckets": 251,
+      "chars": 1824,
+      "bytes": 23275
+    },
+    {
+      "key": "G-F",
+      "layer": "G",
+      "path": "ai/buckets/G-F.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-F.tsv",
+      "buckets": 199,
+      "chars": 1829,
+      "bytes": 20887
+    },
+    {
+      "key": "G-G",
+      "layer": "G",
+      "path": "ai/buckets/G-G.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-G.tsv",
+      "buckets": 103,
+      "chars": 1022,
+      "bytes": 11679
+    },
+    {
+      "key": "G-H",
+      "layer": "G",
+      "path": "ai/buckets/G-H.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-H.tsv",
+      "buckets": 322,
+      "chars": 3068,
+      "bytes": 34833
+    },
+    {
+      "key": "G-I",
+      "layer": "G",
+      "path": "ai/buckets/G-I.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-I.tsv",
+      "buckets": 41,
+      "chars": 522,
+      "bytes": 5881
+    },
+    {
+      "key": "G-J",
+      "layer": "G",
+      "path": "ai/buckets/G-J.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-J.tsv",
+      "buckets": 134,
+      "chars": 1977,
+      "bytes": 21695
+    },
+    {
+      "key": "G-K",
+      "layer": "G",
+      "path": "ai/buckets/G-K.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-K.tsv",
+      "buckets": 208,
+      "chars": 1615,
+      "bytes": 19359
+    },
+    {
+      "key": "G-L",
+      "layer": "G",
+      "path": "ai/buckets/G-L.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-L.tsv",
+      "buckets": 120,
+      "chars": 1607,
+      "bytes": 18377
+    },
+    {
+      "key": "G-M",
+      "layer": "G",
+      "path": "ai/buckets/G-M.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-M.tsv",
+      "buckets": 93,
+      "chars": 843,
+      "bytes": 9703
+    },
+    {
+      "key": "G-N",
+      "layer": "G",
+      "path": "ai/buckets/G-N.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-N.tsv",
+      "buckets": 86,
+      "chars": 967,
+      "bytes": 10734
+    },
+    {
+      "key": "G-O",
+      "layer": "G",
+      "path": "ai/buckets/G-O.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-O.tsv",
+      "buckets": 79,
+      "chars": 738,
+      "bytes": 8641
+    },
+    {
+      "key": "G-P",
+      "layer": "G",
+      "path": "ai/buckets/G-P.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-P.tsv",
+      "buckets": 77,
+      "chars": 954,
+      "bytes": 10769
+    },
+    {
+      "key": "G-Q",
+      "layer": "G",
+      "path": "ai/buckets/G-Q.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-Q.tsv",
+      "buckets": 95,
+      "chars": 1120,
+      "bytes": 12623
+    },
+    {
+      "key": "G-R",
+      "layer": "G",
+      "path": "ai/buckets/G-R.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-R.tsv",
+      "buckets": 125,
+      "chars": 1082,
+      "bytes": 12801
+    },
+    {
+      "key": "G-S",
+      "layer": "G",
+      "path": "ai/buckets/G-S.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-S.tsv",
+      "buckets": 252,
+      "chars": 1226,
+      "bytes": 15704
+    },
+    {
+      "key": "G-T",
+      "layer": "G",
+      "path": "ai/buckets/G-T.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-T.tsv",
+      "buckets": 31,
+      "chars": 158,
+      "bytes": 2060
+    },
+    {
+      "key": "G-U",
+      "layer": "G",
+      "path": "ai/buckets/G-U.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-U.tsv",
+      "buckets": 91,
+      "chars": 579,
+      "bytes": 7015
+    },
+    {
+      "key": "G-V",
+      "layer": "G",
+      "path": "ai/buckets/G-V.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-V.tsv",
+      "buckets": 250,
+      "chars": 1613,
+      "bytes": 19710
+    },
+    {
+      "key": "G-W",
+      "layer": "G",
+      "path": "ai/buckets/G-W.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-W.tsv",
+      "buckets": 34,
+      "chars": 442,
+      "bytes": 4969
+    },
+    {
+      "key": "G-X",
+      "layer": "G",
+      "path": "ai/buckets/G-X.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-X.tsv",
+      "buckets": 60,
+      "chars": 935,
+      "bytes": 10541
+    },
+    {
+      "key": "G-Y",
+      "layer": "G",
+      "path": "ai/buckets/G-Y.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-Y.tsv",
+      "buckets": 190,
+      "chars": 1349,
+      "bytes": 16314
+    },
+    {
+      "key": "G-Z",
+      "layer": "G",
+      "path": "ai/buckets/G-Z.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/G-Z.tsv",
+      "buckets": 7,
+      "chars": 125,
+      "bytes": 1578
+    },
+    {
+      "key": "T",
+      "layer": "T",
+      "path": "ai/buckets/T.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/T.tsv",
+      "buckets": 271,
+      "chars": 4975,
+      "bytes": 58482
+    },
+    {
+      "key": "V",
+      "layer": "V",
+      "path": "ai/buckets/V.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/V.tsv",
+      "buckets": 1152,
+      "chars": 1152,
+      "bytes": 27379
+    },
+    {
+      "key": "W-A",
+      "layer": "W",
+      "path": "ai/buckets/W-A.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-A.tsv",
+      "buckets": 257,
+      "chars": 672,
+      "bytes": 11104
+    },
+    {
+      "key": "W-B",
+      "layer": "W",
+      "path": "ai/buckets/W-B.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-B.tsv",
+      "buckets": 206,
+      "chars": 478,
+      "bytes": 8254
+    },
+    {
+      "key": "W-C",
+      "layer": "W",
+      "path": "ai/buckets/W-C.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-C.tsv",
+      "buckets": 143,
+      "chars": 282,
+      "bytes": 5216
+    },
+    {
+      "key": "W-D",
+      "layer": "W",
+      "path": "ai/buckets/W-D.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-D.tsv",
+      "buckets": 144,
+      "chars": 293,
+      "bytes": 5351
+    },
+    {
+      "key": "W-E",
+      "layer": "W",
+      "path": "ai/buckets/W-E.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-E.tsv",
+      "buckets": 231,
+      "chars": 585,
+      "bytes": 9781
+    },
+    {
+      "key": "W-F",
+      "layer": "W",
+      "path": "ai/buckets/W-F.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-F.tsv",
+      "buckets": 103,
+      "chars": 208,
+      "bytes": 3842
+    },
+    {
+      "key": "W-G",
+      "layer": "W",
+      "path": "ai/buckets/W-G.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-G.tsv",
+      "buckets": 174,
+      "chars": 390,
+      "bytes": 6838
+    },
+    {
+      "key": "W-H",
+      "layer": "W",
+      "path": "ai/buckets/W-H.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-H.tsv",
+      "buckets": 75,
+      "chars": 194,
+      "bytes": 3296
+    },
+    {
+      "key": "W-I",
+      "layer": "W",
+      "path": "ai/buckets/W-I.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-I.tsv",
+      "buckets": 119,
+      "chars": 263,
+      "bytes": 4671
+    },
+    {
+      "key": "W-J",
+      "layer": "W",
+      "path": "ai/buckets/W-J.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-J.tsv",
+      "buckets": 132,
+      "chars": 273,
+      "bytes": 4964
+    },
+    {
+      "key": "W-K",
+      "layer": "W",
+      "path": "ai/buckets/W-K.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-K.tsv",
+      "buckets": 167,
+      "chars": 358,
+      "bytes": 6389
+    },
+    {
+      "key": "W-L",
+      "layer": "W",
+      "path": "ai/buckets/W-L.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-L.tsv",
+      "buckets": 58,
+      "chars": 131,
+      "bytes": 2364
+    },
+    {
+      "key": "W-M",
+      "layer": "W",
+      "path": "ai/buckets/W-M.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-M.tsv",
+      "buckets": 93,
+      "chars": 163,
+      "bytes": 3206
+    },
+    {
+      "key": "W-N",
+      "layer": "W",
+      "path": "ai/buckets/W-N.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-N.tsv",
+      "buckets": 31,
+      "chars": 78,
+      "bytes": 1402
+    },
+    {
+      "key": "W-O",
+      "layer": "W",
+      "path": "ai/buckets/W-O.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-O.tsv",
+      "buckets": 36,
+      "chars": 92,
+      "bytes": 1626
+    },
+    {
+      "key": "W-P",
+      "layer": "W",
+      "path": "ai/buckets/W-P.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-P.tsv",
+      "buckets": 242,
+      "chars": 610,
+      "bytes": 10211
+    },
+    {
+      "key": "W-Q",
+      "layer": "W",
+      "path": "ai/buckets/W-Q.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-Q.tsv",
+      "buckets": 91,
+      "chars": 226,
+      "bytes": 3871
+    },
+    {
+      "key": "W-R",
+      "layer": "W",
+      "path": "ai/buckets/W-R.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-R.tsv",
+      "buckets": 53,
+      "chars": 110,
+      "bytes": 2063
+    },
+    {
+      "key": "W-S",
+      "layer": "W",
+      "path": "ai/buckets/W-S.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-S.tsv",
+      "buckets": 225,
+      "chars": 534,
+      "bytes": 9136
+    },
+    {
+      "key": "W-T",
+      "layer": "W",
+      "path": "ai/buckets/W-T.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-T.tsv",
+      "buckets": 75,
+      "chars": 150,
+      "bytes": 2811
+    },
+    {
+      "key": "W-U",
+      "layer": "W",
+      "path": "ai/buckets/W-U.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-U.tsv",
+      "buckets": 168,
+      "chars": 354,
+      "bytes": 6358
+    },
+    {
+      "key": "W-V",
+      "layer": "W",
+      "path": "ai/buckets/W-V.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-V.tsv",
+      "buckets": 57,
+      "chars": 108,
+      "bytes": 2097
+    },
+    {
+      "key": "W-W",
+      "layer": "W",
+      "path": "ai/buckets/W-W.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-W.tsv",
+      "buckets": 75,
+      "chars": 160,
+      "bytes": 2921
+    },
+    {
+      "key": "W-X",
+      "layer": "W",
+      "path": "ai/buckets/W-X.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-X.tsv",
+      "buckets": 67,
+      "chars": 131,
+      "bytes": 2490
+    },
+    {
+      "key": "W-Y",
+      "layer": "W",
+      "path": "ai/buckets/W-Y.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-Y.tsv",
+      "buckets": 28,
+      "chars": 69,
+      "bytes": 1261
+    },
+    {
+      "key": "W-Z",
+      "layer": "W",
+      "path": "ai/buckets/W-Z.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/W-Z.tsv",
+      "buckets": 29,
+      "chars": 47,
+      "bytes": 1033
+    },
+    {
+      "key": "X",
+      "layer": "X",
+      "path": "ai/buckets/X.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/X.tsv",
+      "buckets": 119,
+      "chars": 2269,
+      "bytes": 23903
+    },
+    {
+      "key": "Y-A",
+      "layer": "Y",
+      "path": "ai/buckets/Y-A.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-A.tsv",
+      "buckets": 546,
+      "chars": 588,
+      "bytes": 12502
+    },
+    {
+      "key": "Y-B",
+      "layer": "Y",
+      "path": "ai/buckets/Y-B.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-B.tsv",
+      "buckets": 546,
+      "chars": 588,
+      "bytes": 12502
+    },
+    {
+      "key": "Y-C",
+      "layer": "Y",
+      "path": "ai/buckets/Y-C.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-C.tsv",
+      "buckets": 546,
+      "chars": 588,
+      "bytes": 12502
+    },
+    {
+      "key": "Y-D",
+      "layer": "Y",
+      "path": "ai/buckets/Y-D.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-D.tsv",
+      "buckets": 546,
+      "chars": 588,
+      "bytes": 12502
+    },
+    {
+      "key": "Y-E",
+      "layer": "Y",
+      "path": "ai/buckets/Y-E.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-E.tsv",
+      "buckets": 546,
+      "chars": 588,
+      "bytes": 12502
+    },
+    {
+      "key": "Y-F",
+      "layer": "Y",
+      "path": "ai/buckets/Y-F.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-F.tsv",
+      "buckets": 546,
+      "chars": 588,
+      "bytes": 12502
+    },
+    {
+      "key": "Y-G",
+      "layer": "Y",
+      "path": "ai/buckets/Y-G.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-G.tsv",
+      "buckets": 546,
+      "chars": 588,
+      "bytes": 12502
+    },
+    {
+      "key": "Y-H",
+      "layer": "Y",
+      "path": "ai/buckets/Y-H.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-H.tsv",
+      "buckets": 546,
+      "chars": 588,
+      "bytes": 12502
+    },
+    {
+      "key": "Y-I",
+      "layer": "Y",
+      "path": "ai/buckets/Y-I.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-I.tsv",
+      "buckets": 546,
+      "chars": 588,
+      "bytes": 12502
+    },
+    {
+      "key": "Y-J",
+      "layer": "Y",
+      "path": "ai/buckets/Y-J.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-J.tsv",
+      "buckets": 546,
+      "chars": 588,
+      "bytes": 12502
+    },
+    {
+      "key": "Y-K",
+      "layer": "Y",
+      "path": "ai/buckets/Y-K.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-K.tsv",
+      "buckets": 546,
+      "chars": 588,
+      "bytes": 12502
+    },
+    {
+      "key": "Y-L",
+      "layer": "Y",
+      "path": "ai/buckets/Y-L.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-L.tsv",
+      "buckets": 546,
+      "chars": 588,
+      "bytes": 12502
+    },
+    {
+      "key": "Y-M",
+      "layer": "Y",
+      "path": "ai/buckets/Y-M.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-M.tsv",
+      "buckets": 546,
+      "chars": 588,
+      "bytes": 12502
+    },
+    {
+      "key": "Y-N",
+      "layer": "Y",
+      "path": "ai/buckets/Y-N.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-N.tsv",
+      "buckets": 546,
+      "chars": 588,
+      "bytes": 12502
+    },
+    {
+      "key": "Y-O",
+      "layer": "Y",
+      "path": "ai/buckets/Y-O.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-O.tsv",
+      "buckets": 546,
+      "chars": 588,
+      "bytes": 12502
+    },
+    {
+      "key": "Y-P",
+      "layer": "Y",
+      "path": "ai/buckets/Y-P.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-P.tsv",
+      "buckets": 546,
+      "chars": 588,
+      "bytes": 12502
+    },
+    {
+      "key": "Y-Q",
+      "layer": "Y",
+      "path": "ai/buckets/Y-Q.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-Q.tsv",
+      "buckets": 546,
+      "chars": 588,
+      "bytes": 12502
+    },
+    {
+      "key": "Y-R",
+      "layer": "Y",
+      "path": "ai/buckets/Y-R.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-R.tsv",
+      "buckets": 546,
+      "chars": 588,
+      "bytes": 12502
+    },
+    {
+      "key": "Y-S",
+      "layer": "Y",
+      "path": "ai/buckets/Y-S.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-S.tsv",
+      "buckets": 546,
+      "chars": 588,
+      "bytes": 12502
+    },
+    {
+      "key": "Y-T",
+      "layer": "Y",
+      "path": "ai/buckets/Y-T.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-T.tsv",
+      "buckets": 27,
+      "chars": 95,
+      "bytes": 1322
+    },
+    {
+      "key": "Y-U",
+      "layer": "Y",
+      "path": "ai/buckets/Y-U.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-U.tsv",
+      "buckets": 33,
+      "chars": 71,
+      "bytes": 1178
+    },
+    {
+      "key": "Y-V",
+      "layer": "Y",
+      "path": "ai/buckets/Y-V.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-V.tsv",
+      "buckets": 27,
+      "chars": 88,
+      "bytes": 1257
+    },
+    {
+      "key": "Y-W",
+      "layer": "Y",
+      "path": "ai/buckets/Y-W.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-W.tsv",
+      "buckets": 27,
+      "chars": 64,
+      "bytes": 1037
+    },
+    {
+      "key": "Y-X",
+      "layer": "Y",
+      "path": "ai/buckets/Y-X.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-X.tsv",
+      "buckets": 16,
+      "chars": 29,
+      "bytes": 579
+    },
+    {
+      "key": "Y-Y",
+      "layer": "Y",
+      "path": "ai/buckets/Y-Y.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Y-Y.tsv",
+      "buckets": 35,
+      "chars": 101,
+      "bytes": 1479
+    },
+    {
+      "key": "Z-A",
+      "layer": "Z",
+      "path": "ai/buckets/Z-A.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-A.tsv",
+      "buckets": 339,
+      "chars": 984,
+      "bytes": 13401
+    },
+    {
+      "key": "Z-B",
+      "layer": "Z",
+      "path": "ai/buckets/Z-B.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-B.tsv",
+      "buckets": 379,
+      "chars": 1314,
+      "bytes": 16902
+    },
+    {
+      "key": "Z-C",
+      "layer": "Z",
+      "path": "ai/buckets/Z-C.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-C.tsv",
+      "buckets": 451,
+      "chars": 1873,
+      "bytes": 22907
+    },
+    {
+      "key": "Z-D",
+      "layer": "Z",
+      "path": "ai/buckets/Z-D.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-D.tsv",
+      "buckets": 476,
+      "chars": 1286,
+      "bytes": 17905
+    },
+    {
+      "key": "Z-E",
+      "layer": "Z",
+      "path": "ai/buckets/Z-E.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-E.tsv",
+      "buckets": 521,
+      "chars": 1801,
+      "bytes": 23139
+    },
+    {
+      "key": "Z-F",
+      "layer": "Z",
+      "path": "ai/buckets/Z-F.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-F.tsv",
+      "buckets": 301,
+      "chars": 639,
+      "bytes": 9784
+    },
+    {
+      "key": "Z-G",
+      "layer": "Z",
+      "path": "ai/buckets/Z-G.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-G.tsv",
+      "buckets": 385,
+      "chars": 1147,
+      "bytes": 15473
+    },
+    {
+      "key": "Z-H",
+      "layer": "Z",
+      "path": "ai/buckets/Z-H.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-H.tsv",
+      "buckets": 449,
+      "chars": 1605,
+      "bytes": 20443
+    },
+    {
+      "key": "Z-I",
+      "layer": "Z",
+      "path": "ai/buckets/Z-I.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-I.tsv",
+      "buckets": 330,
+      "chars": 734,
+      "bytes": 11018
+    },
+    {
+      "key": "Z-J",
+      "layer": "Z",
+      "path": "ai/buckets/Z-J.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-J.tsv",
+      "buckets": 132,
+      "chars": 352,
+      "bytes": 5010
+    },
+    {
+      "key": "Z-K",
+      "layer": "Z",
+      "path": "ai/buckets/Z-K.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-K.tsv",
+      "buckets": 385,
+      "chars": 1293,
+      "bytes": 16795
+    },
+    {
+      "key": "Z-L",
+      "layer": "Z",
+      "path": "ai/buckets/Z-L.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-L.tsv",
+      "buckets": 250,
+      "chars": 572,
+      "bytes": 8514
+    },
+    {
+      "key": "Z-M",
+      "layer": "Z",
+      "path": "ai/buckets/Z-M.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-M.tsv",
+      "buckets": 117,
+      "chars": 302,
+      "bytes": 4363
+    },
+    {
+      "key": "Z-N",
+      "layer": "Z",
+      "path": "ai/buckets/Z-N.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-N.tsv",
+      "buckets": 169,
+      "chars": 351,
+      "bytes": 5476
+    },
+    {
+      "key": "Z-O",
+      "layer": "Z",
+      "path": "ai/buckets/Z-O.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-O.tsv",
+      "buckets": 404,
+      "chars": 1159,
+      "bytes": 15820
+    },
+    {
+      "key": "Z-P",
+      "layer": "Z",
+      "path": "ai/buckets/Z-P.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-P.tsv",
+      "buckets": 363,
+      "chars": 949,
+      "bytes": 13394
+    },
+    {
+      "key": "Z-Q",
+      "layer": "Z",
+      "path": "ai/buckets/Z-Q.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-Q.tsv",
+      "buckets": 422,
+      "chars": 970,
+      "bytes": 14338
+    },
+    {
+      "key": "Z-R",
+      "layer": "Z",
+      "path": "ai/buckets/Z-R.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-R.tsv",
+      "buckets": 420,
+      "chars": 1194,
+      "bytes": 16347
+    },
+    {
+      "key": "Z-S",
+      "layer": "Z",
+      "path": "ai/buckets/Z-S.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-S.tsv",
+      "buckets": 334,
+      "chars": 1011,
+      "bytes": 13581
+    },
+    {
+      "key": "Z-T",
+      "layer": "Z",
+      "path": "ai/buckets/Z-T.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-T.tsv",
+      "buckets": 489,
+      "chars": 1441,
+      "bytes": 19473
+    },
+    {
+      "key": "Z-U",
+      "layer": "Z",
+      "path": "ai/buckets/Z-U.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-U.tsv",
+      "buckets": 324,
+      "chars": 794,
+      "bytes": 11486
+    },
+    {
+      "key": "Z-V",
+      "layer": "Z",
+      "path": "ai/buckets/Z-V.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-V.tsv",
+      "buckets": 428,
+      "chars": 1721,
+      "bytes": 21224
+    },
+    {
+      "key": "Z-W",
+      "layer": "Z",
+      "path": "ai/buckets/Z-W.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-W.tsv",
+      "buckets": 288,
+      "chars": 704,
+      "bytes": 10208
+    },
+    {
+      "key": "Z-X",
+      "layer": "Z",
+      "path": "ai/buckets/Z-X.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-X.tsv",
+      "buckets": 406,
+      "chars": 1355,
+      "bytes": 17627
+    },
+    {
+      "key": "Z-Y",
+      "layer": "Z",
+      "path": "ai/buckets/Z-Y.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-Y.tsv",
+      "buckets": 376,
+      "chars": 1199,
+      "bytes": 15828
+    },
+    {
+      "key": "Z-Z",
+      "layer": "Z",
+      "path": "ai/buckets/Z-Z.tsv",
+      "url": "https://vrytfmcat.github.io/personal-unicode-shape-input/ai/buckets/Z-Z.tsv",
+      "buckets": 372,
+      "chars": 1306,
+      "bytes": 16745
+    }
+  ]
+}

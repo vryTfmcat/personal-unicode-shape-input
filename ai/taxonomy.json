@@ -1,0 +1,4251 @@
+{
+  "name": "UniShape IME (Unicode 型符输入法)",
+  "version": "v8-YWV-84403",
+  "unicodeBasis": "Unicode 17",
+  "totalChars": 84403,
+  "totalBuckets": 27653,
+  "orders": [
+    "BCDA",
+    "ABCD"
+  ],
+  "d3Note": "Some glyphs carry secondary D3 alternate lookup prefixes (3-letter paths) for ambiguous shapes; see TSV/CLI.",
+  "compatNote": "compat bitmask: 1=Windows, 2=Android, 4=HarmonyOS; T1 means bitmask 7 (universal), T2 partial, T3 needs extra font.",
+  "license": "Free prebuilt packages for evaluation; no open-source license has been granted.",
+  "layers": [
+    {
+      "id": "G",
+      "nameEn": "Geometric",
+      "nameZh": "几何",
+      "count": 29372,
+      "sharding": "by-B (G-A..Z.tsv)",
+      "codePattern": "BCDA = Family(B) + Cell(C) + Attr/Dir(D) + VisualBucket(A); reversible to ABCD"
+    },
+    {
+      "id": "T",
+      "nameEn": "Pictographic",
+      "nameZh": "拟像",
+      "count": 4975,
+      "sharding": "single (T.tsv)",
+      "codePattern": "BCDA = Key1(B) + Group(C) + SubBucket(D) + Fixed T(A)"
+    },
+    {
+      "id": "X",
+      "nameEn": "Diacritics",
+      "nameZh": "附标",
+      "count": 2269,
+      "sharding": "single (X.tsv)",
+      "codePattern": "BCDA = Key1(B) + Group(C) + SubBucket(D) + Fixed X(A)"
+    },
+    {
+      "id": "Z",
+      "nameEn": "CJK Han",
+      "nameZh": "汉字",
+      "count": 28056,
+      "sharding": "by-B (Z-A..Z.tsv)",
+      "codePattern": "BCDA = Radical(B) + Radical(C) + Radical(D) + Fixed Z(A)"
+    },
+    {
+      "id": "Y",
+      "nameEn": "Hangul",
+      "nameZh": "谚文",
+      "count": 11620,
+      "sharding": "by-B (Y-A..Z.tsv)",
+      "codePattern": "BCDA = Key1(B) + Group(C) + SubBucket(D) + Fixed Y(A)"
+    },
+    {
+      "id": "W",
+      "nameEn": "Tangut",
+      "nameZh": "西夏",
+      "count": 6959,
+      "sharding": "by-B (W-A..Z.tsv)",
+      "codePattern": "BCDA = Key1(B) + Group(C) + SubBucket(D) + Fixed W(A)"
+    },
+    {
+      "id": "V",
+      "nameEn": "Khitan & Misc",
+      "nameZh": "契丹与余项",
+      "count": 1152,
+      "sharding": "single (V.tsv)",
+      "codePattern": "BCDA = Key1(B) + Group(C) + SubBucket(D) + Fixed V(A)"
+    }
+  ],
+  "B": {
+    "A": {
+      "sym": "○",
+      "en": "Circles & ellipses",
+      "shortEn": "Circle",
+      "zh": "圆与椭圆",
+      "shortZh": "圆椭圆"
+    },
+    "B": {
+      "sym": "∟",
+      "en": "Angles & corners",
+      "shortEn": "Angle",
+      "zh": "折角与方折",
+      "shortZh": "折角"
+    },
+    "C": {
+      "sym": "⊂",
+      "en": "Open single arcs",
+      "shortEn": "Arc",
+      "zh": "开口单弧",
+      "shortZh": "开弧"
+    },
+    "D": {
+      "sym": "◌",
+      "en": "Compact single-hole loops",
+      "shortEn": "1-Hole",
+      "zh": "紧凑单孔环",
+      "shortZh": "单孔环"
+    },
+    "E": {
+      "sym": "※",
+      "en": "Three or more holes",
+      "shortEn": "3+Hole",
+      "zh": "三孔及以上",
+      "shortZh": "三孔+"
+    },
+    "F": {
+      "sym": "þ",
+      "en": "Straight stem with loop",
+      "shortEn": "Stem○",
+      "zh": "直干附圈",
+      "shortZh": "干附圈"
+    },
+    "G": {
+      "sym": "∿",
+      "en": "S-curves & waves",
+      "shortEn": "Wave",
+      "zh": "S 弯与波浪",
+      "shortZh": "S波浪"
+    },
+    "H": {
+      "sym": "ɾ",
+      "en": "Straight stem with hook",
+      "shortEn": "Hook",
+      "zh": "直干弧钩",
+      "shortZh": "干弧钩"
+    },
+    "I": {
+      "sym": "⅄",
+      "en": "Single forked curves",
+      "shortEn": "Fork",
+      "zh": "单叉曲线",
+      "shortZh": "叉曲线"
+    },
+    "J": {
+      "sym": "ǫ",
+      "en": "Single hole with tail",
+      "shortEn": "Hole+T",
+      "zh": "单孔带尾",
+      "shortZh": "孔带尾"
+    },
+    "K": {
+      "sym": "⚯",
+      "en": "Double holes",
+      "shortEn": "2-Hole",
+      "zh": "双孔",
+      "shortZh": "双孔"
+    },
+    "L": {
+      "sym": "△",
+      "en": "Triangles & polygons",
+      "shortEn": "Poly",
+      "zh": "三角与多边形",
+      "shortZh": "多边形"
+    },
+    "M": {
+      "sym": "║",
+      "en": "Multiple vertical stems",
+      "shortEn": "Stems",
+      "zh": "多竖干",
+      "shortZh": "多竖干"
+    },
+    "N": {
+      "sym": "╞",
+      "en": "Branches & comb teeth",
+      "shortEn": "Comb",
+      "zh": "横枝与梳齿",
+      "shortZh": "横枝梳"
+    },
+    "O": {
+      "sym": "⊕",
+      "en": "Cross & radial rays",
+      "shortEn": "Cross",
+      "zh": "交叉放射",
+      "shortZh": "交叉射"
+    },
+    "P": {
+      "sym": "→",
+      "en": "Arrows",
+      "shortEn": "Arrow",
+      "zh": "箭头",
+      "shortZh": "箭头"
+    },
+    "Q": {
+      "sym": "─",
+      "en": "Single lines & dots",
+      "shortEn": "Line·",
+      "zh": "单线点线",
+      "shortZh": "单线点"
+    },
+    "R": {
+      "sym": "⊤",
+      "en": "Top horizontal bar",
+      "shortEn": "TopBar",
+      "zh": "贯通顶线",
+      "shortZh": "贯顶线"
+    },
+    "S": {
+      "sym": "‖",
+      "en": "Left/right & nested parts",
+      "shortEn": "L/R",
+      "zh": "左右内外件",
+      "shortZh": "左右件"
+    },
+    "T": {
+      "sym": "·",
+      "en": "Small detached marks",
+      "shortEn": "Mark",
+      "zh": "小附标",
+      "shortZh": "小附标"
+    },
+    "U": {
+      "sym": "═",
+      "en": "Top/bottom stacked parts",
+      "shortEn": "U/D",
+      "zh": "上下成件",
+      "shortZh": "上下件"
+    },
+    "V": {
+      "sym": "⋯",
+      "en": "Repeated scattered parts",
+      "shortEn": "Multi",
+      "zh": "重复散件",
+      "shortZh": "散件"
+    },
+    "W": {
+      "sym": "▢",
+      "en": "Framed characters",
+      "shortEn": "BoxChr",
+      "zh": "字符外框",
+      "shortZh": "字外框"
+    },
+    "X": {
+      "sym": "▣",
+      "en": "Framed geometric shapes",
+      "shortEn": "BoxGeo",
+      "zh": "几何外框",
+      "shortZh": "形外框"
+    },
+    "Y": {
+      "sym": "≋",
+      "en": "Complex holeless curves",
+      "shortEn": "Cmplx",
+      "zh": "复杂无孔曲线",
+      "shortZh": "繁曲线"
+    },
+    "Z": {
+      "sym": "∅",
+      "en": "Missing glyph evidence",
+      "shortEn": "Unk",
+      "zh": "缺证",
+      "shortZh": "缺证"
+    }
+  },
+  "C": {
+    "AA": {
+      "sym": "○",
+      "en": "Pure circle / O anchor (no inner or outer marks)",
+      "shortEn": "Pure○",
+      "zh": "纯正圆 / O 类锚点（单圆无内画无外附饰；O 类 20 字全部在此）",
+      "shortZh": "纯正圆"
+    },
+    "AB": {
+      "sym": "⬭",
+      "en": "Tall vertical ellipse",
+      "shortEn": "Tall○",
+      "zh": "纵长椭圆（明显高大于宽的纯圆润闭环）",
+      "shortZh": "纵椭圆"
+    },
+    "AC": {
+      "sym": "⬬",
+      "en": "Wide horizontal ellipse",
+      "shortEn": "Wide○",
+      "zh": "扁宽椭圆（明显宽大于高的纯圆润闭环）",
+      "shortZh": "扁椭圆"
+    },
+    "AD": {
+      "sym": "◐",
+      "en": "Half-filled circle",
+      "shortEn": "Half●",
+      "zh": "半实半空圆（一半填充一半留白）",
+      "shortZh": "半实空"
+    },
+    "AE": {
+      "sym": "◔",
+      "en": "Sector or partially filled circle",
+      "shortEn": "Pie◔",
+      "zh": "扇形与部分填充圆（四分圆/缺角圆饼）",
+      "shortZh": "扇缺圆"
+    },
+    "AF": {
+      "sym": "◌",
+      "en": "Dashed or dotted circle",
+      "shortEn": "Dash◌",
+      "zh": "虚线/点状圆环（由虚线或点阵围成的圆）",
+      "shortZh": "虚点圆"
+    },
+    "AG": {
+      "sym": "ȯ",
+      "en": "Circle with detached outer mark",
+      "shortEn": "○+Dot",
+      "zh": "圆带离散外附标（圆形主体加独立小点/音符，如 ö ộ 主路径）",
+      "shortZh": "圆+外点"
+    },
+    "AH": {
+      "sym": "ǭ",
+      "en": "Circle with short attached stub or hook",
+      "shortEn": "○+Stub",
+      "zh": "圆带连体短出头/小钩（圆外接出极短角/撇/环标，未成独立长尾）",
+      "shortZh": "圆+短出"
+    },
+    "AI": {
+      "sym": "⚯",
+      "en": "Intersecting or tangent double circles",
+      "shortEn": "2○Tch",
+      "zh": "相交或相切双圆（两个圆贴合或套叠未分离）",
+      "shortZh": "切叠双圆"
+    },
+    "BA": {
+      "sym": "└",
+      "en": "Single right angle L opening upper-right",
+      "shortEn": "L-UR",
+      "zh": "单直角 L · 开口向右上",
+      "shortZh": "L右上"
+    },
+    "BB": {
+      "sym": "┘",
+      "en": "Single right angle L opening upper-left",
+      "shortEn": "L-UL",
+      "zh": "单直角 L · 开口向左上",
+      "shortZh": "L左上"
+    },
+    "BC": {
+      "sym": "┌",
+      "en": "Single right angle L opening lower-right",
+      "shortEn": "L-DR",
+      "zh": "单直角 L · 开口向右下",
+      "shortZh": "L右下"
+    },
+    "BD": {
+      "sym": "┐",
+      "en": "Single right angle L opening lower-left",
+      "shortEn": "L-DL",
+      "zh": "单直角 L · 开口向左下",
+      "shortZh": "L左下"
+    },
+    "BE": {
+      "sym": "∨",
+      "en": "Single V corner opening up",
+      "shortEn": "V-Up",
+      "zh": "单尖角 V · 开口向上",
+      "shortZh": "V向上"
+    },
+    "BF": {
+      "sym": "∧",
+      "en": "Single V corner opening down",
+      "shortEn": "V-Dn",
+      "zh": "单尖角 V · 开口向下",
+      "shortZh": "V向下"
+    },
+    "BG": {
+      "sym": "<",
+      "en": "Single V corner opening right",
+      "shortEn": "V-Rt",
+      "zh": "单尖角 V · 开口向右",
+      "shortZh": "V向右"
+    },
+    "BH": {
+      "sym": ">",
+      "en": "Single V corner opening left",
+      "shortEn": "V-Lt",
+      "zh": "单尖角 V · 开口向左",
+      "shortZh": "V向左"
+    },
+    "BI": {
+      "sym": "⚡",
+      "en": "Double zigzag bend (Z / N / step)",
+      "shortEn": "Z/N",
+      "zh": "双折反弯 Z / N / 阶梯折",
+      "shortZh": "反弯ZN"
+    },
+    "BJ": {
+      "sym": "⊔",
+      "en": "Same-direction double bend (U / gate)",
+      "shortEn": "U-Frm",
+      "zh": "双折同向 U / 门框（三边直角未封）",
+      "shortZh": "U门框"
+    },
+    "BK": {
+      "sym": "∠",
+      "en": "Obtuse or slanted single bend",
+      "shortEn": "Obtuse",
+      "zh": "钝折或直斜拼接单折",
+      "shortZh": "钝斜折"
+    },
+    "BL": {
+      "sym": "〰",
+      "en": "3+ continuous zigzag / square wave",
+      "shortEn": "Zigzg",
+      "zh": "≥3 折连续锯齿/方波折线",
+      "shortZh": "锯齿波"
+    },
+    "BM": {
+      "sym": "∟̇",
+      "en": "Angle with detached dot",
+      "shortEn": "Ang+·",
+      "zh": "折角带离散附点",
+      "shortZh": "折+附点"
+    },
+    "CA": {
+      "sym": "(",
+      "en": "Standard single arc opening right",
+      "shortEn": "Arc→",
+      "zh": "标准单弧 · 开口向右",
+      "shortZh": "弧向右"
+    },
+    "CB": {
+      "sym": ")",
+      "en": "Standard single arc opening left",
+      "shortEn": "Arc←",
+      "zh": "标准单弧 · 开口向左",
+      "shortZh": "弧向左"
+    },
+    "CC": {
+      "sym": "∪",
+      "en": "Standard single arc opening up",
+      "shortEn": "Arc↑",
+      "zh": "标准单弧 · 开口向上",
+      "shortZh": "弧向上"
+    },
+    "CD": {
+      "sym": "∩",
+      "en": "Standard single arc opening down",
+      "shortEn": "Arc↓",
+      "zh": "标准单弧 · 开口向下",
+      "shortZh": "弧向下"
+    },
+    "CE": {
+      "sym": "⊂",
+      "en": "Deep near-closed arc opening right",
+      "shortEn": "Deep→",
+      "zh": "深卷/近闭弧 · 开口向右（豁口深窄、接近合环）",
+      "shortZh": "深弧右"
+    },
+    "CF": {
+      "sym": "⊃",
+      "en": "Deep near-closed arc opening left",
+      "shortEn": "Deep←",
+      "zh": "深卷/近闭弧 · 开口向左",
+      "shortZh": "深弧左"
+    },
+    "CG": {
+      "sym": "◡",
+      "en": "Deep near-closed arc opening up",
+      "shortEn": "Deep↑",
+      "zh": "深卷/近闭弧 · 开口向上",
+      "shortZh": "深弧上"
+    },
+    "CH": {
+      "sym": "◠",
+      "en": "Deep near-closed arc opening down",
+      "shortEn": "Deep↓",
+      "zh": "深卷/近闭弧 · 开口向下",
+      "shortZh": "深弧下"
+    },
+    "CI": {
+      "sym": "☪",
+      "en": "Narrow arc with end ornament",
+      "shortEn": "TipNar",
+      "zh": "单弧连体端饰·窄高或近方",
+      "shortZh": "端饰窄弧"
+    },
+    "CJ": {
+      "sym": "◡̇",
+      "en": "Wide arc with end ornament",
+      "shortEn": "TipWid",
+      "zh": "单弧连体端饰·扁宽",
+      "shortZh": "端饰扁弧"
+    },
+    "CK": {
+      "sym": "Ƈ",
+      "en": "Arc with attached fork or bar",
+      "shortEn": "ArcFrk",
+      "zh": "单弧带连体分叉或贯穿短笔",
+      "shortZh": "分叉穿弧"
+    },
+    "CL": {
+      "sym": "ċ",
+      "en": "Arc with top/bottom detached mark",
+      "shortEn": "ArcUD·",
+      "zh": "单弧带离散附画·上下为主",
+      "shortZh": "上下附弧"
+    },
+    "CM": {
+      "sym": "Ͼ",
+      "en": "Arc with side detached mark",
+      "shortEn": "ArcLR·",
+      "zh": "单弧带离散附画·左右或多方",
+      "shortZh": "左右附弧"
+    },
+    "DA": {
+      "sym": "◉",
+      "en": "Centered single hole",
+      "shortEn": "HoleC",
+      "zh": "单孔居中 · 近圆/标准体（孔位于整字中央）",
+      "shortZh": "孔居中"
+    },
+    "DB": {
+      "sym": "⚲",
+      "en": "Upper single hole",
+      "shortEn": "HoleU",
+      "zh": "单孔明显偏上（上方成孔、下方收拢或底弧）",
+      "shortZh": "孔偏上"
+    },
+    "DC": {
+      "sym": "⏀",
+      "en": "Lower single hole",
+      "shortEn": "HoleD",
+      "zh": "单孔明显偏下（下方成孔、上方顶弯）",
+      "shortZh": "孔偏下"
+    },
+    "DD": {
+      "sym": "◐",
+      "en": "Left-shifted single hole",
+      "shortEn": "HoleL",
+      "zh": "单孔明显偏左",
+      "shortZh": "孔偏左"
+    },
+    "DE": {
+      "sym": "◑",
+      "en": "Right-shifted single hole",
+      "shortEn": "HoleR",
+      "zh": "单孔明显偏右",
+      "shortZh": "孔偏右"
+    },
+    "DF": {
+      "sym": "⬬",
+      "en": "Wide horizontal single hole",
+      "shortEn": "HoleW",
+      "zh": "扁宽单孔（整体横向拉宽的紧凑单孔）",
+      "shortZh": "扁宽孔"
+    },
+    "DG": {
+      "sym": "⬭",
+      "en": "Tall vertical single hole",
+      "shortEn": "HoleT",
+      "zh": "纵长单孔（整体纵向拉高的紧凑单孔）",
+      "shortZh": "纵长孔"
+    },
+    "DH": {
+      "sym": "ℇ",
+      "en": "Single hole with gap or inner curl (e/ə style)",
+      "shortEn": "Gap○",
+      "zh": "单孔带短弧缺口或内折卷舌（如 e/ə 类内带横/螺旋收口）",
+      "shortZh": "孔缺卷"
+    },
+    "DI": {
+      "sym": "ỏ",
+      "en": "Compact single hole with detached mark",
+      "shortEn": "○+Dot",
+      "zh": "紧凑单孔带离散外附标",
+      "shortZh": "孔+附点"
+    },
+    "DJ": {
+      "sym": "⊙",
+      "en": "Centered single hole with side part",
+      "shortEn": "○+Prt",
+      "zh": "居中单孔带副件",
+      "shortZh": "单孔+件"
+    },
+    "DK": {
+      "sym": "▣",
+      "en": "Centered single hole with straight frame",
+      "shortEn": "SqHol",
+      "zh": "居中单孔直折外框",
+      "shortZh": "单孔直框"
+    },
+    "DL": {
+      "sym": "⊕",
+      "en": "Centered single hole with forked frame",
+      "shortEn": "○Frk",
+      "zh": "居中单孔带叉骨架",
+      "shortZh": "单孔叉骨"
+    },
+    "EA": {
+      "sym": "ஃ",
+      "en": "Three holes, compact square",
+      "shortEn": "3HSq",
+      "zh": "三孔方正紧凑",
+      "shortZh": "3孔方紧"
+    },
+    "EB": {
+      "sym": "⋮",
+      "en": "Three holes in a row or column",
+      "shortEn": "3HRow",
+      "zh": "恰好 3 孔 · 横排或纵排展开",
+      "shortZh": "排布3孔"
+    },
+    "EC": {
+      "sym": "☍",
+      "en": "Three holes with long tail or arm",
+      "shortEn": "3HTal",
+      "zh": "恰好 3 孔 · 带明显长尾或枝臂",
+      "shortZh": "3孔带尾"
+    },
+    "ED": {
+      "sym": "⊞",
+      "en": "Four holes, compact square",
+      "shortEn": "4HSq",
+      "zh": "四孔方正紧凑",
+      "shortZh": "4孔方紧"
+    },
+    "EE": {
+      "sym": "▦",
+      "en": "6–7 hole tall grid",
+      "shortEn": "6-7VT",
+      "zh": "六七孔纵方网格",
+      "shortZh": "6-7孔纵网"
+    },
+    "EF": {
+      "sym": "𝔻",
+      "en": "3–4 holes with parallel double lines",
+      "shortEn": "3-4Db",
+      "zh": "三四孔平行双线",
+      "shortZh": "3-4孔双线"
+    },
+    "EG": {
+      "sym": "※",
+      "en": "Multi-hole grid with detached dot",
+      "shortEn": "MH+·",
+      "zh": "多孔网带离散外附标",
+      "shortZh": "多孔+点"
+    },
+    "EH": {
+      "sym": "目",
+      "en": "Three holes, tall compact",
+      "shortEn": "3HTal",
+      "zh": "三孔纵长紧凑",
+      "shortZh": "3孔纵紧"
+    },
+    "EI": {
+      "sym": "罒",
+      "en": "Three holes, wide compact",
+      "shortEn": "3HWid",
+      "zh": "三孔宽扁紧凑",
+      "shortZh": "3孔宽扁"
+    },
+    "EJ": {
+      "sym": "品",
+      "en": "Three holes, multi-part",
+      "shortEn": "3HMul",
+      "zh": "三孔多部件",
+      "shortZh": "3孔多件"
+    },
+    "EK": {
+      "sym": "◫",
+      "en": "Four holes, tall compact",
+      "shortEn": "4HTal",
+      "zh": "四孔纵长紧凑",
+      "shortZh": "4孔纵紧"
+    },
+    "EL": {
+      "sym": "⊟",
+      "en": "Four holes, wide compact",
+      "shortEn": "4HWid",
+      "zh": "四孔宽扁紧凑",
+      "shortZh": "4孔宽扁"
+    },
+    "EM": {
+      "sym": "⊠",
+      "en": "Five holes, tall square",
+      "shortEn": "5HTal",
+      "zh": "五孔纵方紧凑",
+      "shortZh": "5孔纵方"
+    },
+    "EN": {
+      "sym": "⊡",
+      "en": "Five holes, wide compact",
+      "shortEn": "5HWid",
+      "zh": "五孔宽扁紧凑",
+      "shortZh": "5孔宽扁"
+    },
+    "EO": {
+      "sym": "❖",
+      "en": "4–5 holes, multi-part",
+      "shortEn": "4-5Ml",
+      "zh": "四五孔多部件",
+      "shortZh": "4-5孔多件"
+    },
+    "EP": {
+      "sym": "▤",
+      "en": "6–7 hole wide grid",
+      "shortEn": "6-7Wd",
+      "zh": "六七孔宽扁网格",
+      "shortZh": "6-7孔宽网"
+    },
+    "EQ": {
+      "sym": "▥",
+      "en": "8+ hole tall grid",
+      "shortEn": "8+VT",
+      "zh": "八孔+纵方网格",
+      "shortZh": "8孔+纵网"
+    },
+    "ER": {
+      "sym": "▦·",
+      "en": "Multi-hole with detached part",
+      "shortEn": "MH+Pt",
+      "zh": "多孔+带分离副件",
+      "shortZh": "多孔+副件"
+    },
+    "ES": {
+      "sym": "▧",
+      "en": "8+ hole wide grid",
+      "shortEn": "8+Wd",
+      "zh": "八孔+宽扁网格",
+      "shortZh": "8孔+宽网"
+    },
+    "ET": {
+      "sym": "╬",
+      "en": "5+ holes with parallel double lines",
+      "shortEn": "5+Db",
+      "zh": "五孔+平行双线",
+      "shortZh": "5孔+双线"
+    },
+    "FA": {
+      "sym": "Þ",
+      "en": "Left stem with upper-right loop",
+      "shortEn": "L+RU○",
+      "zh": "左直干 + 右上附圈",
+      "shortZh": "左干右上"
+    },
+    "FB": {
+      "sym": "þ",
+      "en": "Left stem with lower-right loop",
+      "shortEn": "L+RD○",
+      "zh": "左直干 + 右下附圈",
+      "shortZh": "左干右下"
+    },
+    "FC": {
+      "sym": "P",
+      "en": "Left stem with full/middle right loop",
+      "shortEn": "L+R½",
+      "zh": "左直干 + 右侧居中/整高半圈",
+      "shortZh": "左干整半"
+    },
+    "FD": {
+      "sym": "q",
+      "en": "Right stem with upper-left loop",
+      "shortEn": "R+LU○",
+      "zh": "右直干 + 左上附圈",
+      "shortZh": "右干左上"
+    },
+    "FE": {
+      "sym": "d",
+      "en": "Right stem with lower-left loop",
+      "shortEn": "R+LD○",
+      "zh": "右直干 + 左下附圈",
+      "shortZh": "右干左下"
+    },
+    "FF": {
+      "sym": "ɖ",
+      "en": "Right stem with full/middle left loop",
+      "shortEn": "R+L½",
+      "zh": "右直干 + 左侧居中附圈",
+      "shortZh": "右干整半"
+    },
+    "FG": {
+      "sym": "Φ",
+      "en": "Center stem piercing a circle/hole",
+      "shortEn": "Mid○",
+      "zh": "中直干贯通整圆/单孔",
+      "shortZh": "中干贯圆"
+    },
+    "FH": {
+      "sym": "Đ",
+      "en": "Stem + upper loop with cross bar",
+      "shortEn": "U○Bar",
+      "zh": "直干上圈横枝",
+      "shortZh": "上圈横枝"
+    },
+    "FI": {
+      "sym": "ᶈ",
+      "en": "Stem with loop and detached mark",
+      "shortEn": "St○+·",
+      "zh": "直干附圈带离散外附标",
+      "shortZh": "干圈+点"
+    },
+    "FJ": {
+      "sym": "├○",
+      "en": "Stem + mid loop with single bar",
+      "shortEn": "M○Bar",
+      "zh": "直干中圈单横枝",
+      "shortZh": "中圈横枝"
+    },
+    "FK": {
+      "sym": "þ─",
+      "en": "Stem + lower loop with cross bar",
+      "shortEn": "D○Bar",
+      "zh": "直干下圈横枝",
+      "shortZh": "下圈横枝"
+    },
+    "FL": {
+      "sym": "╞○",
+      "en": "Stem + mid loop with multiple branches",
+      "shortEn": "M○Frk",
+      "zh": "直干中圈多叉横枝",
+      "shortZh": "中圈多叉"
+    },
+    "FM": {
+      "sym": "Đ·",
+      "en": "Stem with loop, bar, and side part",
+      "shortEn": "L○+Pt",
+      "zh": "直干附圈横枝带副件",
+      "shortZh": "附圈带件"
+    },
+    "FN": {
+      "sym": "Þ+",
+      "en": "Right upper loop with multi-fork",
+      "shortEn": "R○UFr",
+      "zh": "右圈上多叉复合",
+      "shortZh": "右圈上叉"
+    },
+    "FO": {
+      "sym": "q+",
+      "en": "Left upper loop with multi-fork",
+      "shortEn": "L○UFr",
+      "zh": "左圈上多叉复合",
+      "shortZh": "左圈上叉"
+    },
+    "FP": {
+      "sym": "P·",
+      "en": "Right loop stem with side part",
+      "shortEn": "R○+Pt",
+      "zh": "右圈直干带副件",
+      "shortZh": "右圈+件"
+    },
+    "FQ": {
+      "sym": "q·",
+      "en": "Left loop stem with side part",
+      "shortEn": "L○+Pt",
+      "zh": "左圈直干带副件",
+      "shortZh": "左圈+件"
+    },
+    "FR": {
+      "sym": "ρ",
+      "en": "Right mid loop with curved stem",
+      "shortEn": "RMCrv",
+      "zh": "右中圈曲柔干",
+      "shortZh": "右中曲干"
+    },
+    "FS": {
+      "sym": "○│",
+      "en": "Left mid loop with straight stem",
+      "shortEn": "LMStr",
+      "zh": "左中圈刚直干",
+      "shortZh": "左中直干"
+    },
+    "FT": {
+      "sym": "þ+",
+      "en": "Right lower loop with multi-fork",
+      "shortEn": "R○DFr",
+      "zh": "右圈下多叉复合",
+      "shortZh": "右圈下叉"
+    },
+    "FU": {
+      "sym": "P+",
+      "en": "Right mid loop with multi-fork",
+      "shortEn": "R○MFr",
+      "zh": "右圈中多叉复合",
+      "shortZh": "右圈中叉"
+    },
+    "FV": {
+      "sym": "d+",
+      "en": "Left lower loop with multi-fork",
+      "shortEn": "L○DFr",
+      "zh": "左圈下多叉复合",
+      "shortZh": "左圈下叉"
+    },
+    "FW": {
+      "sym": "ɖ+",
+      "en": "Left mid loop with multi-fork",
+      "shortEn": "L○MFr",
+      "zh": "左圈中多叉复合",
+      "shortZh": "左圈中叉"
+    },
+    "GA": {
+      "sym": "S",
+      "en": "Vertical standard S-curve",
+      "shortEn": "S-Crv",
+      "zh": "竖向正 S 弯（无分叉反弯曲线）",
+      "shortZh": "正S弯"
+    },
+    "GB": {
+      "sym": "Ƨ",
+      "en": "Vertical reversed S / 2-shape",
+      "shortEn": "Rev-S",
+      "zh": "竖向反 S / 2 型弯",
+      "shortZh": "反S/2型"
+    },
+    "GC": {
+      "sym": "∼",
+      "en": "Single horizontal wave",
+      "shortEn": "1Wave",
+      "zh": "横向单波浪（一升一落波线）",
+      "shortZh": "单波浪"
+    },
+    "GD": {
+      "sym": "≋",
+      "en": "Multiple continuous waves (2+ crests)",
+      "shortEn": "MWave",
+      "zh": "连续多波浪（≥2 个波峰）",
+      "shortZh": "多波浪"
+    },
+    "GE": {
+      "sym": "@",
+      "en": "Spiral or deep single-stroke coil",
+      "shortEn": "Spirl",
+      "zh": "螺旋与单笔深回卷单线（向心单螺旋未封孔）",
+      "shortZh": "单螺旋"
+    },
+    "GF": {
+      "sym": "∫",
+      "en": "Diagonal curved stroke",
+      "shortEn": "SlCrv",
+      "zh": "斜向大曲度单弯曲线",
+      "shortZh": "斜单弯"
+    },
+    "GG": {
+      "sym": "ṩ",
+      "en": "S-curve or wave with detached mark",
+      "shortEn": "Wav+·",
+      "zh": "S 弯或波浪带离散附标",
+      "shortZh": "S波+点"
+    },
+    "HA": {
+      "sym": "r",
+      "en": "Left stem with upper-right hook",
+      "shortEn": "L+URH",
+      "zh": "左竖干 + 右上端出弧弯/小钩",
+      "shortZh": "左干上钩"
+    },
+    "HB": {
+      "sym": "h",
+      "en": "Tall curved stem hook",
+      "shortEn": "TCrvH",
+      "zh": "纵长曲弧直干钩",
+      "shortZh": "纵长曲钩"
+    },
+    "HC": {
+      "sym": "J",
+      "en": "Right stem with lower-left J-hook",
+      "shortEn": "R+DLH",
+      "zh": "右竖干 + 左下端出弧弯/J 钩",
+      "shortZh": "右干下钩"
+    },
+    "HD": {
+      "sym": "ɾ",
+      "en": "Right stem with upper/mid-left hook",
+      "shortEn": "R+ULH",
+      "zh": "右竖干 + 左上或中段弧钩",
+      "shortZh": "右干上钩"
+    },
+    "HE": {
+      "sym": "ʃ",
+      "en": "Vertical stem hooked on both ends",
+      "shortEn": "2EndH",
+      "zh": "单竖干上下两端均弯钩",
+      "shortZh": "双端弯钩"
+    },
+    "HF": {
+      "sym": "↴",
+      "en": "Horizontal/slanted bar with hanging hook",
+      "shortEn": "HBarH",
+      "zh": "横干/斜干在端头接下垂弧或弯钩",
+      "shortZh": "横干垂钩"
+    },
+    "HG": {
+      "sym": "m",
+      "en": "Wide horizontal row of arches (m-like)",
+      "shortEn": "ArchW",
+      "zh": "连拱横排·横幅明显长于高度",
+      "shortZh": "连拱横排"
+    },
+    "HH": {
+      "sym": "ŕ",
+      "en": "Stem hook with detached mark",
+      "shortEn": "Hk+·",
+      "zh": "直干弧钩带离散附标",
+      "shortZh": "干钩+点"
+    },
+    "HI": {
+      "sym": "⌈",
+      "en": "Tall rigid straight stem hook",
+      "shortEn": "TStrH",
+      "zh": "纵长刚直干钩",
+      "shortZh": "纵长直钩"
+    },
+    "HJ": {
+      "sym": "╭",
+      "en": "Square curved stem hook",
+      "shortEn": "SqCrH",
+      "zh": "方正曲弧直干钩",
+      "shortZh": "方正曲钩"
+    },
+    "HK": {
+      "sym": "┐",
+      "en": "Square rigid straight stem hook",
+      "shortEn": "SqStH",
+      "zh": "方正刚直干钩",
+      "shortZh": "方正直钩"
+    },
+    "HL": {
+      "sym": "╭─",
+      "en": "Wide flat stem arc hook",
+      "shortEn": "WdArH",
+      "zh": "宽扁直干弧钩",
+      "shortZh": "宽扁弧钩"
+    },
+    "HM": {
+      "sym": "r╯",
+      "en": "Tall double-fork curved hook",
+      "shortEn": "T2CrH",
+      "zh": "纵长双叉曲弧钩",
+      "shortZh": "纵双曲钩"
+    },
+    "HN": {
+      "sym": "┌┐",
+      "en": "Tall double-fork straight hook",
+      "shortEn": "T2StH",
+      "zh": "纵长双叉刚直钩",
+      "shortZh": "纵双直钩"
+    },
+    "HO": {
+      "sym": "├┐",
+      "en": "Square double-fork straight hook",
+      "shortEn": "S2StH",
+      "zh": "方正双叉直干钩",
+      "shortZh": "方双直钩"
+    },
+    "HP": {
+      "sym": "r+",
+      "en": "Triple-fork stem arc hook",
+      "shortEn": "3FrkH",
+      "zh": "三叉+直干弧钩",
+      "shortZh": "三叉+钩"
+    },
+    "HQ": {
+      "sym": "r·",
+      "en": "Stem hook with multiple parts",
+      "shortEn": "HkMul",
+      "zh": "直干弧钩多部件",
+      "shortZh": "弧钩多件"
+    },
+    "HR": {
+      "sym": "╥",
+      "en": "Wide double-fork straight hook",
+      "shortEn": "W2StH",
+      "zh": "宽扁双叉直干钩",
+      "shortZh": "宽双直钩"
+    },
+    "HS": {
+      "sym": "ɛ",
+      "en": "Tall vertical stacked arches",
+      "shortEn": "ArchT",
+      "zh": "连拱纵叠·纵向明显长于宽度",
+      "shortZh": "连拱纵叠"
+    },
+    "HT": {
+      "sym": "n",
+      "en": "Square arches with low fork (n-like)",
+      "shortEn": "ArchL",
+      "zh": "近方连拱·低分叉",
+      "shortZh": "方连拱低"
+    },
+    "HU": {
+      "sym": "ω",
+      "en": "Square arches with mid fork (ω-like)",
+      "shortEn": "ArchM",
+      "zh": "近方连拱·中腰分叉或多末端",
+      "shortZh": "方连拱腰"
+    },
+    "HV": {
+      "sym": "m·",
+      "en": "Arches with detached mark",
+      "shortEn": "Arc+·",
+      "zh": "连拱带离散附画",
+      "shortZh": "连拱+附"
+    },
+    "IA": {
+      "sym": "Y",
+      "en": "Curve forked at the top",
+      "shortEn": "Y-Up",
+      "zh": "曲主体上方明显二分叉",
+      "shortZh": "上二分叉"
+    },
+    "IB": {
+      "sym": "⅄",
+      "en": "Curve forked at the bottom",
+      "shortEn": "Y-Dn",
+      "zh": "曲主体下方明显二分叉",
+      "shortZh": "下二分叉"
+    },
+    "IC": {
+      "sym": "⋲",
+      "en": "Diagonal curve fork pointing left",
+      "shortEn": "Frk-L",
+      "zh": "左侧斜向伸出分叉曲线",
+      "shortZh": "左伸分叉"
+    },
+    "ID": {
+      "sym": "⋺",
+      "en": "Diagonal curve fork pointing right",
+      "shortEn": "Frk-R",
+      "zh": "右侧斜向伸出分叉曲线",
+      "shortZh": "右伸分叉"
+    },
+    "IE": {
+      "sym": "⋈",
+      "en": "Waist micro-cross or dual-curve fork",
+      "shortEn": "MidX",
+      "zh": "中腰微交叉或上下双曲分叉",
+      "shortZh": "中腰微交"
+    },
+    "IF": {
+      "sym": "ý",
+      "en": "Forked curve with detached mark",
+      "shortEn": "Frk+·",
+      "zh": "单叉曲线带离散外附标",
+      "shortZh": "曲叉+点"
+    },
+    "JA": {
+      "sym": "Q",
+      "en": "Single hole with downward tail (Q/R style)",
+      "shortEn": "○TailD",
+      "zh": "单孔 + 下伸明显尾/脚（如 Q R 系或下垂尾字母）",
+      "shortZh": "孔+下尾"
+    },
+    "JB": {
+      "sym": "b",
+      "en": "Single hole with tall upper arch/stem",
+      "shortEn": "○Crwn",
+      "zh": "单孔 + 上伸明显弯头/高冠",
+      "shortZh": "孔+上冠"
+    },
+    "JC": {
+      "sym": "ə",
+      "en": "Single hole with left tail",
+      "shortEn": "○TailL",
+      "zh": "单孔 + 向左伸尾/枝",
+      "shortZh": "孔+左尾"
+    },
+    "JD": {
+      "sym": "ɐ",
+      "en": "Single hole with right tail",
+      "shortEn": "○TailR",
+      "zh": "单孔 + 向右伸尾/臂",
+      "shortZh": "孔+右尾"
+    },
+    "JE": {
+      "sym": "g",
+      "en": "Single hole with curled hook or double tail",
+      "shortEn": "○Curl",
+      "zh": "单孔 + 向下弯卷回钩或双尾（如 g 类）",
+      "shortZh": "孔+卷钩"
+    },
+    "JF": {
+      "sym": "☧",
+      "en": "Single hole with multiple outer branches",
+      "shortEn": "○MFrk",
+      "zh": "单孔 + 多条外伸叉枝",
+      "shortZh": "孔+多叉"
+    },
+    "JG": {
+      "sym": "∝",
+      "en": "Single hole with wide side wing/tail",
+      "shortEn": "○Wing",
+      "zh": "单孔 + 侧翼伸展或扁宽带尾",
+      "shortZh": "孔+侧翼"
+    },
+    "JH": {
+      "sym": "ǫ",
+      "en": "Hole with tail and detached mark",
+      "shortEn": "○T+·",
+      "zh": "单孔带尾 + 离散外附标",
+      "shortZh": "孔尾+点"
+    },
+    "JI": {
+      "sym": "b·",
+      "en": "Upper-tail hole with side part",
+      "shortEn": "UT+Pt",
+      "zh": "上尾单孔带副件",
+      "shortZh": "上尾孔+件"
+    },
+    "JJ": {
+      "sym": "☧·",
+      "en": "4-tip form with side part",
+      "shortEn": "4T+Pt",
+      "zh": "无孔/四末梢带副件",
+      "shortZh": "4梢+副件"
+    },
+    "JK": {
+      "sym": "g+",
+      "en": "Tall multi-tip tail with hole",
+      "shortEn": "TMTal",
+      "zh": "纵长多末梢带尾孔",
+      "shortZh": "纵多梢尾"
+    },
+    "KA": {
+      "sym": "8",
+      "en": "Vertical double hole, curved/mixed",
+      "shortEn": "2HV",
+      "zh": "双孔竖叠曲混",
+      "shortZh": "双孔竖曲"
+    },
+    "KB": {
+      "sym": "∞",
+      "en": "Horizontal double hole, wide",
+      "shortEn": "2HH",
+      "zh": "双孔横并方扁",
+      "shortZh": "双孔横扁"
+    },
+    "KC": {
+      "sym": "%",
+      "en": "Diagonal double hole, square",
+      "shortEn": "2HDg",
+      "zh": "双孔斜排方正",
+      "shortZh": "双孔斜方"
+    },
+    "KD": {
+      "sym": "B",
+      "en": "Vertical stem carrying two loops (B-like)",
+      "shortEn": "B-2H",
+      "zh": "竖干一侧挂双闭孔",
+      "shortZh": "竖干双孔"
+    },
+    "KE": {
+      "sym": "⊖",
+      "en": "Outer closed frame split into two holes",
+      "shortEn": "Box2H",
+      "zh": "大闭环/外框内分隔出双孔",
+      "shortZh": "大框双孔"
+    },
+    "KF": {
+      "sym": "⚲",
+      "en": "Double hole with outer tail or branch",
+      "shortEn": "2HTal",
+      "zh": "双孔回环带明显外伸尾或枝",
+      "shortZh": "双孔带尾"
+    },
+    "KG": {
+      "sym": "‰",
+      "en": "Double hole with detached mark",
+      "shortEn": "2H+·",
+      "zh": "双孔回环带离散附标",
+      "shortZh": "双孔+点"
+    },
+    "KH": {
+      "sym": "日",
+      "en": "Vertical double hole, straight angles",
+      "shortEn": "2HVSq",
+      "zh": "双孔竖叠直折",
+      "shortZh": "双孔竖折"
+    },
+    "KI": {
+      "sym": "吕",
+      "en": "Vertical double hole, non-tall",
+      "shortEn": "2HVF",
+      "zh": "双孔竖叠非纵长",
+      "shortZh": "双孔竖扁"
+    },
+    "KJ": {
+      "sym": "8·",
+      "en": "Vertical double hole, multi-part",
+      "shortEn": "2HVM",
+      "zh": "双孔竖叠多部件",
+      "shortZh": "双孔竖多"
+    },
+    "KK": {
+      "sym": "◫",
+      "en": "Horizontal double hole, straight angles",
+      "shortEn": "2HHSq",
+      "zh": "双孔横并直折",
+      "shortZh": "双孔横折"
+    },
+    "KL": {
+      "sym": "▯▯",
+      "en": "Horizontal double hole, tall",
+      "shortEn": "2HHT",
+      "zh": "双孔横并纵长",
+      "shortZh": "双孔横纵"
+    },
+    "KM": {
+      "sym": "∞·",
+      "en": "Horizontal double hole, multi-part",
+      "shortEn": "2HHM",
+      "zh": "双孔横并多部件",
+      "shortZh": "双孔横多"
+    },
+    "KN": {
+      "sym": "⚯",
+      "en": "Diagonal double hole, elongated",
+      "shortEn": "2HDgL",
+      "zh": "双孔斜排长宽",
+      "shortZh": "双孔斜长"
+    },
+    "KO": {
+      "sym": "%·",
+      "en": "Diagonal double hole, multi-part",
+      "shortEn": "2HDgM",
+      "zh": "双孔斜排多部件",
+      "shortZh": "双孔斜多"
+    },
+    "LA": {
+      "sym": "△",
+      "en": "Triangle pointing up",
+      "shortEn": "Tri↑",
+      "zh": "三角 · 顶尖向上（底平顶尖的空/实三角）",
+      "shortZh": "尖向上"
+    },
+    "LB": {
+      "sym": "▽",
+      "en": "Triangle pointing down",
+      "shortEn": "Tri↓",
+      "zh": "三角 · 顶尖向下（顶平底尖的空/实三角）",
+      "shortZh": "尖向下"
+    },
+    "LC": {
+      "sym": "◁",
+      "en": "Triangle pointing left",
+      "shortEn": "Tri←",
+      "zh": "三角 · 顶尖向左（空/实左指三角，含 🭮）",
+      "shortZh": "尖向左"
+    },
+    "LD": {
+      "sym": "▷",
+      "en": "Triangle pointing right",
+      "shortEn": "Tri→",
+      "zh": "三角 · 顶尖向右（空/实右指三角）",
+      "shortZh": "尖向右"
+    },
+    "LE": {
+      "sym": "□",
+      "en": "Square or near-square box/block",
+      "shortEn": "Sq",
+      "zh": "近正方形（四直角近等边闭框或实块）",
+      "shortZh": "近正方"
+    },
+    "LF": {
+      "sym": "▯",
+      "en": "Tall vertical rectangle",
+      "shortEn": "RectT",
+      "zh": "竖长矩形（四直角明显竖长闭框或实块）",
+      "shortZh": "竖长矩"
+    },
+    "LG": {
+      "sym": "▬",
+      "en": "Wide horizontal rectangle / bar",
+      "shortEn": "RectW",
+      "zh": "扁宽矩形/粗条（四直角明显扁宽闭框或实块）",
+      "shortZh": "扁宽矩"
+    },
+    "LH": {
+      "sym": "◇",
+      "en": "Diamond (rhombus)",
+      "shortEn": "Dmnd",
+      "zh": "菱形（四尖角对称菱形，空/实一体）",
+      "shortZh": "菱形"
+    },
+    "LI": {
+      "sym": "▱",
+      "en": "Parallelogram or trapezoid",
+      "shortEn": "Para",
+      "zh": "斜平行四边形或梯形（倾斜四边/上短下长等）",
+      "shortZh": "平行梯"
+    },
+    "LJ": {
+      "sym": "⬠",
+      "en": "Pentagon, hexagon, octagon, or higher",
+      "shortEn": "5+Gon",
+      "zh": "五边及以上正/凸多边形（5/6/8 边形等）",
+      "shortZh": "五+边形"
+    },
+    "LK": {
+      "sym": "☆",
+      "en": "Concave polygon or straight-edged star",
+      "shortEn": "Star",
+      "zh": "凹多边形与直边星形（含星角或内凹直边多边形）",
+      "shortZh": "凹/星形"
+    },
+    "LL": {
+      "sym": "◩",
+      "en": "Half-filled polygon",
+      "shortEn": "HalfP",
+      "zh": "半实半空多边形（斜分或平分一半实心）",
+      "shortZh": "半实半空"
+    },
+    "LM": {
+      "sym": "⍋",
+      "en": "Box/diamond with handle or legs",
+      "shortEn": "Ply+L",
+      "zh": "非三角闭孔多边形·方框或菱框外带柄脚",
+      "shortZh": "方菱+柄脚"
+    },
+    "LN": {
+      "sym": "⊡",
+      "en": "Polygon with detached dot/mark",
+      "shortEn": "Ply+·",
+      "zh": "多边形带外附点/离散附标",
+      "shortZh": "多边+点"
+    },
+    "LO": {
+      "sym": "⧉",
+      "en": "Joined double polygons or stepped tiles",
+      "shortEn": "JoinP",
+      "zh": "相贴合双多边形/阶梯拼块",
+      "shortZh": "贴合拼块"
+    },
+    "LP": {
+      "sym": "A",
+      "en": "Upward triangle hole with two legs (A-like)",
+      "shortEn": "A-Frm",
+      "zh": "上尖三角孔带双脚·A 型",
+      "shortZh": "三角双脚A"
+    },
+    "LQ": {
+      "sym": "⊔·",
+      "en": "Open or solid straight outline with leg/notch",
+      "shortEn": "OPExt",
+      "zh": "开口或实心直边轮廓·外伸脚、尾或缺口",
+      "shortZh": "直边外伸"
+    },
+    "LR": {
+      "sym": "◿",
+      "en": "Slanted, inverted, or asymmetric triangle",
+      "shortEn": "TriSl",
+      "zh": "三角闭孔·斜置、倒置或非双脚外伸",
+      "shortZh": "斜倒三角"
+    },
+    "LS": {
+      "sym": "⊞",
+      "en": "Complex straight frame with holes/branches",
+      "shortEn": "CmBx",
+      "zh": "复杂直边框形·多孔、斜框或复杂折边外枝",
+      "shortZh": "繁直边框"
+    },
+    "MA": {
+      "sym": "‖",
+      "en": "Two unlinked parallel vertical stems",
+      "shortEn": "‖Par",
+      "zh": "平行无连接双竖干",
+      "shortZh": "双竖平行"
+    },
+    "MB": {
+      "sym": "H",
+      "en": "Two vertical stems with cross bridge (H)",
+      "shortEn": "H-Br",
+      "zh": "双竖干 + 横向连桥（工/H/门架）",
+      "shortZh": "双竖横桥"
+    },
+    "MC": {
+      "sym": "N",
+      "en": "Two vertical stems with diagonal link (N/И)",
+      "shortEn": "N-Dg",
+      "zh": "双竖干 + 斜线连接（N/И/斜门架）",
+      "shortZh": "双竖斜连"
+    },
+    "MD": {
+      "sym": "⊔",
+      "en": "Two vertical stems with bottom/open bar",
+      "shortEn": "U-Br",
+      "zh": "双竖干 + 底部/双横架但未封孔",
+      "shortZh": "双竖底架"
+    },
+    "ME": {
+      "sym": "⦀",
+      "en": "Three or more vertical stems / fence",
+      "shortEn": "3+Bar",
+      "zh": "3 条及以上多竖干/栅栏",
+      "shortZh": "3竖+栅"
+    },
+    "MF": {
+      "sym": "Ĥ",
+      "en": "Multiple stems with detached mark or hook",
+      "shortEn": "Stm+·",
+      "zh": "多竖干带离散附标或外伸小钩",
+      "shortZh": "多竖+饰"
+    },
+    "NA": {
+      "sym": "├",
+      "en": "Left stem with 1 right horizontal branch",
+      "shortEn": "L+1Br",
+      "zh": "左干 + 向右伸出 1 条横枝",
+      "shortZh": "左干1枝"
+    },
+    "NB": {
+      "sym": "┤",
+      "en": "Right stem with 1 left horizontal branch",
+      "shortEn": "R+1Br",
+      "zh": "右干 + 向左伸出 1 条横枝",
+      "shortZh": "右干1枝"
+    },
+    "NC": {
+      "sym": "E",
+      "en": "Left stem with 2+ right branches (E/F/comb)",
+      "shortEn": "E-Cmb",
+      "zh": "左干 + 向右伸出 2 条以上横枝（E/F/梳齿）",
+      "shortZh": "左干2枝+"
+    },
+    "ND": {
+      "sym": "Ǝ",
+      "en": "Right stem with 2+ left branches",
+      "shortEn": "Ǝ-Cmb",
+      "zh": "右干 + 向左伸出 2 条以上横枝",
+      "shortZh": "右干2枝+"
+    },
+    "NE": {
+      "sym": "┼",
+      "en": "Center stem/axis with side branches",
+      "shortEn": "MidBr",
+      "zh": "中竖干/中横轴两侧挂单横枝",
+      "shortZh": "中干挂枝"
+    },
+    "NF": {
+      "sym": "Є",
+      "en": "Curved back with side horizontal branch",
+      "shortEn": "ArcBr",
+      "zh": "弧背干 + 向内/侧伸出横枝",
+      "shortZh": "弧背伸枝"
+    },
+    "NG": {
+      "sym": "Ễ",
+      "en": "Comb branches with detached mark",
+      "shortEn": "Cmb+·",
+      "zh": "横枝梳齿带离散附标",
+      "shortZh": "梳齿+点"
+    },
+    "NH": {
+      "sym": "├·",
+      "en": "Right branches with side part",
+      "shortEn": "RBrPt",
+      "zh": "右出横枝带副件",
+      "shortZh": "右横枝+件"
+    },
+    "NI": {
+      "sym": "┤·",
+      "en": "Left branches with side part",
+      "shortEn": "LBrPt",
+      "zh": "左出横枝带副件",
+      "shortZh": "左横枝+件"
+    },
+    "NJ": {
+      "sym": "╠",
+      "en": "Right multi-fork branches",
+      "shortEn": "RBrMk",
+      "zh": "右出横枝多叉",
+      "shortZh": "右横枝多叉"
+    },
+    "NK": {
+      "sym": "╣",
+      "en": "Left multi-fork branches",
+      "shortEn": "LBrMk",
+      "zh": "左出横枝多叉",
+      "shortZh": "左横枝多叉"
+    },
+    "OA": {
+      "sym": "+",
+      "en": "Orthogonal cross (+, 4 arms)",
+      "shortEn": "Cross",
+      "zh": "正交十字（4 臂，横竖十字）",
+      "shortZh": "正交十字"
+    },
+    "OB": {
+      "sym": "×",
+      "en": "Diagonal X cross (4 arms)",
+      "shortEn": "X-Crs",
+      "zh": "斜向 X 交叉（4 臂，两斜线相交）",
+      "shortZh": "斜X交叉"
+    },
+    "OC": {
+      "sym": "⛛",
+      "en": "Three-arm radial fork",
+      "shortEn": "3-Ray",
+      "zh": "三臂辐射星叉（中心向外张开 3 路臂，无单侧纵干）",
+      "shortZh": "3臂星叉"
+    },
+    "OD": {
+      "sym": "✶",
+      "en": "5–6 arm star burst",
+      "shortEn": "5-6Ry",
+      "zh": "5–6 臂星芒放射",
+      "shortZh": "5-6星芒"
+    },
+    "OE": {
+      "sym": "✺",
+      "en": "8+ arm dense radial burst",
+      "shortEn": "8+Ray",
+      "zh": "8 臂及以上密集全向放射",
+      "shortZh": "8臂+放射"
+    },
+    "OF": {
+      "sym": "❖",
+      "en": "Radial cross with tips, petals, or center dot",
+      "shortEn": "OrnX",
+      "zh": "带端饰/膨胀瓣或中心带点的十字放射",
+      "shortZh": "端饰辐射"
+    },
+    "PA": {
+      "sym": "→",
+      "en": "Single straight orthogonal arrow (D: W/A/S/D)",
+      "shortEn": "→Str",
+      "zh": "单直箭 · 正交四向（方向交 D 位 W/A/S/D）",
+      "shortZh": "正交直箭"
+    },
+    "PB": {
+      "sym": "↗",
+      "en": "Single straight diagonal arrow (D: J/K/N/M)",
+      "shortEn": "↗Dia",
+      "zh": "单直箭 · 斜向四向（方向交 D 位 J/K/N/M，拦截 🡕）",
+      "shortZh": "斜向直箭"
+    },
+    "PC": {
+      "sym": "↔",
+      "en": "Two-way straight arrow",
+      "shortEn": "↔2Way",
+      "zh": "双向直箭（单线）",
+      "shortZh": "双向直箭"
+    },
+    "PD": {
+      "sym": "⇨",
+      "en": "Hollow, double-line, or thick wide arrow",
+      "shortEn": "⇨Bold",
+      "zh": "空心/双线/粗描边宽箭（拦截 ➲）",
+      "shortZh": "空粗宽箭"
+    },
+    "PE": {
+      "sym": "↳",
+      "en": "Right-angle bent arrow",
+      "shortEn": "↳Bent",
+      "zh": "直角折箭（干与箭头呈直转折）",
+      "shortZh": "直角折箭"
+    },
+    "PF": {
+      "sym": "↷",
+      "en": "Curved, U-turn, or circular arrow",
+      "shortEn": "↷Curv",
+      "zh": "弧弯与回旋箭（弯干、U 型回转或闭环箭头）",
+      "shortZh": "弧弯回旋"
+    },
+    "PG": {
+      "sym": "⇉",
+      "en": "Parallel or multi-direction arrows",
+      "shortEn": "⇉Para",
+      "zh": "成对平行箭与多向复合箭（双箭同向或反向并行）",
+      "shortZh": "平行多箭"
+    },
+    "PH": {
+      "sym": "↦",
+      "en": "Barred, dotted, or solid-head arrow",
+      "shortEn": "↦BarT",
+      "zh": "带尾杠/带点/双头箭头与实心三角尖簇箭（拦截 ⮞）",
+      "shortZh": "带杠实尖"
+    },
+    "QA": {
+      "sym": "─",
+      "en": "Single horizontal line or dash",
+      "shortEn": "─Horz",
+      "zh": "水平单一横线（短横/连字符/长横线）",
+      "shortZh": "水平横线"
+    },
+    "QB": {
+      "sym": "│",
+      "en": "Single vertical line or bar",
+      "shortEn": "│Vert",
+      "zh": "竖直单一竖线（竖线/l/I 极简竖）",
+      "shortZh": "竖直单线"
+    },
+    "QC": {
+      "sym": "╱",
+      "en": "Single right-leaning slash (/)",
+      "shortEn": "╱SlR",
+      "zh": "右倾单斜线（左下到右上 /）",
+      "shortZh": "右倾斜线"
+    },
+    "QD": {
+      "sym": "╲",
+      "en": "Single left-leaning backslash (\\)",
+      "shortEn": "╲SlL",
+      "zh": "左倾单斜线（左上到右下 \\）",
+      "shortZh": "左倾斜线"
+    },
+    "QE": {
+      "sym": "·",
+      "en": "Isolated single dot or short tick",
+      "shortEn": "·Dot",
+      "zh": "孤立单点/短撇（单个圆点或实心极小块）",
+      "shortZh": "孤立单点"
+    },
+    "QF": {
+      "sym": "¨",
+      "en": "Minimal pair of two dots",
+      "shortEn": "¨2Dot",
+      "zh": "极简双点/双短撇（两颗独立小点，区别于 ≥3 件的 V）",
+      "shortZh": "极简双点"
+    },
+    "QG": {
+      "sym": "┈",
+      "en": "Dashed or serifed single line",
+      "shortEn": "┈Dash",
+      "zh": "虚断/带端饰单线（断续单线、加短衬端竖横）",
+      "shortZh": "虚断/衬"
+    },
+    "QH": {
+      "sym": "‖",
+      "en": "Twin thin vertical bars",
+      "shortEn": "‖Thin",
+      "zh": "竖直双件细条",
+      "shortZh": "竖直双细"
+    },
+    "QI": {
+      "sym": "∫",
+      "en": "Slightly curved vertical line",
+      "shortEn": "∫SlVr",
+      "zh": "微弯竖直细线",
+      "shortZh": "微弯竖细"
+    },
+    "RA": {
+      "sym": "T",
+      "en": "Top bar with tall single vertical stem",
+      "shortEn": "T-1V",
+      "zh": "贯通顶线纵长单叉",
+      "shortZh": "顶线纵单叉"
+    },
+    "RB": {
+      "sym": "π",
+      "en": "Top bar with two or more vertical stems",
+      "shortEn": "π-2V",
+      "zh": "贯通顶线 + 双竖或多竖垂落",
+      "shortZh": "顶线+双竖"
+    },
+    "RC": {
+      "sym": "τ",
+      "en": "Top bar with single lower arc/curl",
+      "shortEn": "τ-Arc",
+      "zh": "贯通顶线 + 单弧/卷曲下方笔画",
+      "shortZh": "顶线+单弧"
+    },
+    "RD": {
+      "sym": "क",
+      "en": "Top bar with single hole and 3-fork",
+      "shortEn": "T○3F",
+      "zh": "贯通顶线单孔三叉",
+      "shortZh": "顶线孔三叉"
+    },
+    "RE": {
+      "sym": "ऋ",
+      "en": "Top bar with complex lower strokes",
+      "shortEn": "T+Cmp",
+      "zh": "贯通顶线 + 下方多笔交错/繁复垂画",
+      "shortZh": "顶线+繁笔"
+    },
+    "RF": {
+      "sym": "Ť",
+      "en": "Top bar with upper dot or mark",
+      "shortEn": "T+Top",
+      "zh": "贯通顶线上方再加顶饰、圆点或元音弧",
+      "shortZh": "顶线+顶饰"
+    },
+    "RG": {
+      "sym": "⊤",
+      "en": "Top bar with square single stem",
+      "shortEn": "T-Sq",
+      "zh": "贯通顶线方宽单叉",
+      "shortZh": "顶线方单叉"
+    },
+    "RH": {
+      "sym": "╦",
+      "en": "Top bar with double+ forks",
+      "shortEn": "T-2F",
+      "zh": "贯通顶线双叉+",
+      "shortZh": "顶线双叉+"
+    },
+    "RI": {
+      "sym": "T·",
+      "en": "Top bar with multiple parts",
+      "shortEn": "T+Prt",
+      "zh": "贯通顶线多部件",
+      "shortZh": "顶线多部件"
+    },
+    "RJ": {
+      "sym": "┬○",
+      "en": "Top bar with non-square single hole",
+      "shortEn": "T○NB",
+      "zh": "贯通顶线非方单孔",
+      "shortZh": "顶线非方孔"
+    },
+    "RK": {
+      "sym": "┬⊕",
+      "en": "Top bar with single hole and 4+ forks",
+      "shortEn": "T○4F",
+      "zh": "贯通顶线单孔四叉+",
+      "shortZh": "顶线孔四叉"
+    },
+    "RL": {
+      "sym": "┬日",
+      "en": "Top bar with double hole, square",
+      "shortEn": "T2HSq",
+      "zh": "贯通顶线双孔+方正",
+      "shortZh": "顶线双孔方"
+    },
+    "RM": {
+      "sym": "┬∞",
+      "en": "Top bar with double hole, non-square",
+      "shortEn": "T2HNB",
+      "zh": "贯通顶线双孔+非方",
+      "shortZh": "顶线双孔偏"
+    },
+    "SA": {
+      "sym": "‖",
+      "en": "Left/right simple bars or columns",
+      "shortEn": "‖Col",
+      "zh": "左右分离双简线或柱状件",
+      "shortZh": "左右简柱"
+    },
+    "SB": {
+      "sym": "()",
+      "en": "Symmetric left/right arcs or brackets",
+      "shortEn": "()Sym",
+      "zh": "左右对称开闭弧或双括号",
+      "shortZh": "左右对称"
+    },
+    "SC": {
+      "sym": "▯▯",
+      "en": "Balanced left/right angular parts",
+      "shortEn": "▯▯Eq",
+      "zh": "左右均衡直折双件",
+      "shortZh": "左右直折双"
+    },
+    "SD": {
+      "sym": "▫□",
+      "en": "Small left + large right",
+      "shortEn": "▫□",
+      "zh": "左小右大分离组合（左边为小点/短附符）",
+      "shortZh": "左小右大"
+    },
+    "SE": {
+      "sym": "□▫",
+      "en": "Large left + small right",
+      "shortEn": "□▫",
+      "zh": "左大右小分离组合（右边为小点/短附符）",
+      "shortZh": "左大右小"
+    },
+    "SF": {
+      "sym": "┌·",
+      "en": "Angular half-enclosure with 2 parts",
+      "shortEn": "┌·2",
+      "zh": "直折半包围双件",
+      "shortZh": "直折半包双"
+    },
+    "SG": {
+      "sym": ")(",
+      "en": "Balanced left/right curved-mixed parts",
+      "shortEn": ")(Cv",
+      "zh": "左右均衡曲混双件",
+      "shortZh": "左右曲混双"
+    },
+    "SH": {
+      "sym": "╭·",
+      "en": "Tall curved half-enclosure, 2 parts",
+      "shortEn": "╭·T2",
+      "zh": "纵长曲弧半包围双件",
+      "shortZh": "纵曲弧半包"
+    },
+    "SI": {
+      "sym": "⊂·",
+      "en": "Wide curved half-enclosure, 2 parts",
+      "shortEn": "⊂·W2",
+      "zh": "方宽曲弧半包围双件",
+      "shortZh": "方曲弧半包"
+    },
+    "SJ": {
+      "sym": "┌:",
+      "en": "Angular half-enclosure, multi-part",
+      "shortEn": "┌:M",
+      "zh": "直折半包围多件",
+      "shortZh": "直折半包多"
+    },
+    "SK": {
+      "sym": "╭:",
+      "en": "Tall curved half-enclosure, multi-part",
+      "shortEn": "╭:TM",
+      "zh": "纵长曲弧半包围多件",
+      "shortZh": "纵弧半包多"
+    },
+    "SL": {
+      "sym": "⊂:",
+      "en": "Wide curved half-enclosure, multi-part",
+      "shortEn": "⊂:WM",
+      "zh": "方宽曲弧半包围多件",
+      "shortZh": "方弧半包多"
+    },
+    "SM": {
+      "sym": "▣",
+      "en": "Single-hole square enclosing 1 part",
+      "shortEn": "▣1In",
+      "zh": "单孔方折包单件",
+      "shortZh": "单孔方包单"
+    },
+    "SN": {
+      "sym": "◉",
+      "en": "Single-hole round enclosing 1 part",
+      "shortEn": "◉1In",
+      "zh": "单孔圆曲包单件",
+      "shortZh": "单孔圆包单"
+    },
+    "SO": {
+      "sym": "回",
+      "en": "Single-hole square enclosing multi-parts",
+      "shortEn": "⊡MIn",
+      "zh": "单孔方折包多件",
+      "shortZh": "单孔方包多"
+    },
+    "SP": {
+      "sym": "◎",
+      "en": "Single-hole round enclosing multi-parts",
+      "shortEn": "◎MIn",
+      "zh": "单孔圆曲包多件",
+      "shortZh": "单孔圆包多"
+    },
+    "SQ": {
+      "sym": "◫·",
+      "en": "Double hole enclosing 2 parts",
+      "shortEn": "◫·2",
+      "zh": "双孔包双件",
+      "shortZh": "双孔包双件"
+    },
+    "SR": {
+      "sym": "日·",
+      "en": "Tall double hole enclosing multi-parts",
+      "shortEn": "⊟·TM",
+      "zh": "双孔纵长包多件",
+      "shortZh": "双孔纵包多"
+    },
+    "SS": {
+      "sym": "∞:",
+      "en": "Wide double hole enclosing multi-parts",
+      "shortEn": "∞:WM",
+      "zh": "双孔方宽包多件",
+      "shortZh": "双孔方包多"
+    },
+    "ST": {
+      "sym": "目·",
+      "en": "Three-hole compound enclosure",
+      "shortEn": "⫼·3H",
+      "zh": "三孔复合包内件",
+      "shortZh": "3孔复合包"
+    },
+    "SU": {
+      "sym": "田·",
+      "en": "Four-hole compound enclosure",
+      "shortEn": "⊞·4H",
+      "zh": "四孔复合包内件",
+      "shortZh": "4孔复合包"
+    },
+    "SV": {
+      "sym": "▦·",
+      "en": "5+ hole complex enclosure",
+      "shortEn": "▦·5+",
+      "zh": "五孔+繁复包内件",
+      "shortZh": "5孔+繁包内"
+    },
+    "TA": {
+      "sym": "i",
+      "en": "Main body with single top dot/mark",
+      "shortEn": "i-Top",
+      "zh": "主体 + 正上方单一小点或短附标（Ť、i 次/主路径）",
+      "shortZh": "正上单点"
+    },
+    "TB": {
+      "sym": "ç",
+      "en": "Main body with single bottom dot/mark",
+      "shortEn": "ç-Bot",
+      "zh": "主体 + 正下方单一小点或短撇",
+      "shortZh": "正下单点"
+    },
+    "TC": {
+      "sym": "ộ",
+      "en": "Main body with top and bottom dots",
+      "shortEn": "ộ-TB",
+      "zh": "主体 + 上下双分离小附标（ộ 次路径）",
+      "shortZh": "上下双点"
+    },
+    "TD": {
+      "sym": "ŕ",
+      "en": "Main body with off-center upper mark",
+      "shortEn": "ŕ-USh",
+      "zh": "主体 + 左上或右上偏位附标",
+      "shortZh": "上偏附标"
+    },
+    "TE": {
+      "sym": "ų",
+      "en": "Main body with off-center lower mark",
+      "shortEn": "ų-DSh",
+      "zh": "主体 + 左下或右下偏位附标",
+      "shortZh": "下偏附标"
+    },
+    "TF": {
+      "sym": "ت",
+      "en": "Main body with 2+ detached dots",
+      "shortEn": "2+Dot",
+      "zh": "主体 + ≥2 颗离散小点群（如阿拉伯多点字母）",
+      "shortZh": "2+离散点"
+    },
+    "UA": {
+      "sym": "═",
+      "en": "Two stacked horizontal bars",
+      "shortEn": "═Bar",
+      "zh": "上下双横直条",
+      "shortZh": "上下双横条"
+    },
+    "UB": {
+      "sym": "≈",
+      "en": "Two balanced stacked arcs",
+      "shortEn": "≈Arc",
+      "zh": "上下均衡曲弧双件",
+      "shortZh": "上下曲弧双"
+    },
+    "UC": {
+      "sym": "÷",
+      "en": "Top/bottom containing circles or dots",
+      "shortEn": "÷Rnd",
+      "zh": "上下含闭圆/多边形或对称点阵组合",
+      "shortZh": "上下含圆"
+    },
+    "UD": {
+      "sym": "☰",
+      "en": "Two complex stacked parts",
+      "shortEn": "☰Cmp",
+      "zh": "上下两独立件均呈复杂多笔",
+      "shortZh": "上下繁多"
+    },
+    "UE": {
+      "sym": "⋍",
+      "en": "Two flat curved stacked parts",
+      "shortEn": "⋍FlC",
+      "zh": "上下双扁曲件",
+      "shortZh": "上下双扁曲"
+    },
+    "UF": {
+      "sym": "┴",
+      "en": "Small top over large bottom",
+      "shortEn": "┴SmU",
+      "zh": "上小下大双件",
+      "shortZh": "上小下大"
+    },
+    "UG": {
+      "sym": "┬",
+      "en": "Large top over small bottom",
+      "shortEn": "┬LgU",
+      "zh": "上大下小双件",
+      "shortZh": "上大下小"
+    },
+    "UH": {
+      "sym": "⊟",
+      "en": "Balanced angular stacked pair",
+      "shortEn": "⊟Sq2",
+      "zh": "上下均衡直折双件",
+      "shortZh": "上下直折双"
+    },
+    "UI": {
+      "sym": "≡",
+      "en": "Three or more stacked parts",
+      "shortEn": "≡3+",
+      "zh": "上下三件+叠排",
+      "shortZh": "上下3件+叠"
+    },
+    "VA": {
+      "sym": "|||",
+      "en": "Horizontal row of 3 straight parts",
+      "shortEn": "|||H3",
+      "zh": "横排三直折件",
+      "shortZh": "横排3直折"
+    },
+    "VB": {
+      "sym": "⋮",
+      "en": "Vertical stack of 3 curved/dot parts",
+      "shortEn": "⋮V3C",
+      "zh": "竖排三曲点件",
+      "shortZh": "竖排3曲点"
+    },
+    "VC": {
+      "sym": "⋰",
+      "en": "Diagonal scattered 3+ parts",
+      "shortEn": "⋰Dg3",
+      "zh": "斜向排布 3+ 散件（% 的 D3 次路径）",
+      "shortZh": "斜排3+散"
+    },
+    "VD": {
+      "sym": "∴",
+      "en": "Three scattered dots/pieces",
+      "shortEn": "∴3Dt",
+      "zh": "三件散点块",
+      "shortZh": "3件散点块"
+    },
+    "VE": {
+      "sym": "⠿",
+      "en": "Regular grid or Braille dot matrix (4+)",
+      "shortEn": "⠿Brll",
+      "zh": "规则矩阵或盲文点阵（≥4 格阵列感）",
+      "shortZh": "矩阵盲文"
+    },
+    "VF": {
+      "sym": "⁙",
+      "en": "Five scattered dots",
+      "shortEn": "⁙5Dt",
+      "zh": "五件散点阵",
+      "shortZh": "5件散点阵"
+    },
+    "VG": {
+      "sym": "⋯·",
+      "en": "Horizontal row of 4+ parts",
+      "shortEn": "⋯H4+",
+      "zh": "横排四件+",
+      "shortZh": "横排4件+"
+    },
+    "VH": {
+      "sym": "⋯",
+      "en": "Horizontal row of 3 curved/dot parts",
+      "shortEn": "⋯H3C",
+      "zh": "横排三曲点件",
+      "shortZh": "横排3曲点"
+    },
+    "VI": {
+      "sym": "≣",
+      "en": "Vertical stack of 4+ parts",
+      "shortEn": "≣V4+",
+      "zh": "竖排四件+",
+      "shortZh": "竖排4件+"
+    },
+    "VJ": {
+      "sym": "☰",
+      "en": "Vertical stack of 3 straight bars",
+      "shortEn": "☰V3B",
+      "zh": "竖排三直条件",
+      "shortZh": "竖排3直条"
+    },
+    "VK": {
+      "sym": "⚍",
+      "en": "Three scattered line segments",
+      "shortEn": "⚍3Ln",
+      "zh": "三件散线段",
+      "shortZh": "3件散线段"
+    },
+    "VL": {
+      "sym": "∴+",
+      "en": "Three scattered parts with crosses",
+      "shortEn": "∴+X3",
+      "zh": "三件带叉散件",
+      "shortZh": "3件带叉散"
+    },
+    "VM": {
+      "sym": "∷",
+      "en": "Four scattered dots/pieces",
+      "shortEn": "∷4Dt",
+      "zh": "四件散点块",
+      "shortZh": "4件散点块"
+    },
+    "VN": {
+      "sym": "☰·",
+      "en": "Four scattered line segments",
+      "shortEn": "☰·4L",
+      "zh": "四件散线段",
+      "shortZh": "4件散线段"
+    },
+    "VO": {
+      "sym": "∷+",
+      "en": "Four scattered parts with crosses",
+      "shortEn": "∷+X4",
+      "zh": "四件带叉散件",
+      "shortZh": "4件带叉散"
+    },
+    "VP": {
+      "sym": "⁙+",
+      "en": "Five line segments or crossed parts",
+      "shortEn": "⁙+5L",
+      "zh": "五件线段或带叉群",
+      "shortZh": "5件线段群"
+    },
+    "VQ": {
+      "sym": "⁘",
+      "en": "Six tall scattered dots",
+      "shortEn": "⁘6VT",
+      "zh": "六件纵长散点阵",
+      "shortZh": "6件纵点阵"
+    },
+    "VR": {
+      "sym": "⡯",
+      "en": "Six wide dots or line segments",
+      "shortEn": "⡯6Wd",
+      "zh": "六件方宽或线段群",
+      "shortZh": "6件方宽群"
+    },
+    "VS": {
+      "sym": "※",
+      "en": "Seven or more dense scattered parts",
+      "shortEn": "※7+",
+      "zh": "七件+密集散件群",
+      "shortZh": "7件+密集散"
+    },
+    "WA": {
+      "sym": "ⓐ",
+      "en": "Circled single char/letter/digit",
+      "shortEn": "ⓐChr",
+      "zh": "圆框内包单个简单字符/字母/数字",
+      "shortZh": "圆框单字"
+    },
+    "WB": {
+      "sym": "㉆",
+      "en": "Circled multi-char or complex glyph",
+      "shortEn": "㉆Mul",
+      "zh": "圆框内包多字或繁复汉字/图标",
+      "shortZh": "圆框繁字"
+    },
+    "WC": {
+      "sym": "🄰",
+      "en": "Boxed single char/letter/digit",
+      "shortEn": "🄰Chr",
+      "zh": "方框内包单个简单字符/字母/数字",
+      "shortZh": "方框单字"
+    },
+    "WD": {
+      "sym": "回",
+      "en": "Box with 2–3 inner parts",
+      "shortEn": "⊡2-3",
+      "zh": "方框单孔双三内件",
+      "shortZh": "方框孔2-3"
+    },
+    "WE": {
+      "sym": "◈",
+      "en": "Diamond/triangle/polygon framing a char",
+      "shortEn": "◈Dia",
+      "zh": "菱形/三角/多边形外框包字符",
+      "shortZh": "菱角包字"
+    },
+    "WF": {
+      "sym": "⑴",
+      "en": "Parenthesized or bracketed char",
+      "shortEn": "⑴Prn",
+      "zh": "圆括号/方括号外包字符（可视作框式包夹的规范归口）",
+      "shortZh": "括号包字"
+    },
+    "WG": {
+      "sym": "▣",
+      "en": "Box with 4+ inner parts",
+      "shortEn": "▣4+",
+      "zh": "方框单孔四件+内件",
+      "shortZh": "方框孔4+"
+    },
+    "WH": {
+      "sym": "田",
+      "en": "Multi-hole box framing inner parts",
+      "shortEn": "⊞MHB",
+      "zh": "方框多孔复合内件",
+      "shortZh": "方框多孔内"
+    },
+    "WI": {
+      "sym": "㊽",
+      "en": "Multi-hole circle framing inner parts",
+      "shortEn": "㊽MHC",
+      "zh": "圆框多孔复合内件",
+      "shortZh": "圆框多孔内"
+    },
+    "XA": {
+      "sym": "⊙",
+      "en": "Circle containing dot or inner circle",
+      "shortEn": "⊙Dot",
+      "zh": "圆框内含点或同心小圆",
+      "shortZh": "圆内含点"
+    },
+    "XB": {
+      "sym": "⊖",
+      "en": "Circle containing line(s)",
+      "shortEn": "⊖Lin",
+      "zh": "圆框内含单线或平行线（横/竖/斜）",
+      "shortZh": "圆内含线"
+    },
+    "XC": {
+      "sym": "⊕",
+      "en": "Circle containing cross, X, or star",
+      "shortEn": "⊕Crs",
+      "zh": "圆框内含十字、叉或星芒放射（典型“外圆+内放射”）",
+      "shortZh": "圆内十字"
+    },
+    "XD": {
+      "sym": "⟐",
+      "en": "Circle containing triangle/square/arrow",
+      "shortEn": "⟐Ang",
+      "zh": "圆框内含三角/小方/折角或箭头",
+      "shortZh": "圆内角箭"
+    },
+    "XE": {
+      "sym": "▣",
+      "en": "Square containing dot or small core",
+      "shortEn": "▣Dot",
+      "zh": "方框内含点或小方/小圆芯",
+      "shortZh": "方内含点"
+    },
+    "XF": {
+      "sym": "⊟",
+      "en": "Square containing line(s) or grid",
+      "shortEn": "⊟Lin",
+      "zh": "方框内含单线、斜线或平行格",
+      "shortZh": "方内含线"
+    },
+    "XG": {
+      "sym": "⊞",
+      "en": "Square containing cross, X, or star",
+      "shortEn": "⊞Crs",
+      "zh": "方框内含十字、叉或星放射",
+      "shortZh": "方内十字"
+    },
+    "XH": {
+      "sym": "⧄",
+      "en": "Square containing triangle or diagonals",
+      "shortEn": "⧄Ang",
+      "zh": "方框内含三角、对角块或多简单几何件",
+      "shortZh": "方内角斜"
+    },
+    "XI": {
+      "sym": "◈",
+      "en": "Diamond/triangle containing dot/line/cross",
+      "shortEn": "◈Dmd",
+      "zh": "菱/三角外框内含点、线或简单十字",
+      "shortZh": "菱内点线"
+    },
+    "YA": {
+      "sym": "⏣",
+      "en": "Square complex curve, top-heavy",
+      "shortEn": "Sq·Up",
+      "zh": "近方整字（高宽接近） · 偏上重",
+      "shortZh": "方·上重"
+    },
+    "YB": {
+      "sym": "⏢",
+      "en": "Square complex curve, bottom-heavy",
+      "shortEn": "Sq·Dn",
+      "zh": "近方整字（高宽接近） · 偏下重",
+      "shortZh": "方·下重"
+    },
+    "YC": {
+      "sym": "⊑",
+      "en": "Square complex curve, left-heavy",
+      "shortEn": "Sq·Lt",
+      "zh": "近方整字（高宽接近） · 偏左重/口",
+      "shortZh": "方·左重"
+    },
+    "YD": {
+      "sym": "⊒",
+      "en": "Square complex curve, right-heavy",
+      "shortEn": "Sq·Rt",
+      "zh": "近方整字（高宽接近） · 偏右重/口",
+      "shortZh": "方·右重"
+    },
+    "YE": {
+      "sym": "⌘",
+      "en": "Square complex curve, balanced",
+      "shortEn": "Sq·Eq",
+      "zh": "近方整字（高宽接近） · 均衡密集",
+      "shortZh": "方·均衡"
+    },
+    "YF": {
+      "sym": "⟑",
+      "en": "Tall complex curve, top-heavy",
+      "shortEn": "Tl·Up",
+      "zh": "纵长整字（高明显大于宽） · 偏上重",
+      "shortZh": "长·上重"
+    },
+    "YG": {
+      "sym": "⟇",
+      "en": "Tall complex curve, bottom-heavy",
+      "shortEn": "Tl·Dn",
+      "zh": "纵长整字（高明显大于宽） · 偏下重",
+      "shortZh": "长·下重"
+    },
+    "YH": {
+      "sym": "⋖",
+      "en": "Tall complex curve, left-heavy",
+      "shortEn": "Tl·Lt",
+      "zh": "纵长整字（高明显大于宽） · 偏左重/口",
+      "shortZh": "长·左重"
+    },
+    "YI": {
+      "sym": "⋗",
+      "en": "Tall complex curve, right-heavy",
+      "shortEn": "Tl·Rt",
+      "zh": "纵长整字（高明显大于宽） · 偏右重/口",
+      "shortZh": "长·右重"
+    },
+    "YJ": {
+      "sym": "⍿",
+      "en": "Tall complex curve, balanced",
+      "shortEn": "Tl·Eq",
+      "zh": "纵长整字（高明显大于宽） · 均衡密集",
+      "shortZh": "长·均衡"
+    },
+    "YK": {
+      "sym": "⏠",
+      "en": "Wide complex curve, top-heavy",
+      "shortEn": "Wd·Up",
+      "zh": "扁宽整字（宽明显大于高） · 偏上重",
+      "shortZh": "宽·上重"
+    },
+    "YL": {
+      "sym": "⏡",
+      "en": "Wide complex curve, bottom-heavy",
+      "shortEn": "Wd·Dn",
+      "zh": "扁宽整字（宽明显大于高） · 偏下重",
+      "shortZh": "宽·下重"
+    },
+    "YM": {
+      "sym": "⋳",
+      "en": "Wide complex curve, left-heavy",
+      "shortEn": "Wd·Lt",
+      "zh": "扁宽整字（宽明显大于高） · 偏左重/口",
+      "shortZh": "宽·左重"
+    },
+    "YN": {
+      "sym": "⋻",
+      "en": "Wide complex curve, right-heavy",
+      "shortEn": "Wd·Rt",
+      "zh": "扁宽整字（宽明显大于高） · 偏右重/口",
+      "shortZh": "宽·右重"
+    },
+    "YO": {
+      "sym": "≋",
+      "en": "Wide complex curve, balanced",
+      "shortEn": "Wd·Eq",
+      "zh": "扁宽整字（宽明显大于高） · 均衡密集",
+      "shortZh": "宽·均衡"
+    },
+    "YP": {
+      "sym": "ỹ",
+      "en": "Complex holeless curve with detached mark",
+      "shortEn": "Cm+·",
+      "zh": "繁复无孔曲线 + 离散附标",
+      "shortZh": "繁曲+点"
+    },
+    "YQ": {
+      "sym": "⚡",
+      "en": "Square holeless zigzag curve",
+      "shortEn": "SqZig",
+      "zh": "方正无孔曲折",
+      "shortZh": "方无孔曲折"
+    },
+    "YR": {
+      "sym": "※",
+      "en": "Square multi-fork complex curve",
+      "shortEn": "SqFrk",
+      "zh": "方正多叉繁复曲线",
+      "shortZh": "方多叉繁曲"
+    },
+    "YS": {
+      "sym": "⌘·",
+      "en": "Square complex multi-part glyph",
+      "shortEn": "SqMul",
+      "zh": "方正繁复多部件",
+      "shortZh": "方繁多部件"
+    },
+    "YT": {
+      "sym": "∫·",
+      "en": "Tall forkless bent curve",
+      "shortEn": "TlBnd",
+      "zh": "纵长无叉折弯曲线",
+      "shortZh": "纵无叉折弯"
+    },
+    "YU": {
+      "sym": "⅄·",
+      "en": "Tall forked curved glyph",
+      "shortEn": "TlFrk",
+      "zh": "纵长带叉曲弧曲线",
+      "shortZh": "纵带叉曲弧"
+    },
+    "YV": {
+      "sym": "Ψ",
+      "en": "Tall 3+ fork straight curve",
+      "shortEn": "Tl3Fr",
+      "zh": "纵长三叉+刚直曲线",
+      "shortZh": "纵三叉+直"
+    },
+    "YW": {
+      "sym": "║·",
+      "en": "Tall complex multi-part glyph",
+      "shortEn": "TlMul",
+      "zh": "纵长繁复多部件",
+      "shortZh": "纵繁多部件"
+    },
+    "YX": {
+      "sym": "∿·",
+      "en": "Wide multi-fork complex curve",
+      "shortEn": "WdFrk",
+      "zh": "宽扁多叉繁复曲线",
+      "shortZh": "宽多叉繁曲"
+    },
+    "YY": {
+      "sym": "≋·",
+      "en": "Wide complex multi-part glyph",
+      "shortEn": "WdMul",
+      "zh": "宽扁繁复多部件",
+      "shortZh": "宽繁多部件"
+    },
+    "ZA": {
+      "sym": "∅",
+      "en": "No locked or rendered glyph source",
+      "shortEn": "NoImg",
+      "zh": "无可用锁定/渲染图源",
+      "shortZh": "无图源"
+    },
+    "ZB": {
+      "sym": "?",
+      "en": "Rule threshold conflict / undecided",
+      "shortEn": "Confl",
+      "zh": "三阈值剧烈冲突或规则暂无法判定",
+      "shortZh": "三阈值冲突"
+    }
+  },
+  "D": {
+    "A": {
+      "sym": "←",
+      "en": "Left",
+      "shortEn": "Left",
+      "zh": "正左",
+      "shortZh": "正左"
+    },
+    "B": {
+      "sym": "●",
+      "en": "Solid / filled (regular)",
+      "shortEn": "Solid",
+      "zh": "实心常规",
+      "shortZh": "实常规"
+    },
+    "C": {
+      "sym": "◦",
+      "en": "Hollow (small)",
+      "shortEn": "HolSm",
+      "zh": "空心小巧",
+      "shortZh": "空小巧"
+    },
+    "D": {
+      "sym": "→",
+      "en": "Right",
+      "shortEn": "Right",
+      "zh": "正右",
+      "shortZh": "正右"
+    },
+    "E": {
+      "sym": "◎",
+      "en": "Double-line hollow",
+      "shortEn": "2Line",
+      "zh": "双线空心",
+      "shortZh": "双线空"
+    },
+    "F": {
+      "sym": "◇",
+      "en": "Regular / neutral",
+      "shortEn": "Reg",
+      "zh": "常规",
+      "shortZh": "常规"
+    },
+    "G": {
+      "sym": "❖",
+      "en": "Biaxially symmetric",
+      "shortEn": "2Axis",
+      "zh": "双轴对称",
+      "shortZh": "双对称"
+    },
+    "H": {
+      "sym": "○",
+      "en": "Hollow (regular)",
+      "shortEn": "Hol",
+      "zh": "空心常规",
+      "shortZh": "空常规"
+    },
+    "I": {
+      "sym": "◌",
+      "en": "Dashed / dotted",
+      "shortEn": "Dash",
+      "zh": "虚线",
+      "shortZh": "虚线"
+    },
+    "J": {
+      "sym": "↖",
+      "en": "Upper-left",
+      "shortEn": "UL",
+      "zh": "左上",
+      "shortZh": "左上"
+    },
+    "K": {
+      "sym": "↗",
+      "en": "Upper-right",
+      "shortEn": "UR",
+      "zh": "右上",
+      "shortZh": "右上"
+    },
+    "L": {
+      "sym": "◫",
+      "en": "Left-right symmetric",
+      "shortEn": "L/RSy",
+      "zh": "左右对称",
+      "shortZh": "左右称"
+    },
+    "M": {
+      "sym": "↘",
+      "en": "Lower-right",
+      "shortEn": "DR",
+      "zh": "右下",
+      "shortZh": "右下"
+    },
+    "N": {
+      "sym": "↙",
+      "en": "Lower-left",
+      "shortEn": "DL",
+      "zh": "左下",
+      "shortZh": "左下"
+    },
+    "P": {
+      "sym": "•",
+      "en": "Solid (small)",
+      "shortEn": "SolSm",
+      "zh": "实心小巧",
+      "shortZh": "实小巧"
+    },
+    "Q": {
+      "sym": "∷",
+      "en": "Four or more parts",
+      "shortEn": "4+Prt",
+      "zh": "四件及以上",
+      "shortZh": "四件+"
+    },
+    "R": {
+      "sym": "↻",
+      "en": "Rotationally symmetric",
+      "shortEn": "RotSy",
+      "zh": "旋转对称",
+      "shortZh": "旋对称"
+    },
+    "S": {
+      "sym": "↓",
+      "en": "Down",
+      "shortEn": "Down",
+      "zh": "正下",
+      "shortZh": "正下"
+    },
+    "T": {
+      "sym": "⟋",
+      "en": "Tilted / slanted",
+      "shortEn": "Tilt",
+      "zh": "斜倾",
+      "shortZh": "斜倾"
+    },
+    "U": {
+      "sym": "⬓",
+      "en": "Top-bottom symmetric",
+      "shortEn": "U/DSy",
+      "zh": "上下对称",
+      "shortZh": "上下称"
+    },
+    "V": {
+      "sym": "∶",
+      "en": "Two parts",
+      "shortEn": "2Prt",
+      "zh": "两件",
+      "shortZh": "两件"
+    },
+    "W": {
+      "sym": "↑",
+      "en": "Up",
+      "shortEn": "Up",
+      "zh": "正上",
+      "shortZh": "正上"
+    },
+    "X": {
+      "sym": "∴",
+      "en": "Three parts",
+      "shortEn": "3Prt",
+      "zh": "三件",
+      "shortZh": "三件"
+    },
+    "Y": {
+      "sym": "◯",
+      "en": "Frozen O-class anchor",
+      "shortEn": "O-Anc",
+      "zh": "冻结 O 类",
+      "shortZh": "冻结O"
+    },
+    "Z": {
+      "sym": "∅",
+      "en": "Missing evidence",
+      "shortEn": "Unk",
+      "zh": "缺证",
+      "shortZh": "缺证"
+    }
+  },
+  "T": {
+    "A": {
+      "sym": "🏃",
+      "en": "People & actions",
+      "shortEn": "Action",
+      "zh": "人动作",
+      "shortZh": "人动作"
+    },
+    "B": {
+      "sym": "🧝",
+      "en": "People & deities",
+      "shortEn": "Figure",
+      "zh": "人神形",
+      "shortZh": "人神形"
+    },
+    "C": {
+      "sym": "✋",
+      "en": "Body parts",
+      "shortEn": "Body",
+      "zh": "身体",
+      "shortZh": "身体"
+    },
+    "D": {
+      "sym": "🐾",
+      "en": "Animals",
+      "shortEn": "Animal",
+      "zh": "动物",
+      "shortZh": "动物"
+    },
+    "E": {
+      "sym": "🐦",
+      "en": "Birds",
+      "shortEn": "Bird",
+      "zh": "鸟类",
+      "shortZh": "鸟类"
+    },
+    "F": {
+      "sym": "🐟",
+      "en": "Fish",
+      "shortEn": "Fish",
+      "zh": "鱼类",
+      "shortZh": "鱼类"
+    },
+    "G": {
+      "sym": "🐝",
+      "en": "Insects",
+      "shortEn": "Insect",
+      "zh": "昆虫",
+      "shortZh": "昆虫"
+    },
+    "H": {
+      "sym": "🦴",
+      "en": "Animal parts",
+      "shortEn": "Part",
+      "zh": "动部位",
+      "shortZh": "动部位"
+    },
+    "I": {
+      "sym": "🌿",
+      "en": "Plants",
+      "shortEn": "Plant",
+      "zh": "植物",
+      "shortZh": "植物"
+    },
+    "J": {
+      "sym": "🔧",
+      "en": "Tools & objects",
+      "shortEn": "Tool",
+      "zh": "工具物",
+      "shortZh": "工具物"
+    },
+    "K": {
+      "sym": "🍵",
+      "en": "Food & drink",
+      "shortEn": "Food",
+      "zh": "饮食",
+      "shortZh": "饮食"
+    },
+    "L": {
+      "sym": "🏠",
+      "en": "Buildings",
+      "shortEn": "Build",
+      "zh": "建筑",
+      "shortZh": "建筑"
+    },
+    "M": {
+      "sym": "🚗",
+      "en": "Vehicles & transport",
+      "shortEn": "Trans",
+      "zh": "交通",
+      "shortZh": "交通"
+    },
+    "N": {
+      "sym": "🚀",
+      "en": "Rockets & tech",
+      "shortEn": "Space",
+      "zh": "火箭物",
+      "shortZh": "火箭物"
+    },
+    "O": {
+      "sym": "🗿",
+      "en": "Unclassified pictograms",
+      "shortEn": "Misc?",
+      "zh": "待辨象",
+      "shortZh": "待辨象"
+    },
+    "P": {
+      "sym": "🎮",
+      "en": "UI & game icons",
+      "shortEn": "UI/Gam",
+      "zh": "界面戏",
+      "shortZh": "界面戏"
+    },
+    "Q": {
+      "sym": "⚠",
+      "en": "Badges & warnings",
+      "shortEn": "Badge",
+      "zh": "徽标",
+      "shortZh": "徽标"
+    },
+    "R": {
+      "sym": "🔤",
+      "en": "Letter & symbol badges",
+      "shortEn": "Label",
+      "zh": "字符标",
+      "shortZh": "字符标"
+    },
+    "S": {
+      "sym": "♠",
+      "en": "Cards & chess",
+      "shortEn": "Card",
+      "zh": "棋牌",
+      "shortZh": "棋牌"
+    },
+    "T": {
+      "sym": "♈",
+      "en": "Zodiac & astrology",
+      "shortEn": "Zodiac",
+      "zh": "星座",
+      "shortZh": "星座"
+    },
+    "U": {
+      "sym": "☀",
+      "en": "Nature & weather",
+      "shortEn": "Nature",
+      "zh": "自然象",
+      "shortZh": "自然象"
+    },
+    "V": {
+      "sym": "☺",
+      "en": "Faces & florals",
+      "shortEn": "Face",
+      "zh": "脸花饰",
+      "shortZh": "脸花饰"
+    },
+    "W": {
+      "sym": "🧩",
+      "en": "Puzzle & mosaic tiles",
+      "shortEn": "Tile",
+      "zh": "拼块",
+      "shortZh": "拼块"
+    },
+    "X": {
+      "sym": "❄",
+      "en": "Ornaments & snowflakes",
+      "shortEn": "Ornmt",
+      "zh": "装饰",
+      "shortZh": "装饰"
+    }
+  },
+  "X": {
+    "A": {
+      "sym": "◌̂",
+      "en": "Combining mark above",
+      "shortEn": "Above",
+      "zh": "上附标",
+      "shortZh": "上附标"
+    },
+    "B": {
+      "sym": "◌̤",
+      "en": "Combining mark below",
+      "shortEn": "Below",
+      "zh": "下附标",
+      "shortZh": "下附标"
+    },
+    "C": {
+      "sym": "◌̵",
+      "en": "Center short overlay/strike",
+      "shortEn": "MidOv",
+      "zh": "居中短穿附标",
+      "shortZh": "居中短穿"
+    },
+    "D": {
+      "sym": "◌⃤",
+      "en": "Compound / wide enclosing mark",
+      "shortEn": "Wrap",
+      "zh": "复合/宽跨附标",
+      "shortZh": "宽跨包"
+    },
+    "O": {
+      "sym": "◌̸",
+      "en": "Tall overlay/enclosure",
+      "shortEn": "TallO",
+      "zh": "高跨穿罩附标",
+      "shortZh": "高跨穿罩"
+    },
+    "Q": {
+      "sym": "◌̲",
+      "en": "Wide mark below",
+      "shortEn": "BotWd",
+      "zh": "宽展下附标",
+      "shortZh": "宽展下标"
+    },
+    "T": {
+      "sym": "◌̅",
+      "en": "Wide mark above",
+      "shortEn": "TopWd",
+      "zh": "宽展上附标",
+      "shortZh": "宽展上标"
+    },
+    "U": {
+      "sym": "◌̣",
+      "en": "Compact mark below",
+      "shortEn": "BotSm",
+      "zh": "紧凑下附标",
+      "shortZh": "紧凑下标"
+    },
+    "W": {
+      "sym": "◌́",
+      "en": "Compact mark above",
+      "shortEn": "TopSm",
+      "zh": "紧凑上附标",
+      "shortZh": "紧凑上标"
+    },
+    "X": {
+      "sym": "◌⃞",
+      "en": "Wide enclosing mark",
+      "shortEn": "WideE",
+      "zh": "宽跨包络附标",
+      "shortZh": "宽跨包络"
+    },
+    "Z": {
+      "sym": "∅",
+      "en": "No image / pending check",
+      "shortEn": "NoImg",
+      "zh": "无图待核",
+      "shortZh": "无图待核"
+    }
+  },
+  "Z": {
+    "A": {
+      "rep": "日",
+      "en": "Sun/Eye/Self",
+      "zh": "日目白自",
+      "roots": [
+        "日",
+        "曰",
+        "目",
+        "白",
+        "自",
+        "首",
+        "鼻",
+        "艮",
+        "臣",
+        "頁",
+        "页",
+        "見",
+        "见",
+        "且"
+      ]
+    },
+    "B": {
+      "rep": "月",
+      "en": "Meat/Moon/Bone",
+      "zh": "肉月骨角",
+      "roots": [
+        "月",
+        "肉",
+        "骨",
+        "角",
+        "夕",
+        "歹",
+        "鱼",
+        "魚",
+        "色",
+        "肖"
+      ]
+    },
+    "C": {
+      "rep": "金",
+      "en": "Metal/Jade/Shell",
+      "zh": "金玉贝",
+      "roots": [
+        "金",
+        "钅",
+        "釒",
+        "玉",
+        "王",
+        "貝",
+        "贝",
+        "缶",
+        "皿",
+        "血",
+        "酉",
+        "豆",
+        "鬲",
+        "鼎"
+      ]
+    },
+    "D": {
+      "rep": "木",
+      "en": "Wood/Branch",
+      "zh": "木与枝干",
+      "roots": [
+        "木",
+        "未",
+        "末",
+        "本",
+        "朿",
+        "耒",
+        "束"
+      ]
+    },
+    "E": {
+      "rep": "水",
+      "en": "Water/Ice/Rain",
+      "zh": "水冰雨川",
+      "roots": [
+        "水",
+        "氵",
+        "氺",
+        "冫",
+        "巛",
+        "川",
+        "雨",
+        "气",
+        "風",
+        "风"
+      ]
+    },
+    "F": {
+      "rep": "火",
+      "en": "Fire/Black/Red",
+      "zh": "火灬黑赤",
+      "roots": [
+        "火",
+        "灬",
+        "黑",
+        "赤",
+        "光"
+      ]
+    },
+    "G": {
+      "rep": "土",
+      "en": "Earth/Stone/Hill",
+      "zh": "土石丘",
+      "roots": [
+        "土",
+        "士",
+        "石",
+        "里",
+        "高",
+        "黃",
+        "黄",
+        "面",
+        "瓦"
+      ]
+    },
+    "H": {
+      "rep": "禾",
+      "en": "Grain/Bamboo/Claw",
+      "zh": "禾竹爪毛",
+      "roots": [
+        "禾",
+        "竹",
+        "米",
+        "釆",
+        "爪",
+        "爫",
+        "毛",
+        "彡",
+        "斤",
+        "香",
+        "麥",
+        "麦",
+        "黍",
+        "瓜",
+        "丿",
+        "髟",
+        "𠂉",
+        "⺮"
+      ]
+    },
+    "I": {
+      "rep": "戈",
+      "en": "Spear/Bug/Ghost",
+      "zh": "戈矛厶虫",
+      "roots": [
+        "戈",
+        "弋",
+        "矛",
+        "厶",
+        "虫",
+        "禸",
+        "鬼",
+        "龍",
+        "龙"
+      ]
+    },
+    "J": {
+      "rep": "十",
+      "en": "Cross/Work/Old",
+      "zh": "十工干交叉",
+      "roots": [
+        "十",
+        "干",
+        "工",
+        "廾",
+        "卅",
+        "爻",
+        "父",
+        "井",
+        "丰",
+        "耂",
+        "老",
+        "支",
+        "攴",
+        "攵",
+        "斗"
+      ]
+    },
+    "K": {
+      "rep": "大",
+      "en": "Big/Dog/Cow/Horse",
+      "zh": "大天夭犬",
+      "roots": [
+        "大",
+        "天",
+        "夭",
+        "夫",
+        "太",
+        "矢",
+        "犬",
+        "犭",
+        "牛",
+        "牜",
+        "羊",
+        "豕",
+        "豸",
+        "鹿",
+        "馬",
+        "马",
+        "鼠",
+        "尢",
+        "无"
+      ]
+    },
+    "L": {
+      "rep": "中",
+      "en": "Vert/Knife/Cloth",
+      "zh": "中竖刀巾",
+      "roots": [
+        "丨",
+        "中",
+        "巾",
+        "片",
+        "爿",
+        "丬",
+        "刀",
+        "刂",
+        "力",
+        "聿",
+        "肀",
+        "隶",
+        "長",
+        "长",
+        "韋",
+        "韦",
+        "革",
+        "乍",
+        "𠂈"
+      ]
+    },
+    "M": {
+      "rep": "一",
+      "en": "Horz/One/Frame",
+      "zh": "横线与横架",
+      "roots": [
+        "一",
+        "二",
+        "三",
+        "丌",
+        "兀",
+        "而",
+        "牙",
+        "亞",
+        "亚",
+        "丙",
+        "不",
+        "丁",
+        "七",
+        "寸"
+      ]
+    },
+    "N": {
+      "rep": "弓",
+      "en": "Bow/Hook/Child",
+      "zh": "弓折钩子",
+      "roots": [
+        "乙",
+        "亅",
+        "弓",
+        "己",
+        "已",
+        "巳",
+        "巴",
+        "乃",
+        "了",
+        "子",
+        "孑",
+        "孓",
+        "予",
+        "几",
+        "九",
+        "匕",
+        "比",
+        "彐",
+        "氏",
+        "凡",
+        "包",
+        "𠃊",
+        "㇇",
+        "𡿨",
+        "𠃓"
+      ]
+    },
+    "O": {
+      "rep": "人",
+      "en": "Person/Enter/Eight",
+      "zh": "人入八儿",
+      "roots": [
+        "人",
+        "亻",
+        "入",
+        "八",
+        "儿",
+        "身",
+        "欠",
+        "令"
+      ]
+    },
+    "P": {
+      "rep": "心",
+      "en": "Heart/Small/Dot",
+      "zh": "心小示点",
+      "roots": [
+        "心",
+        "忄",
+        "㣺",
+        "小",
+        "⺌",
+        "⺍",
+        "示",
+        "礻",
+        "甘",
+        "忝",
+        "丶",
+        "𣥂"
+      ]
+    },
+    "Q": {
+      "rep": "手",
+      "en": "Hand/Again",
+      "zh": "手扌又",
+      "roots": [
+        "手",
+        "扌",
+        "又",
+        "殳",
+        "爭",
+        "争"
+      ]
+    },
+    "R": {
+      "rep": "口",
+      "en": "Mouth/Box",
+      "zh": "口与口框",
+      "roots": [
+        "口",
+        "囗",
+        "可",
+        "古",
+        "舌",
+        "占",
+        "合",
+        "各",
+        "台",
+        "召",
+        "句",
+        "吾",
+        "咅",
+        "谷",
+        "𫩏"
+      ]
+    },
+    "S": {
+      "rep": "尸",
+      "en": "Cliff/Door/Roof",
+      "zh": "尸户厂广",
+      "roots": [
+        "尸",
+        "戶",
+        "户",
+        "厂",
+        "广",
+        "疒",
+        "虍",
+        "尺",
+        "辰",
+        "皮",
+        "𠃜"
+      ]
+    },
+    "T": {
+      "rep": "艹",
+      "en": "Grass/Plant",
+      "zh": "草叶繁枝",
+      "roots": [
+        "艸",
+        "艹",
+        "卄",
+        "屮",
+        "生",
+        "青",
+        "靑",
+        "韭",
+        "龷"
+      ]
+    },
+    "U": {
+      "rep": "山",
+      "en": "Mountain/Stop",
+      "zh": "山出凵止",
+      "roots": [
+        "山",
+        "凵",
+        "出",
+        "止",
+        "齒",
+        "齿",
+        "臼",
+        "齊",
+        "齐",
+        "屯",
+        "屰",
+        "凹",
+        "凸"
+      ]
+    },
+    "V": {
+      "rep": "女",
+      "en": "Woman/Silk/Cloth",
+      "zh": "女丝衣",
+      "roots": [
+        "女",
+        "毋",
+        "母",
+        "糸",
+        "糹",
+        "纟",
+        "幺",
+        "玄",
+        "衣",
+        "衤",
+        "麻",
+        "黹",
+        "乐",
+        "𧘇"
+      ]
+    },
+    "W": {
+      "rep": "田",
+      "en": "Field/Net/Cart",
+      "zh": "田网用车",
+      "roots": [
+        "田",
+        "甲",
+        "申",
+        "由",
+        "电",
+        "用",
+        "网",
+        "罒",
+        "車",
+        "车",
+        "舟",
+        "黽",
+        "黾",
+        "龜",
+        "龟",
+        "曲",
+        "鹵",
+        "甫",
+        "果"
+      ]
+    },
+    "X": {
+      "rep": "足",
+      "en": "Foot/Walk/Hill",
+      "zh": "足走辶阜",
+      "roots": [
+        "足",
+        "𧾷",
+        "疋",
+        "走",
+        "辵",
+        "辶",
+        "⻌",
+        "廴",
+        "彳",
+        "行",
+        "夂",
+        "夊",
+        "至",
+        "舛",
+        "阜",
+        "阝",
+        "邑",
+        "耳",
+        "卩",
+        "癶"
+      ]
+    },
+    "Y": {
+      "rep": "言",
+      "en": "Speech/Stand/Text",
+      "zh": "言立文辛",
+      "roots": [
+        "言",
+        "讠",
+        "訁",
+        "文",
+        "辛",
+        "立",
+        "方",
+        "亠",
+        "卜",
+        "⺊",
+        "音",
+        "亡",
+        "非",
+        "飛",
+        "飞",
+        "鬥",
+        "鬭"
+      ]
+    },
+    "Z": {
+      "rep": "门",
+      "en": "Gate/Roof/Bird/Food",
+      "zh": "门盖包围鸟",
+      "roots": [
+        "門",
+        "门",
+        "宀",
+        "冖",
+        "穴",
+        "冂",
+        "勹",
+        "匚",
+        "匸",
+        "鳥",
+        "鸟",
+        "隹",
+        "羽",
+        "食",
+        "饣",
+        "飠",
+        "鬯",
+        "鼓",
+        "龠",
+        "襾",
+        "乌"
+      ]
+    }
+  },
+  "Y": {
+    "B": {
+      "A": {
+        "sym": "ᄀ",
+        "en": "Hangul initial ᄀ",
+        "zh": "谚文初声 ᄀ",
+        "shortZh": "初声 ᄀ"
+      },
+      "B": {
+        "sym": "ᄁ",
+        "en": "Hangul initial ᄁ",
+        "zh": "谚文初声 ᄁ",
+        "shortZh": "初声 ᄁ"
+      },
+      "C": {
+        "sym": "ᄂ",
+        "en": "Hangul initial ᄂ",
+        "zh": "谚文初声 ᄂ",
+        "shortZh": "初声 ᄂ"
+      },
+      "D": {
+        "sym": "ᄃ",
+        "en": "Hangul initial ᄃ",
+        "zh": "谚文初声 ᄃ",
+        "shortZh": "初声 ᄃ"
+      },
+      "E": {
+        "sym": "ᄄ",
+        "en": "Hangul initial ᄄ",
+        "zh": "谚文初声 ᄄ",
+        "shortZh": "初声 ᄄ"
+      },
+      "F": {
+        "sym": "ᄅ",
+        "en": "Hangul initial ᄅ",
+        "zh": "谚文初声 ᄅ",
+        "shortZh": "初声 ᄅ"
+      },
+      "G": {
+        "sym": "ᄆ",
+        "en": "Hangul initial ᄆ",
+        "zh": "谚文初声 ᄆ",
+        "shortZh": "初声 ᄆ"
+      },
+      "H": {
+        "sym": "ᄇ",
+        "en": "Hangul initial ᄇ",
+        "zh": "谚文初声 ᄇ",
+        "shortZh": "初声 ᄇ"
+      },
+      "I": {
+        "sym": "ᄈ",
+        "en": "Hangul initial ᄈ",
+        "zh": "谚文初声 ᄈ",
+        "shortZh": "初声 ᄈ"
+      },
+      "J": {
+        "sym": "ᄉ",
+        "en": "Hangul initial ᄉ",
+        "zh": "谚文初声 ᄉ",
+        "shortZh": "初声 ᄉ"
+      },
+      "K": {
+        "sym": "ᄊ",
+        "en": "Hangul initial ᄊ",
+        "zh": "谚文初声 ᄊ",
+        "shortZh": "初声 ᄊ"
+      },
+      "L": {
+        "sym": "ᄋ",
+        "en": "Hangul initial ᄋ",
+        "zh": "谚文初声 ᄋ",
+        "shortZh": "初声 ᄋ"
+      },
+      "M": {
+        "sym": "ᄌ",
+        "en": "Hangul initial ᄌ",
+        "zh": "谚文初声 ᄌ",
+        "shortZh": "初声 ᄌ"
+      },
+      "N": {
+        "sym": "ᄍ",
+        "en": "Hangul initial ᄍ",
+        "zh": "谚文初声 ᄍ",
+        "shortZh": "初声 ᄍ"
+      },
+      "O": {
+        "sym": "ᄎ",
+        "en": "Hangul initial ᄎ",
+        "zh": "谚文初声 ᄎ",
+        "shortZh": "初声 ᄎ"
+      },
+      "P": {
+        "sym": "ᄏ",
+        "en": "Hangul initial ᄏ",
+        "zh": "谚文初声 ᄏ",
+        "shortZh": "初声 ᄏ"
+      },
+      "Q": {
+        "sym": "ᄐ",
+        "en": "Hangul initial ᄐ",
+        "zh": "谚文初声 ᄐ",
+        "shortZh": "初声 ᄐ"
+      },
+      "R": {
+        "sym": "ᄑ",
+        "en": "Hangul initial ᄑ",
+        "zh": "谚文初声 ᄑ",
+        "shortZh": "初声 ᄑ"
+      },
+      "S": {
+        "sym": "ᄒ",
+        "en": "Hangul initial ᄒ",
+        "zh": "谚文初声 ᄒ",
+        "shortZh": "初声 ᄒ"
+      },
+      "T": {
+        "sym": "初",
+        "en": "Initial Jamo (archaic/base)",
+        "zh": "谚文·原始初声",
+        "shortZh": "原始初声"
+      },
+      "U": {
+        "sym": "中",
+        "en": "Medial vowel (archaic/base)",
+        "zh": "谚文·原始中声",
+        "shortZh": "原始中声"
+      },
+      "V": {
+        "sym": "终",
+        "en": "Final Jamo (archaic/base)",
+        "zh": "谚文·原始终声",
+        "shortZh": "原始终声"
+      },
+      "W": {
+        "sym": "辅",
+        "en": "Compat consonant",
+        "zh": "谚文·兼容辅音",
+        "shortZh": "兼容辅音"
+      },
+      "X": {
+        "sym": "元",
+        "en": "Compat vowel",
+        "zh": "谚文·兼容元音",
+        "shortZh": "兼容元音"
+      },
+      "Y": {
+        "sym": "古",
+        "en": "Old Hangul extension",
+        "zh": "谚文·古字母扩展",
+        "shortZh": "古字母扩展"
+      },
+      "Z": {
+        "sym": "填",
+        "en": "Hangul filler",
+        "zh": "谚文·填充符",
+        "shortZh": "填充符"
+      }
+    },
+    "C": {
+      "A": {
+        "sym": "ᅡ",
+        "en": "Hangul medial ᅡ",
+        "zh": "谚文中声 ᅡ",
+        "shortZh": "中声 ᅡ"
+      },
+      "B": {
+        "sym": "ᅢ",
+        "en": "Hangul medial ᅢ",
+        "zh": "谚文中声 ᅢ",
+        "shortZh": "中声 ᅢ"
+      },
+      "C": {
+        "sym": "ᅣ",
+        "en": "Hangul medial ᅣ",
+        "zh": "谚文中声 ᅣ",
+        "shortZh": "中声 ᅣ"
+      },
+      "D": {
+        "sym": "ᅤ",
+        "en": "Hangul medial ᅤ",
+        "zh": "谚文中声 ᅤ",
+        "shortZh": "中声 ᅤ"
+      },
+      "E": {
+        "sym": "ᅥ",
+        "en": "Hangul medial ᅥ",
+        "zh": "谚文中声 ᅥ",
+        "shortZh": "中声 ᅥ"
+      },
+      "F": {
+        "sym": "ᅦ",
+        "en": "Hangul medial ᅦ",
+        "zh": "谚文中声 ᅦ",
+        "shortZh": "中声 ᅦ"
+      },
+      "G": {
+        "sym": "ᅧ",
+        "en": "Hangul medial ᅧ",
+        "zh": "谚文中声 ᅧ",
+        "shortZh": "中声 ᅧ"
+      },
+      "H": {
+        "sym": "ᅨ",
+        "en": "Hangul medial ᅨ",
+        "zh": "谚文中声 ᅨ",
+        "shortZh": "中声 ᅨ"
+      },
+      "I": {
+        "sym": "ᅩ",
+        "en": "Hangul medial ᅩ",
+        "zh": "谚文中声 ᅩ",
+        "shortZh": "中声 ᅩ"
+      },
+      "J": {
+        "sym": "ᅪ",
+        "en": "Hangul medial ᅪ",
+        "zh": "谚文中声 ᅪ",
+        "shortZh": "中声 ᅪ"
+      },
+      "K": {
+        "sym": "ᅫ",
+        "en": "Hangul medial ᅫ",
+        "zh": "谚文中声 ᅫ",
+        "shortZh": "中声 ᅫ"
+      },
+      "L": {
+        "sym": "ᅬ",
+        "en": "Hangul medial ᅬ",
+        "zh": "谚文中声 ᅬ",
+        "shortZh": "中声 ᅬ"
+      },
+      "M": {
+        "sym": "ᅭ",
+        "en": "Hangul medial ᅭ",
+        "zh": "谚文中声 ᅭ",
+        "shortZh": "中声 ᅭ"
+      },
+      "N": {
+        "sym": "ᅮ",
+        "en": "Hangul medial ᅮ",
+        "zh": "谚文中声 ᅮ",
+        "shortZh": "中声 ᅮ"
+      },
+      "O": {
+        "sym": "ᅯ",
+        "en": "Hangul medial ᅯ",
+        "zh": "谚文中声 ᅯ",
+        "shortZh": "中声 ᅯ"
+      },
+      "P": {
+        "sym": "ᅰ",
+        "en": "Hangul medial ᅰ",
+        "zh": "谚文中声 ᅰ",
+        "shortZh": "中声 ᅰ"
+      },
+      "Q": {
+        "sym": "ᅱ",
+        "en": "Hangul medial ᅱ",
+        "zh": "谚文中声 ᅱ",
+        "shortZh": "中声 ᅱ"
+      },
+      "R": {
+        "sym": "ᅲ",
+        "en": "Hangul medial ᅲ",
+        "zh": "谚文中声 ᅲ",
+        "shortZh": "中声 ᅲ"
+      },
+      "S": {
+        "sym": "ᅳ",
+        "en": "Hangul medial ᅳ",
+        "zh": "谚文中声 ᅳ",
+        "shortZh": "中声 ᅳ"
+      },
+      "T": {
+        "sym": "ᅴ",
+        "en": "Hangul medial ᅴ",
+        "zh": "谚文中声 ᅴ",
+        "shortZh": "中声 ᅴ"
+      },
+      "U": {
+        "sym": "ᅵ",
+        "en": "Hangul medial ᅵ",
+        "zh": "谚文中声 ᅵ",
+        "shortZh": "中声 ᅵ"
+      }
+    },
+    "D": {
+      "A": {
+        "sym": "∅",
+        "en": "Hangul final ∅",
+        "zh": "谚文终声 ∅",
+        "shortZh": "∅"
+      },
+      "B": {
+        "sym": "ᆨ",
+        "en": "Hangul final ᆨ",
+        "zh": "谚文终声 ᆨ",
+        "shortZh": "ᆨ"
+      },
+      "C": {
+        "sym": "ᆩ",
+        "en": "Hangul final ᆩ",
+        "zh": "谚文终声 ᆩ",
+        "shortZh": "ᆩ"
+      },
+      "D": {
+        "sym": "ᆪ",
+        "en": "Hangul final ᆪ",
+        "zh": "谚文终声 ᆪ/ᆳ",
+        "shortZh": "ᆪ/ᆳ"
+      },
+      "E": {
+        "sym": "ᆫ",
+        "en": "Hangul final ᆫ",
+        "zh": "谚文终声 ᆫ",
+        "shortZh": "ᆫ"
+      },
+      "F": {
+        "sym": "ᆬ",
+        "en": "Hangul final ᆬ",
+        "zh": "谚文终声 ᆬ",
+        "shortZh": "ᆬ"
+      },
+      "G": {
+        "sym": "ᆭ",
+        "en": "Hangul final ᆭ",
+        "zh": "谚文终声 ᆭ",
+        "shortZh": "ᆭ"
+      },
+      "H": {
+        "sym": "ᆮ",
+        "en": "Hangul final ᆮ",
+        "zh": "谚文终声 ᆮ",
+        "shortZh": "ᆮ"
+      },
+      "I": {
+        "sym": "ᆯ",
+        "en": "Hangul final ᆯ",
+        "zh": "谚文终声 ᆯ",
+        "shortZh": "ᆯ"
+      },
+      "J": {
+        "sym": "ᆰ",
+        "en": "Hangul final ᆰ",
+        "zh": "谚文终声 ᆰ",
+        "shortZh": "ᆰ"
+      },
+      "K": {
+        "sym": "ᆱ",
+        "en": "Hangul final ᆱ",
+        "zh": "谚文终声 ᆱ",
+        "shortZh": "ᆱ"
+      },
+      "L": {
+        "sym": "ᆲ",
+        "en": "Hangul final ᆲ",
+        "zh": "谚文终声 ᆲ",
+        "shortZh": "ᆲ"
+      },
+      "M": {
+        "sym": "ᆴ",
+        "en": "Hangul final ᆴ",
+        "zh": "谚文终声 ᆴ/ᆵ",
+        "shortZh": "ᆴ/ᆵ"
+      },
+      "N": {
+        "sym": "ᆶ",
+        "en": "Hangul final ᆶ",
+        "zh": "谚文终声 ᆶ",
+        "shortZh": "ᆶ"
+      },
+      "O": {
+        "sym": "ᆷ",
+        "en": "Hangul final ᆷ",
+        "zh": "谚文终声 ᆷ",
+        "shortZh": "ᆷ"
+      },
+      "P": {
+        "sym": "ᆸ",
+        "en": "Hangul final ᆸ",
+        "zh": "谚文终声 ᆸ",
+        "shortZh": "ᆸ"
+      },
+      "Q": {
+        "sym": "ᆹ",
+        "en": "Hangul final ᆹ",
+        "zh": "谚文终声 ᆹ",
+        "shortZh": "ᆹ"
+      },
+      "R": {
+        "sym": "ᆺ",
+        "en": "Hangul final ᆺ",
+        "zh": "谚文终声 ᆺ",
+        "shortZh": "ᆺ"
+      },
+      "S": {
+        "sym": "ᆻ",
+        "en": "Hangul final ᆻ",
+        "zh": "谚文终声 ᆻ",
+        "shortZh": "ᆻ"
+      },
+      "T": {
+        "sym": "ᆼ",
+        "en": "Hangul final ᆼ",
+        "zh": "谚文终声 ᆼ",
+        "shortZh": "ᆼ"
+      },
+      "U": {
+        "sym": "ᆽ",
+        "en": "Hangul final ᆽ",
+        "zh": "谚文终声 ᆽ",
+        "shortZh": "ᆽ"
+      },
+      "V": {
+        "sym": "ᆾ",
+        "en": "Hangul final ᆾ",
+        "zh": "谚文终声 ᆾ",
+        "shortZh": "ᆾ"
+      },
+      "W": {
+        "sym": "ᆿ",
+        "en": "Hangul final ᆿ",
+        "zh": "谚文终声 ᆿ",
+        "shortZh": "ᆿ"
+      },
+      "X": {
+        "sym": "ᇀ",
+        "en": "Hangul final ᇀ",
+        "zh": "谚文终声 ᇀ",
+        "shortZh": "ᇀ"
+      },
+      "Y": {
+        "sym": "ᇁ",
+        "en": "Hangul final ᇁ",
+        "zh": "谚文终声 ᇁ",
+        "shortZh": "ᇁ"
+      },
+      "Z": {
+        "sym": "ᇂ",
+        "en": "Hangul final ᇂ",
+        "zh": "谚文终声 ᇂ",
+        "shortZh": "ᇂ"
+      }
+    }
+  },
+  "W": {
+    "A": {
+      "sym": "𘢌",
+      "en": "Tangut Radical #141 (𘢌 U+1888C)",
+      "zh": "西夏部首 #141（𘢌 U+1888C）",
+      "shortZh": "部首#141"
+    },
+    "B": {
+      "sym": "𘡩",
+      "en": "Tangut Radical #106 (𘡩 U+18869)",
+      "zh": "西夏部首 #106（𘡩 U+18869）",
+      "shortZh": "部首#106"
+    },
+    "C": {
+      "sym": "𘡊",
+      "en": "Tangut Radical #75 (𘡊 U+1884A)",
+      "zh": "西夏部首 #75（𘡊 U+1884A）",
+      "shortZh": "部首#75"
+    },
+    "D": {
+      "sym": "𘠣",
+      "en": "Tangut Radical #36 (𘠣 U+18823)",
+      "zh": "西夏部首 #36（𘠣 U+18823）",
+      "shortZh": "部首#36"
+    },
+    "E": {
+      "sym": "𘦳",
+      "en": "Tangut Radical #436 (𘦳 U+189B3)",
+      "zh": "西夏部首 #436（𘦳 U+189B3）",
+      "shortZh": "部首#436"
+    },
+    "F": {
+      "sym": "𘠁",
+      "en": "Tangut Radical #2 (𘠁 U+18801)",
+      "zh": "西夏部首 #2（𘠁 U+18801）",
+      "shortZh": "部首#2"
+    },
+    "G": {
+      "sym": "𘠐",
+      "en": "Tangut Radical #17 (𘠐 U+18810)",
+      "zh": "西夏部首 #17（𘠐 U+18810）",
+      "shortZh": "部首#17"
+    },
+    "H": {
+      "sym": "𘢸",
+      "en": "Tangut Radical #185 (𘢸 U+188B8)",
+      "zh": "西夏部首 #185（𘢸 U+188B8）",
+      "shortZh": "部首#185"
+    },
+    "I": {
+      "sym": "𘤃",
+      "en": "Tangut Radical #260 (𘤃 U+18903)",
+      "zh": "西夏部首 #260（𘤃 U+18903）",
+      "shortZh": "部首#260"
+    },
+    "J": {
+      "sym": "𘡯",
+      "en": "Tangut Radical #112 (𘡯 U+1886F)",
+      "zh": "西夏部首 #112（𘡯 U+1886F）",
+      "shortZh": "部首#112"
+    },
+    "K": {
+      "sym": "𘡒",
+      "en": "Tangut Radical #83 (𘡒 U+18852)",
+      "zh": "西夏部首 #83（𘡒 U+18852）",
+      "shortZh": "部首#83"
+    },
+    "L": {
+      "sym": "𘤆",
+      "en": "Tangut Radical #263 (𘤆 U+18906)",
+      "zh": "西夏部首 #263（𘤆 U+18906）",
+      "shortZh": "部首#263"
+    },
+    "M": {
+      "sym": "𘠛",
+      "en": "Tangut Radical #28 (𘠛 U+1881B)",
+      "zh": "西夏部首 #28（𘠛 U+1881B）",
+      "shortZh": "部首#28"
+    },
+    "N": {
+      "sym": "𘤊",
+      "en": "Tangut Radical #267 (𘤊 U+1890A)",
+      "zh": "西夏部首 #267（𘤊 U+1890A）",
+      "shortZh": "部首#267"
+    },
+    "O": {
+      "sym": "𘣍",
+      "en": "Tangut Radical #206 (𘣍 U+188CD)",
+      "zh": "西夏部首 #206（𘣍 U+188CD）",
+      "shortZh": "部首#206"
+    },
+    "P": {
+      "sym": "𘨷",
+      "en": "Tangut Radical #568 (𘨷 U+18A37)",
+      "zh": "西夏部首 #568（𘨷 U+18A37）",
+      "shortZh": "部首#568"
+    },
+    "Q": {
+      "sym": "𘫿",
+      "en": "Tangut Radical #768 (𘫿 U+18AFF)",
+      "zh": "西夏部首 #768（𘫿 U+18AFF）",
+      "shortZh": "部首#768"
+    },
+    "R": {
+      "sym": "𘢦",
+      "en": "Tangut Radical #167 (𘢦 U+188A6)",
+      "zh": "西夏部首 #167（𘢦 U+188A6）",
+      "shortZh": "部首#167"
+    },
+    "S": {
+      "sym": "𘡢",
+      "en": "Tangut Radical #99 (𘡢 U+18862)",
+      "zh": "西夏部首 #99（𘡢 U+18862）",
+      "shortZh": "部首#99"
+    },
+    "T": {
+      "sym": "𘫽",
+      "en": "Tangut Radical #766 (𘫽 U+18AFD)",
+      "zh": "西夏部首 #766（𘫽 U+18AFD）",
+      "shortZh": "部首#766"
+    },
+    "U": {
+      "sym": "𘥇",
+      "en": "Tangut Radical #328 (𘥇 U+18947)",
+      "zh": "西夏部首 #328（𘥇 U+18947）",
+      "shortZh": "部首#328"
+    },
+    "V": {
+      "sym": "𘠀",
+      "en": "Tangut Radical #1 (𘠀 U+18800)",
+      "zh": "西夏部首 #1（𘠀 U+18800）",
+      "shortZh": "部首#1"
+    },
+    "W": {
+      "sym": "𘠨",
+      "en": "Tangut Radical #41 (𘠨 U+18828)",
+      "zh": "西夏部首 #41（𘠨 U+18828）",
+      "shortZh": "部首#41"
+    },
+    "X": {
+      "sym": "𘤅",
+      "en": "Tangut Radical #262 (𘤅 U+18905)",
+      "zh": "西夏部首 #262（𘤅 U+18905）",
+      "shortZh": "部首#262"
+    },
+    "Y": {
+      "sym": "𘨝",
+      "en": "Tangut Radical #542 (𘨝 U+18A1D)",
+      "zh": "西夏部首 #542（𘨝 U+18A1D）",
+      "shortZh": "部首#542"
+    },
+    "Z": {
+      "sym": "𘠡",
+      "en": "Tangut Radical #34 (𘠡 U+18821)",
+      "zh": "西夏部首 #34（𘠡 U+18821）",
+      "shortZh": "部首#34"
+    }
+  },
+  "V": {
+    "A": {
+      "sym": "𘮑",
+      "en": "Khitan Small Script cluster A (rep 𘮑)",
+      "zh": "契丹小字几何簇 A（代表 𘮑）",
+      "shortZh": "契丹 A簇"
+    },
+    "B": {
+      "sym": "𘬁",
+      "en": "Khitan Small Script cluster B (rep 𘬁)",
+      "zh": "契丹小字几何簇 B（代表 𘬁）",
+      "shortZh": "契丹 B簇"
+    },
+    "C": {
+      "sym": "𘳿",
+      "en": "Khitan Small Script cluster C (rep 𘳿)",
+      "zh": "契丹小字几何簇 C（代表 𘳿）",
+      "shortZh": "契丹 C簇"
+    },
+    "D": {
+      "sym": "𘮔",
+      "en": "Khitan Small Script cluster D (rep 𘮔)",
+      "zh": "契丹小字几何簇 D（代表 𘮔）",
+      "shortZh": "契丹 D簇"
+    },
+    "E": {
+      "sym": "𘬘",
+      "en": "Khitan Small Script cluster E (rep 𘬘)",
+      "zh": "契丹小字几何簇 E（代表 𘬘）",
+      "shortZh": "契丹 E簇"
+    },
+    "F": {
+      "sym": "𘰘",
+      "en": "Khitan Small Script cluster F (rep 𘰘)",
+      "zh": "契丹小字几何簇 F（代表 𘰘）",
+      "shortZh": "契丹 F簇"
+    },
+    "G": {
+      "sym": "𘰷",
+      "en": "Khitan Small Script cluster G (rep 𘰷)",
+      "zh": "契丹小字几何簇 G（代表 𘰷）",
+      "shortZh": "契丹 G簇"
+    },
+    "H": {
+      "sym": "𘬓",
+      "en": "Khitan Small Script cluster H (rep 𘬓)",
+      "zh": "契丹小字几何簇 H（代表 𘬓）",
+      "shortZh": "契丹 H簇"
+    },
+    "I": {
+      "sym": "𘬾",
+      "en": "Khitan Small Script cluster I (rep 𘬾)",
+      "zh": "契丹小字几何簇 I（代表 𘬾）",
+      "shortZh": "契丹 I簇"
+    },
+    "J": {
+      "sym": "𘱺",
+      "en": "Khitan Small Script cluster J (rep 𘱺)",
+      "zh": "契丹小字几何簇 J（代表 𘱺）",
+      "shortZh": "契丹 J簇"
+    },
+    "K": {
+      "sym": "𘯥",
+      "en": "Khitan Small Script cluster K (rep 𘯥)",
+      "zh": "契丹小字几何簇 K（代表 𘯥）",
+      "shortZh": "契丹 K簇"
+    },
+    "L": {
+      "sym": "𘮷",
+      "en": "Khitan Small Script cluster L (rep 𘮷)",
+      "zh": "契丹小字几何簇 L（代表 𘮷）",
+      "shortZh": "契丹 L簇"
+    },
+    "M": {
+      "sym": "𘰖",
+      "en": "Khitan Small Script cluster M (rep 𘰖)",
+      "zh": "契丹小字几何簇 M（代表 𘰖）",
+      "shortZh": "契丹 M簇"
+    },
+    "N": {
+      "sym": "𘯍",
+      "en": "Khitan Small Script cluster N (rep 𘯍)",
+      "zh": "契丹小字几何簇 N（代表 𘯍）",
+      "shortZh": "契丹 N簇"
+    },
+    "O": {
+      "sym": "𘬱",
+      "en": "Khitan Small Script cluster O (rep 𘬱)",
+      "zh": "契丹小字几何簇 O（代表 𘬱）",
+      "shortZh": "契丹 O簇"
+    },
+    "P": {
+      "sym": "𘮚",
+      "en": "Khitan Small Script cluster P (rep 𘮚)",
+      "zh": "契丹小字几何簇 P（代表 𘮚）",
+      "shortZh": "契丹 P簇"
+    },
+    "Q": {
+      "sym": "㆒",
+      "en": "Misc · Kanbun & tone marks",
+      "zh": "余项·汉文训读与声调",
+      "shortZh": "训读声调"
+    },
+    "R": {
+      "sym": "㊀",
+      "en": "Misc · Circled CJK marks",
+      "zh": "余项·带圈日韩记号",
+      "shortZh": "带圈日韩"
+    },
+    "S": {
+      "sym": "㈠",
+      "en": "Misc · Parenthesized Hangul/CJK",
+      "zh": "余项·括号韩文与表意符号",
+      "shortZh": "括号表意"
+    },
+    "T": {
+      "sym": "㍉",
+      "en": "Misc · Squared words/units",
+      "zh": "余项·方框复合词",
+      "shortZh": "方框复合"
+    },
+    "U": {
+      "sym": "ｱ",
+      "en": "Misc · Halfwidth Katakana",
+      "zh": "余项·半角片假名及其标点",
+      "shortZh": "半角假名"
+    },
+    "V": {
+      "sym": "ﾡ",
+      "en": "Misc · Halfwidth Hangul",
+      "zh": "余项·半角谚文字母",
+      "shortZh": "半角谚文"
+    },
+    "W": {
+      "sym": "仮",
+      "en": "Misc · Kana Extended-B",
+      "zh": "余项·假名扩展 B",
+      "shortZh": "假名扩展B"
+    },
+    "X": {
+      "sym": "夏",
+      "en": "Misc · Tangut components",
+      "zh": "余项·西夏补充构件",
+      "shortZh": "西夏补充"
+    },
+    "Y": {
+      "sym": "。",
+      "en": "Misc · CJK punctuation & marks",
+      "zh": "余项·表意标点与重复记号",
+      "shortZh": "表意标点"
+    },
+    "Z": {
+      "sym": "︒",
+      "en": "Misc · Other leftovers",
+      "zh": "余项·其他余项",
+      "shortZh": "其他余项"
+    }
+  }
+}

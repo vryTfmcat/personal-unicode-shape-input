@@ -1,0 +1,18 @@
+# UniShape IME v8 | shard=Y-X | layer=Y | buckets=16 | chars=29
+# bcda	rep	count	t1_count	items(char:HEX ...)
+XCHY	ㆍ	1	1	ㆍ:318D
+XEKY	ㅡ	1	1	ㅡ:3161
+XFOY	ㅣ	1	1	ㅣ:3163
+XFTY	ㅏ	6	6	ㅏ:314F ㅑ:3151 ㅓ:3153 ㅔ:3154 ㅕ:3155 ㆎ:318E
+XGXY	ㅢ	1	1	ㅢ:3162
+XGYY	ㅚ	2	2	ㅚ:315A ㅟ:315F
+XJPY	ㅗ	1	1	ㅗ:3157
+XJRY	ㅛ	1	1	ㅛ:315B
+XJUY	ㅜ	1	1	ㅜ:315C
+XJWY	ㅠ	1	1	ㅠ:3160
+XKTY	ㅐ	3	3	ㅐ:3150 ㅒ:3152 ㅖ:3156
+XLXY	ㅝ	1	1	ㅝ:315D
+XLYY	ㆉ	1	1	ㆉ:3189
+XMXY	ㅘ	1	1	ㅘ:3158
+XMYY	ㅙ	4	4	ㅙ:3159 ㆇ:3187 ㆊ:318A ㆌ:318C
+XRYY	ㅞ	3	3	ㅞ:315E ㆈ:3188 ㆋ:318B
